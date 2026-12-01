@@ -13,7 +13,8 @@
 
 .sm-scan-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  /* [D61 2026-11-26 修改] 原 auto-fill 改为 auto-fit，3 张卡片时均匀铺满整行并居中收拢 */
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
   margin: 0;
   padding: 0;

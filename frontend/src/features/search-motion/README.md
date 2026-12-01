@@ -2,7 +2,7 @@
 
 三个搜索动效：动画 1 待机、动画 2 启动（这两个用同一个图形：星尘光球）、动画 3 扫描加载。从克隆库 `~/Desktop/BARRY zou-search-motion` 的 `feat/search-motion` 放入（T24be），作为 GLOBAL §3.1 的例外，见 `docs/decisions.md` D60。没有引入任何依赖。
 
-代码注释里的“指南”是克隆库根目录的 `SEARCH_MOTION_DEV_GUIDE.md`，修改经过见克隆库的 `docs/changes/search-motion.md`；两者都不在本仓库。与指南不同的地方：**结果一到就收拢，不等当前一轮播完**（指南 §6.1 要求播完）；启动动画循环播放。
+代码注释里的“指南”是克隆库根目录的 `SEARCH_MOTION_DEV_GUIDE.md`，修改经过见克隆库的 `docs/changes/search-motion.md`；两者都不在本仓库。与指南不同的地方：**默认 3 张卡、单卡扫描 200 ms，保证至少完整播完第 1 轮再收拢**（D61，2026-11-26 修订；第 2 轮起或开启减少动效时结果一到就收拢）；启动动画循环播放。
 
 ## 目录
 
@@ -24,7 +24,7 @@
 
 **扫描加载（`ScanLoader.vue`）**
 
-- props：`pageCount?`（卡片数，默认 6，上限 8）、`retryable?`（出错时显示“重试”）
+- props：`pageCount?`（卡片数，默认 3，上限 8）、`retryable?`（出错时显示“重试”）
 - 事件：`done(result)`（收拢结束，交出结果）、`retry`、`phase(phase)`（`idle` / `scanning` / `summarizing` / `done` / `error`）
 - ref 方法（`ScanLoaderHandle`）：`start(pageCount?)`、`complete(result)`、`error(message?)`、`cancel()`
 - 请求不要直接调这几个方法，而是交给 `createSearchSession(controlsFrom(() => ref.value), { timeoutMs?, onError? })`，用 `session.run((signal) => 请求(signal))` 发请求，离开页面时 `session.cancel()`。`onError` 返回的文字显示在扫描区

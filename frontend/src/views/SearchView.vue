@@ -123,7 +123,7 @@ function loadThumbnails(results: SearchHit[]) {
 // ---- 检索 ----
 // 请求经 searchSession 发出（search-motion 指南 §6.3）：它负责扫描动画的开始 / 成功 / 失败 / 取消，
 // 新的检索会取消旧请求并丢弃旧请求的返回，所以不再需要“上一次没返回就不发新的”和 rerun。
-// 30 秒没有返回视为失败。结果一到扫描动画就收拢（约 0.4 秒，D60），收拢后（onScanDone）显示。
+// 30 秒没有返回视为失败。[D61 2026-11-26 修改] 保证至少播完第 1 轮扫描动画（3 张卡、每张 200 ms）再收拢（约 0.4 秒），收拢后（onScanDone）显示。
 
 const scan = ref<ScanLoaderHandle | null>(null)
 // 正在进行的是哪一个检索（请求内容），用来忽略完全相同的重复提交

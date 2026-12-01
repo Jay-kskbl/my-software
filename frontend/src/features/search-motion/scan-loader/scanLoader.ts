@@ -8,14 +8,18 @@ import { TimerGroup } from '../shared/timers'
 import { INITIAL_SCAN_STATE, scanReducer, type ScanEvent, type ScanPhase, type ScanState } from './machine'
 import './scanLoader.css'
 
-export const DEFAULT_PAGE_COUNT = 6
+// [D61 2026-11-26 修改] 卡片数由 6 改为 3，单卡扫描由 500 ms 调快为 200 ms：
+// 一轮 = 3 张卡入场（360 ms）+ 每张卡扫描 200 ms（光束 160 ms + 间隔 40 ms）+ 末卡对勾停留 120 ms，
+// 合计约 1.08 秒；再加 400 ms 收拢，最快检索约 1.48 秒展示结果。
+export const DEFAULT_PAGE_COUNT = 3
 export const MAX_PAGE_COUNT = 8
 
-// 一轮 = 入场 600 ms + 每张卡 500 ms；6 张卡约 3.6 秒（指南 §6.3）
-const STAGGER_MS = 60
-const CARD_IN_MS = 300
-const SCAN_MS = 500
-const RESET_MS = 250
+const STAGGER_MS = 50
+const CARD_IN_MS = 260
+const SCAN_MS = 200
+const BEAM_MS = 160
+const ROUND_END_HOLD_MS = 120
+const RESET_MS = 220
 const SUMMARY_MS = 400
 
 export interface ScanLoaderOptions<T> {
@@ -82,14 +86,22 @@ export function createScanLoader<T>(host: HTMLElement, options: ScanLoaderOption
   const offReduced = onReducedMotionChange((value) => {
     reduced = value
     root.classList.toggle('is-reduced', value)
-    if (value) stopBeam()
+    if (value) {
+      stopBeam()
+      // [D61 2026-11-26 新增] 播放中途切开减少动效且结果已就绪时，不再继续等第 1 轮结束
+      if (state.phase === 'scanning' && state.resultReady) {
+        if (dispatch({ type: 'complete', immediate: true }).phase === 'summarizing') finishScanning()
+      }
+    }
   })
 
-  function dispatch(event: ScanEvent): void {
+  // [D61 2026-11-26 修改] 返回更新后的 ScanState，供 complete / roundEnd 判断是否转入收拢
+  function dispatch(event: ScanEvent): ScanState {
     const before = state.phase
     state = scanReducer(state, event)
     root.dataset.phase = state.phase
     if (state.phase !== before) options.onPhaseChange?.(state.phase)
+    return state
   }
 
   function setStatus(text: string): void {
@@ -133,15 +145,23 @@ export function createScanLoader<T>(host: HTMLElement, options: ScanLoaderOption
       const line = card.querySelector<HTMLElement>('.sm-scan-beam')
       const distance = Math.max(0, card.clientHeight - 2)
       beam = line?.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${distance}px)` }], {
-        duration: SCAN_MS - 60,
+        duration: BEAM_MS,
         easing: CSS_EASE_IN_OUT,
       }) ?? null
     }
-    timers.after(SCAN_MS - 60, () => {
+    timers.after(BEAM_MS, () => {
       card.classList.remove('is-active')
       card.classList.add('is-read')
       beam = null
     })
+  }
+
+  // [D61 2026-11-26 新增] 统一结束扫描并进入收拢（供 roundEnd 与立即收拢共用）
+  function finishScanning(): void {
+    timers.clear()
+    stopBeam()
+    for (const card of cards()) card.classList.remove('is-active')
+    summarize()
   }
 
   function runRound(): void {
@@ -160,11 +180,14 @@ export function createScanLoader<T>(host: HTMLElement, options: ScanLoaderOption
         card.classList.add('is-in')
       }),
     )
-    t += Math.max(600, (items.length - 1) * STAGGER_MS + CARD_IN_MS)
+    // [D61 2026-11-26 修改] 去掉原 600 ms 下限，按实际卡片数计算入场时间；末卡扫完后停留 ROUND_END_HOLD_MS 展示对勾
+    t += (items.length - 1) * STAGGER_MS + CARD_IN_MS
     items.forEach((card, i) => timers.after(t + i * SCAN_MS, () => scanCard(card)))
-    timers.after(t + items.length * SCAN_MS, () => {
-      dispatch({ type: 'roundEnd' })
-      runRound()
+    timers.after(t + items.length * SCAN_MS + ROUND_END_HOLD_MS, () => {
+      // [D61 2026-11-26 修改] 若结果已就绪则在此收拢，否则进入下一轮
+      const next = dispatch({ type: 'roundEnd' })
+      if (next.phase === 'summarizing') finishScanning()
+      else if (next.phase === 'scanning') runRound()
     })
   }
 
@@ -203,17 +226,14 @@ export function createScanLoader<T>(host: HTMLElement, options: ScanLoaderOption
       runRound()
     },
     complete(value) {
-      if (state.phase !== 'scanning') return
+      // [D61 2026-11-26 修改] 原 D60 为立即收拢；现第 1 轮先暂存结果、等本轮播完再收拢，第 2 轮起或减少动效立即收拢
+      if (state.phase !== 'scanning' || state.resultReady) return
       result = { value }
-      // 不等这一轮播完：停下扫描，马上收拢（D60）
-      timers.clear()
-      stopBeam()
-      for (const card of cards()) card.classList.remove('is-active')
-      dispatch({ type: 'complete' })
-      summarize()
+      if (dispatch({ type: 'complete', immediate: reduced }).phase === 'summarizing') finishScanning()
     },
     error(message) {
-      if (state.phase !== 'scanning') return
+      // [D61 2026-11-26 修改] 结果已暂存等待播完期间忽略迟到的 error
+      if (state.phase !== 'scanning' || state.resultReady) return
       timers.clear()
       stopBeam()
       for (const card of cards()) card.classList.remove('is-active')

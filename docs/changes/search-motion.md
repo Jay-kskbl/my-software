@@ -22,6 +22,7 @@
 - 界面语言切换（中文 / English），单独一个提交（`4cadf08`），见第 18 节
 - 光圈在两条对角线之间来回摆，单独一个提交（`0a4f4f1`），见第 19 节
 - 缩放周期改为 15 秒、与摆动同步，单独一个提交，见第 20 节
+- 扫描加载动画改为 3 张卡、单卡 200 ms 并保证至少播完第 1 轮（D61，2026-11-26），见第 21 节
 
 ------------------------------------------------------------------------
 
@@ -506,3 +507,23 @@ Barry 选择让缩放（含左右拉长）也改成 15 秒，与第 19 节的摆
 验证：
 - `vue-tsc --noEmit` 通过；`vitest` 145 项通过。
 - 浏览器在约 0.5 s、7.4 s、14.8 s 截图：最小 → 最大并呈“右上—左下” → 最小，与预期一致。
+
+## 21. 扫描加载动画改为 3 张卡、单卡 200 ms 并保证播完第 1 轮（2026-11-26，D61）
+
+Barry 实测发现检索速度过快，按 D60“结果一到就收拢”时扫描线和打勾来不及展示，决定改为：保证至少完整播完第 1 轮再显示结果，同时卡片减为 3 张、单卡扫描调快到 200 ms 左右（详见 `docs/decisions.md` D61）。
+
+| 文件 | 位置 | 修改前 → 修改后 | 原因与影响 |
+|---|---|---|---|
+| `src/features/search-motion/scan-loader/machine.ts` | `ScanState`、`ScanEvent`、`INITIAL_SCAN_STATE`、`scanReducer` | 新增 `resultReady: boolean` 与 `complete.immediate?: boolean`；`round === 1` 且非 `immediate` 时 `complete` 只置 `resultReady = true`，等 `roundEnd` 才进入 `summarizing`；`round > 1` 或 `immediate` 时立即进入 `summarizing`；`resultReady` 为真时忽略迟到的 `error` | 纯函数状态机保证至少播完第 1 轮，且不拖慢超过 1 轮的慢查询与减少动效模式 |
+| `src/features/search-motion/scan-loader/scanLoader.ts` | 顶部常量、`offReduced`、`dispatch`、`scanCard`、`finishScanning`、`runRound`、`complete`、`error` | `DEFAULT_PAGE_COUNT` 6 → 3；`STAGGER_MS` 60 → 50、`CARD_IN_MS` 300 → 260、`SCAN_MS` 500 → 200、新增 `BEAM_MS = 160` 与 `ROUND_END_HOLD_MS = 120`、`RESET_MS` 250 → 220；去掉入场 `Math.max(600, ...)`；`dispatch` 返回新状态；抽取 `finishScanning()`；`complete` 改为第 1 轮暂存、第 2 轮起或 `reduced` 立即收拢；`roundEnd` 按新状态决定收拢或下一轮；播放中切开减少动效时若结果已到则立即收拢 | 第 1 轮完整播放约 1.08 s，加收拢 0.4 s 后最快约 1.48 s 展示结果；不影响后端 `took_ms` 显示，取消/重查仍可随时中断 |
+| `src/features/search-motion/scan-loader/scanLoader.css` | `.sm-scan-cards` | `grid-template-columns` 由 `repeat(auto-fill, minmax(150px, 1fr))` 改为 `repeat(auto-fit, minmax(150px, 1fr))` | 3 张卡片均匀铺满整行，收拢时朝真正中心对称聚合 |
+| `src/views/SearchView.vue` | 检索区注释（第 126 行） | 注释由“结果一到扫描动画就收拢（D60）”更新为“保证至少播完第 1 轮（3 张卡、每张 200 ms）再收拢（D61）” | 与实际行为保持一致 |
+| `src/features/search-motion/README.md` | 顶部差异说明、`ScanLoader.vue` props 说明 | 更新默认卡片数（6 → 3）及第 1 轮播完再收拢的规则说明 | 文档同步 |
+| `tests/search-motion/scan-machine.test.ts` | 全部 10 项用例 | 更新为覆盖 `resultReady`、第 1 轮播完再收拢、`immediate` 立即收拢、第 2 轮起立即收拢、等待期间忽略 `error` / 响应 `cancel` 与重新 `start` | 自动化回归保障 |
+| `docs/decisions.md` | D60 交叉引用、新增 D61 | D60 注明 2026-11-26 修订以 D61 为准，并新增 D61 决策记录 | 决策台账一致 |
+
+验证：
+- `npm run typecheck`：通过。
+- `npm test`：32 个文件、379 项用例全部通过（含 `scan-machine.test.ts` 10 项）。
+- `npm run build`：生产构建成功。
+- 浏览器实际检索观感：已由 Barry 完成实测确认（2026-12-01）。
