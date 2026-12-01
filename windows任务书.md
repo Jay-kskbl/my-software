@@ -938,7 +938,7 @@ psql -h localhost -U <用户> -d docmgr_w6 -c "\copy (<上面的查询，去掉�
 对应 `docs/untested.md` 第 4 节 T24e、T24f 的“真实后端上没有看过”和“smartcn 下的高亮效果”。用第 12.9 节上传的扫描 PDF（或一份既有文本页又有扫描页的 PDF）和手机照片，在 `npm run dev` 的前端上：
 
 1. 打开 PDF 的预览页，切到“抽取文本”标签页：同一页里正文在前、OCR 片段在后，页码从小到大。截图存成 `output/windows-w6/preview/pdf-extracted.png`，同时导出 `/text` 的 JSON 对照。
-2. 用照片里 OCR 出来的一个词检索，从结果点进预览页：默认显示“抽取文本”标签页并滚到命中片段，地址栏有 `view=`。截图。
+2. 用照片里 OCR 出来的一个词检索，从结果点进预览页：默认显示“抽取文本”标签页并滚到命中片段，地址栏有 `chunk=`（`view=` 要手动切换标签页之后才会出现，这是 T24f、D45 的设计；2026-12-01 更正：原来写“有 `view=`”是错的）。截图。
 3. 检索三个中文词（各取样本里出现过的），看结果卡片里的摘要：命中词有高亮，摘要落在命中词附近。截图，并导出这三次 `POST /api/search` 的应答 JSON。
 
 ### 12.11 补交 W1–W3 的原始数据
@@ -1728,6 +1728,8 @@ echo exit=%ERRORLEVEL%
 
 ### 17.10 真实文件的解析与 OCR（W6 第 12.9、12.10 节，Barry 准备样本）
 
+**2026-12-01 状态（核对见 `docs/changes/windows-2026-12-01-核对.md`）：** 已用 8 份样本通过脚本导出（`output/windows-w9/real-files/`、`preview/`）：全部解析成功，预览页按页穿插 OCR、中文检索高亮都核对通过。**仍缺：** 扫描 PDF、手机照片（含一张竖拍带 EXIF 方向）、Microsoft Word 保存的中文文档、带公式和多工作表的 Excel；`ground-truth.txt` 是 AI 代抄且不足 50 字，必须由 Barry 本人照原图抄录 4 段（50–200 字）才能算 CER。
+
 步骤和核对方法都按第 12.9、12.10 节。第二轮没做的原因是没有样本，这里说清楚“真实样本”指什么，让准备工作变简单：
 
 - “真实”指**由真实的软件或设备产生**，不是指内容必须是别人的文档。Barry 自己在 Microsoft Word 里新建一份文档，打几段字、插一个表格、存盘，就是合格的“Word 保存的文件”；Excel 同理（多个工作表、合并单元格、一个公式，存盘前让公式算出结果）。不能用 AI 或脚本生成文件来代替。
@@ -1894,6 +1896,8 @@ s.save(d / "scan6.pdf", deflate=True)
 
 来源：W9 核对（`docs/changes/windows-2026-11-26-核对.md`）发现的 Bug 1、Bug 2、`git_dirty`，Mac 上已由 T24ah、T24ai、T24aj 修好（修改记录 `docs/changes/T24ah.md`、`T24ai.md`、`T24aj.md`），都还没在 Windows 上跑过；另有 W9 没做完的第 17.6 节第 3a 步和第 17.9 节 backend 6 项。规则同 W9：只测量和核对，不改代码和配置文件；环境变量只在窗口里临时设；结果与预期不符时，记下现象和完整输出，问 Barry。原始数据放进 `output/windows-w10/`，报告写进 `output/windows-w10/summary.txt`。第 17.7、17.10、17.11 节（Barry 本人）不变，不在本节重复。
 
+**2026-12-01 更新（W10 结果，核对见 `docs/changes/windows-2026-12-01-核对.md`）：** 18.2–18.6 全部完成并通过，W9 的 17.9（backend 6 项符号链接）、17.6 第 3a 步也一并完成。没有需要 Windows 再重做的项目。接下来 Windows 要验证的是合并进来的 T24al、T25a 和 `后端六项联调测试计划.md`（J0–J7），已随 `77e5deb` 推送到 GitHub，Windows 拉取后即可执行。
+
 ### 18.1 执行顺序
 
 | 顺序 | 内容 | 谁做 | 依赖 | 预计耗时 |
@@ -1969,7 +1973,7 @@ whoami /priv | Select-String SeCreateSymbolicLink | Out-File -Encoding utf8 outp
 ### 18.7 验收标准
 
 - [ ] 18.2：`git-head.txt` 的提交包含 T24ah、T24ai、T24aj
-- [ ] 18.3：`backend.xml` 0 failed、0 skipped，`test_database_address_is_hidden` 通过，新增的 4 项都在且通过；`backend-collect.txt`、`ruff.txt` 在
+- [ ] 18.3：`backend.xml` 除 6 项符号链接（普通终端没有权限，由 18.4 补跑）和 1 项 Windows 上按设计跳过的测试（`test_ctrl_c_reaching_the_child_does_not_fail_the_task`）外全部通过（2026-12-01 更正：原来写“0 failed、0 skipped”，没有考虑这两种已知情况），`test_database_address_is_hidden` 通过，新增的 4 项都在且通过；`backend-collect.txt`、`ruff.txt` 在
 - [ ] 18.4：backend 6 项符号链接 passed（在 18.3 里或单独跑），`symlink-priv.txt` 在
 - [ ] 18.5：A–G 都有输出或截图，`dbdown.json` 有每一步的耗时和状态码（或退出码）
 - [ ] 18.6：`git-status-all.txt`、`git-status-tracked.txt`、`git-dirty.txt` 都在

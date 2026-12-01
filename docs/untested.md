@@ -1,6 +1,6 @@
 # 未测试清单（Not Tested）
 
-更新日期：2026-12-01（克隆库 `feat/search-motion` 合并进主仓库 `main`：删除 T25a 的 47 项——合并后的代码在 macOS 本机运行 `backend/` 单元测试 872 项通过，其中包括这 47 项；T24al 的 1 项需要 PostgreSQL，仍未运行；第 1 节合计由 0 变为 1）。再上一次：2026-11-26（T24ak 把第 7.5 节三行的后续指向任务书第 18 节；T24aj 改写第 7.5 节 `git_dirty` 一行；T24ai 改写第 7.5 节 Bug 2 一行；T24ah 改写第 7.5 节 Bug 1 一行，登记 Windows 重测和真实 PostgreSQL 上的两处改动；同日稍早按 Windows W9 的核对结果删除已验证的 26 行、改写 4 行，第 1 节合计归 0，新增第 7.5 节，见 `docs/changes/windows-2026-11-26-核对.md`）。再上一次：2026-11-25（T24ag 登记 1 行，T24af 改 2 行、删 1 行；T24ae 登记 3 项、T24ad 登记 8 项未运行的集成测试和各自的实测；同日稍早按 Windows 第五轮的核对结果改写 Docker、Dockerfile、`RLIMIT_AS`、OCR 崩溃 6 行，第 7.4 节加 2 行，见 `docs/changes/windows-2026-11-25-核对.md`；这一轮没有测新代码）。再上一次：2026-11-23（按 Windows 第四轮（W4–W8，执行者 Codex，基线 `fd0b5eb`）的核对结果更新：第 4 节删除已验证的 14 行、改写 16 行，第 6.2 节删去 OS-6，第 7.2 节改写 2 行，第 7.3 节删 2 行、改写 3 行，新增第 7.4 节；核对见 `docs/changes/windows-2026-11-23-核对.md`。再上一次：2026-11-21（20:40 按 Windows 第一轮（W1–W3，执行者 Codex，基线 `8fb5830`）的核对结果更新：删除第 1、3 节的 T24g 1 项、T24i 2 项（Windows `output/windows-w1/backend.xml` 中通过），删除第 4 节已由 W3 原始数据证实的 4 行、改写 7 行，第 7 节新增 7.3；核对见 `docs/changes/windows-2026-11-21-核对.md`。同日 14:37 补登 T24p 漏登的一项，并注明 T24d、T24k、T24l、T24m、T24o 的条目已排进 `windows任务书.md` W5；同日稍早，T24s 完成后登记前端界面优化的 3 项未验证性质，见第 4 节“T24s 前端界面优化”；自动化测试的合计不变。同日稍早：按 T24k–T24n 的提交修正汇总数字和 Windows 未覆盖范围，没有运行任何测试。再上一次：2026-11-19 T24i 完成后，按 Barry 批准整理，并删除 Windows 第二轮已通过的 38 项）
+更新日期：2026-12-01（按 Windows W10 的核对结果：删除第 7.5 节 3 行、第 7.4 节符号链接 1 行，第 7.1 节加更新说明，第 4 节三行和第 7.4 节真实文件一行追加缺口，第 1 节合计仍为 1（T24al 那 1 项 Windows 基线不含），见 `docs/changes/windows-2026-12-01-核对.md`）。再上一次：2026-12-01（克隆库 `feat/search-motion` 合并进主仓库 `main`：删除 T25a 的 47 项——合并后的代码在 macOS 本机运行 `backend/` 单元测试 872 项通过，其中包括这 47 项；T24al 的 1 项需要 PostgreSQL，仍未运行；第 1 节合计由 0 变为 1）。再上一次：2026-11-26（T24ak 把第 7.5 节三行的后续指向任务书第 18 节；T24aj 改写第 7.5 节 `git_dirty` 一行；T24ai 改写第 7.5 节 Bug 2 一行；T24ah 改写第 7.5 节 Bug 1 一行，登记 Windows 重测和真实 PostgreSQL 上的两处改动；同日稍早按 Windows W9 的核对结果删除已验证的 26 行、改写 4 行，第 1 节合计归 0，新增第 7.5 节，见 `docs/changes/windows-2026-11-26-核对.md`）。再上一次：2026-11-25（T24ag 登记 1 行，T24af 改 2 行、删 1 行；T24ae 登记 3 项、T24ad 登记 8 项未运行的集成测试和各自的实测；同日稍早按 Windows 第五轮的核对结果改写 Docker、Dockerfile、`RLIMIT_AS`、OCR 崩溃 6 行，第 7.4 节加 2 行，见 `docs/changes/windows-2026-11-25-核对.md`；这一轮没有测新代码）。再上一次：2026-11-23（按 Windows 第四轮（W4–W8，执行者 Codex，基线 `fd0b5eb`）的核对结果更新：第 4 节删除已验证的 14 行、改写 16 行，第 6.2 节删去 OS-6，第 7.2 节改写 2 行，第 7.3 节删 2 行、改写 3 行，新增第 7.4 节；核对见 `docs/changes/windows-2026-11-23-核对.md`。再上一次：2026-11-21（20:40 按 Windows 第一轮（W1–W3，执行者 Codex，基线 `8fb5830`）的核对结果更新：删除第 1、3 节的 T24g 1 项、T24i 2 项（Windows `output/windows-w1/backend.xml` 中通过），删除第 4 节已由 W3 原始数据证实的 4 行、改写 7 行，第 7 节新增 7.3；核对见 `docs/changes/windows-2026-11-21-核对.md`。同日 14:37 补登 T24p 漏登的一项，并注明 T24d、T24k、T24l、T24m、T24o 的条目已排进 `windows任务书.md` W5；同日稍早，T24s 完成后登记前端界面优化的 3 项未验证性质，见第 4 节“T24s 前端界面优化”；自动化测试的合计不变。同日稍早：按 T24k–T24n 的提交修正汇总数字和 Windows 未覆盖范围，没有运行任何测试。再上一次：2026-11-19 T24i 完成后，按 Barry 批准整理，并删除 Windows 第二轮已通过的 38 项）
 
 这里列出**已经写好但从未实际执行过**的测试，以及其他没有经过验证的性质。
 规则来自 GLOBAL.md“测试执行限制与代码验证要求”：跑不了的测试不强行执行、不安装工具，
@@ -53,11 +53,11 @@ T05（存储）、T09（PDF 解析器）、T11（Word、Excel、图片解析器�
 | 真实后端经开发代理的访问 | **部分验证。** T05–T10 核查时启动了真实后端（数据库地址指向不存在的端口）和真实的前端开发代理，用 curl 验证了不需要数据库的路径：健康检查、数据库不可用返回 503、未登录 401、参数校验 422、未登录上传（multipart 经代理）401、超大上传 413。需要数据库的路径（登录成功之后的一切）仍未验证 | DEVPLAN §5 核查记录 |
 | Windows 上的运行 | 2026-11-23 Windows 第四轮（W6 12.2，基线 `fd0b5eb`）：backend 950 项中 6 项、shared 108 项中 2 项因 WinError 1314 失败，其余通过，收集到的用例与 Mac 在同一提交上完全相同；OCR Worker、CLIP（含真实模型）、前端 93 项、ruff 都通过。之前三轮的情况见 DEVPLAN §5。`fd0b5eb` 之后只改了前端（T24v–T24z），在 Windows 上没有跑过（`windows任务书.md` 第 17.2 节） | DEVPLAN §5“T00–T19 补测”“Windows 第二轮补测” |
 | PDF 解析器在真实文件上的表现 | T09 的测试用 PyMuPDF 现场生成的 PDF；没有用真实的扫描件、多栏排版、带表格或带水印的 PDF 验证过，阈值 20 也没有实验依据 | `decisions.md` D20 |
-| Word、Excel、图片解析器在真实文件上的表现 | T11 的测试文件是用 python-docx、openpyxl、PyMuPDF 现场生成的；没有用 Microsoft Word / Excel / WPS 实际保存的文件、手机或相机拍的照片验证过。尤其是 Excel 公式的缓存值，测试里是手工改 XML 模拟的 | `decisions.md` D24 |
+| Word、Excel、图片解析器在真实文件上的表现 | T11 的测试文件是用 python-docx、openpyxl、PyMuPDF 现场生成的；没有用 Microsoft Word / Excel / WPS 实际保存的文件、手机或相机拍的照片验证过。尤其是 Excel 公式的缓存值，测试里是手工改 XML 模拟的 | `decisions.md` D24 |（2026-12-01：WPS 保存的 Word、2 份 Excel 保存的表格、截图都解析成功；仍缺 Microsoft Word 保存的文件、带公式和多工作表的 Excel、手机照片）
 | mapping 文件随安装包发布 | T17 起 mapping 在 `shared/text_index/mappings/`，`shared/pyproject.toml` 声明了 package-data（`shared.text_index` 下的 `mappings/*.json`）。两个环境都是 editable 安装，没有做过普通安装来验证文件确实被打包。验证方法：在一个临时虚拟环境里 `pip install ./shared`（会联网下载依赖，按规则先征得同意），然后确认 `site-packages/shared/text_index/mappings/` 下有两个 JSON 文件 | `decisions.md` D26、D30 |
 | B0–B2 实验 | **流程已验证（2026-11-21 Windows 第一轮 W3）：** 用 DocVQA 500 张英文扫描页在真实 PostgreSQL、OpenSearch 上跑通了导入、处理和运行，Claude 用 `results.jsonl` 独立重算的指标与 `metrics.json` 一致。DocVQA 只有英文文字型查询，数字不能当论文结论；**正式评测数据集和标注仍然没有**（T25） | `decisions.md` D32 |
 | 一致性检查对真实 OpenSearch 的操作 | **已验证（2026-11-23 Windows 第四轮，W4–W8，基线 `fd0b5eb`，核对见 `docs/changes/windows-2026-11-23-核对.md`）：** W5 11.3 在真实 OpenSearch 上做了新建索引后的检查（没有误报）、人为制造结构差异、`rebuild-indices` 与 `--force` 重建；W6 12.4 在 500 个文档上做了单个文档重建（片段与向量）、孤立文件删除，修复后计数不变。检索服务不可用时 `repair` 多打的一行误导提示，T24af 已修，待任务书第 17.17 节看实际输出 | `decisions.md` D31 |
-| OCR 在真实文件上的表现 | 只用 PyMuPDF 现场生成的扫描版 PDF 页、图片和空白图验证过；没有真实扫描件、手机照片、多栏排版、竖排或手写文字 | `decisions.md` D30 |
+| OCR 在真实文件上的表现 | 只用 PyMuPDF 现场生成的扫描版 PDF 页、图片和空白图验证过；没有真实扫描件、手机照片、多栏排版、竖排或手写文字 | `decisions.md` D30 |（2026-12-01：知网论文的无文本层页和一张截图已识别；多栏界面截图的 OCR 文本会把相邻栏交错拼接；仍缺真实扫描件、手机照片；没有 Barry 人工抄录的标准文本，算不了 CER）
 | OCR 子进程的内存上限 | `OCR_WORKER_MEMORY_LIMIT_MB` 用 `RLIMIT_AS` 实现，只在 Linux 上有效；本机（macOS）启动时打印“无法设置识别子进程的内存上限”，只受超时保护。没有在 Linux 上验证过 | `decisions.md` D16、D30 |
 | smartcn 的切分效果 | **英文部分有数据（2026-11-23 Windows 第四轮，W4–W8，基线 `fd0b5eb`，核对见 `docs/changes/windows-2026-11-23-核对.md`）：** W8 16.6 实测 smartcn 对英文转小写、做 Porter 词干化、不去停用词、在标点处切开（详见核对记录第 3 节）。中文切分对 B0–B2 的影响仍要到阶段五（T25 之后） | `decisions.md` A13 |
 | cleanup 硬删除与续租的配合 | 硬删除后任务记录被级联删除，父进程的下一次续租会把子进程按“租约丢失”终止。代码把硬删除放在最后一步来规避，但真实时序没有观察过 | `decisions.md` D27 |
@@ -74,7 +74,7 @@ T20 的测试都在本机实际运行过（接口测试 39 项，真实模型测
 |---|---|---|
 | CPU 以外的设备 | `CLIP_DEVICE=mps`、`cuda` 从未运行；只核对过“选了不支持的设备就报错退出”的代码 | `decisions.md` D33 |
 | 其他操作系统 | macOS（arm64）、Windows（W1、W6 12.2 真实模型 17 项通过，W7 13.1 跨机器向量一致）都运行过；Linux 没有测 | `decisions.md` D33 |
-| 真实图片 | 测试图片都是现场生成的纯色或色块图。真实照片、带 EXIF 的手机照片、渐进式 JPEG、接近 50 MB 的大图没有测 | — |
+| 真实图片 | 测试图片都是现场生成的纯色或色块图。真实照片、带 EXIF 的手机照片、渐进式 JPEG、接近 50 MB 的大图没有测 | — |（2026-12-01：W9 补交的 2 张图都没有 EXIF，带 EXIF 方向的手机照片仍没测）
 | 并发与长时间运行 | **部分数据（2026-11-23 Windows 第四轮，W4–W8，基线 `fd0b5eb`，核对见 `docs/changes/windows-2026-11-23-核对.md`）：** W7 13.3 在 OCR 负载下连续 400 次检索，图像通道全部 ok；没有并发压测，没有长时间运行观察内存；吞吐和内存留给 T27 | DEVPLAN T27 |
 
 ### T15–T19 复核修正（2026-11-17 登记，见 `decisions.md` D34）
@@ -470,6 +470,8 @@ cd <项目目录> && docker compose --env-file .env -f deploy/docker-compose.yml
 | backend | `tests/unit/test_storage.py::test_symlinked_temp_directory_refused_at_startup` |
 | shared | `tests/test_storage_keys.py::test_symlinked_directory_is_rejected`、`test_symlinked_file_is_rejected` |
 
+**2026-12-01 更新：这 8 项在 Windows 上全部通过**（shared 2 项见 W9 17.9，backend 6 项见 W10 18.4，管理员终端），不再是未通过项，保留本节作为记录。
+
 补测方法：打开 Windows“开发人员模式”，注销重登，`whoami /priv` 确认有 `SeCreateSymbolicLinkPrivilege`，再重跑 backend 和 shared；或用有该权限的管理员终端。不能改成 junction：这些测试验证的就是符号链接逃逸。这 8 项在 macOS 本机一直通过。
 
 ### 7.2 仍未测试
@@ -501,17 +503,13 @@ cd <项目目录> && docker compose --env-file .env -f deploy/docker-compose.yml
 
 | 项目 | 说明 | 后续 |
 |---|---|---|
-| 8 项符号链接测试 | **2026-11-26：** 权限已经有了，shared 2 项通过；backend 6 项因为指定的 `--basetemp` 目录不存在（WinError 3）没跑起来 | 换一个存在的临时目录重跑 backend 6 项 |
 | 采样脚本把 OCR 识别子进程归错组 | 任务书第 13.2、16.2 节的脚本按命令行归组，multiprocessing 启动的识别子进程被归进 `python_other`。W7 的合计峰值因此少算约 3 GB，已按原始数据更正；W8 16.5 汇总里的内存数字同样受影响 | 任务书第 17.2 节换成按父进程归组的新脚本 |
-| 真实文件、人工核对、真实拖拽 | W6 12.9、12.10，W8 16.7 B，W4 10.3 都需要 Barry 本人准备或操作，这一轮没做 | 任务书第 17.7、17.10、17.11 节 |
+| 真实文件、人工核对、真实拖拽 | W6 12.9、12.10，W8 16.7 B，W4 10.3 都需要 Barry 本人准备或操作。**2026-12-01：** 12.10 的预览页和中文高亮已用 8 份样本通过脚本导出并核对（W9 17.10，见 `docs/changes/windows-2026-12-01-核对.md`）；12.9 的样本不齐（没有扫描 PDF、手机照片、Word 保存的中文文档、带公式的 Excel），人工抄录是 AI 代抄且字数不足，不能算 CER；拖入（17.7）、30 条漏检核对（17.11）仍未做 | 任务书第 17.7、17.10、17.11 节 |
 
 ### 7.5 Windows W9（2026-11-26，基线 `e1d61eb`）的发现
 
-核对见 `docs/changes/windows-2026-11-26-核对.md`。
+核对见 `docs/changes/windows-2026-11-26-核对.md`。**2026-12-01 W10（基线 `327c674`）：** Bug 1（T24ah）、Bug 2（T24ai）、`git_dirty`（T24aj）三行都已在 Windows 上验证，已删除，见 `docs/changes/windows-2026-12-01-核对.md`。
 
 | 项目 | 说明 | 后续 |
 |---|---|---|
-| 数据库停掉时后端接口一直挂着（Bug 1） | `make_engine()` 没有连接超时；Windows 上 psycopg 连被拒绝的端口会一直等到超时，不设就一直等。`/api/auth/me` 超过 90 秒不返回 | **T24ah 已修**（2026-11-26）：macOS 上用只监听不回应的端口复现并验证约 2 秒返回 503。**未测试（Not Tested）**：Windows 上重测（`windows任务书.md` 第 18.5 节，含第 17.6 节第 3a 步）；改过的集成测试夹具 `tests/integration/conftest.py` 和 Alembic 迁移入口 `app/db/migrations/env.py` 没有对真实 PostgreSQL 跑过（代码已复核：只多传一个超时参数；第 18.3 节安排） |
-| `test_database_address_is_hidden` 在 Windows 上失败（Bug 2） | 测试依赖真实网络错误的文字里带地址，Windows 上得到的是超时，不带地址；被测函数没有问题 | **T24ai 已修**（2026-11-26）：改用写死的驱动错误文字，macOS 上通过。**未测试（Not Tested）**：Windows 上重跑（第 18.3 节） |
-| 实验记录的 `git_dirty` 总是 true | `git status --porcelain` 把未跟踪的输出目录也算进去 | **T24aj 已修**（2026-11-26）：改为 `--untracked-files=no`，macOS 上用临时仓库验证。**未测试（Not Tested）**：Windows 上实际跑一次实验，看 `config.json` 的 `git_dirty`（第 18.6 节） |
 | `_forcemerge` 清除已删除文档的效果 | 已删除文档只占 0.38%，低于清理门槛，没有清；“已删除文档影响 BM25 统计值”的解释没有被直接证实 | 不再安排；排名稳定性已验证 |
