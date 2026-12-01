@@ -166,7 +166,7 @@ BARRY zou/
   -   🧪 删除后立即查不到；取消共享后立即查不到；同一文件不重复出现；服务故障与"无结果"可以区分
 - [x] **T16 前端检索页**
   -   搜索框、结果列表（文件名 + 命中片段高亮 + 来源位置）、PDF 用 pdf.js 打开并跳到对应页、Word/Excel 显示抽取文本
-  -   **里程碑 MVP-0（打 tag `mvp-0`）：** 上传 PDF/Word → 检索 → 定位到页/段落 → 删除后搜不到（T16 完成时**未达成**，没有打 tag，原因见 §5 T16。2026-11-16 补测后：数据库与 OpenSearch 测试已通过、高亮转义已在真实 OpenSearch 上确认；剩余前后端浏览器联调，见 §4）
+  -   **里程碑 MVP-0（打 tag `mvp-0`）：** 上传 PDF/Word → 检索 → 定位到页/段落 → 删除后搜不到（T16 完成时**未达成**，原因见 §5 T16。**2026-12-01 达成，已打 tag `mvp-0`，指向 `327c674`**（Windows W10 的基线，最后一个完整在 Windows 上验证过的提交）。依据：数据库与 OpenSearch 集成测试通过（2026-11-16、W2、W10）；前端接真实后端联调已做——W2（2026-11-19）走通注册、登录、上传、OCR 检索、删除、共享，W4（2026-11-23）核对文件页、检索页、预览页，见 `docs/untested.md` 第 4 节）
 - [x] **T17 M6 OCR Worker** 🔒（ocr 环境）
   -   `services/ocr_worker`：只领取 ocr 任务；图片或 PDF 页 → OCRResult → 生成 `source_type=ocr` 的 chunks → 创建索引任务
   -   模型路径来自配置，缺失时启动报错；记录模型名称和版本
@@ -179,7 +179,7 @@ BARRY zou/
   -   `metrics.py`：P@K、R@K、nDCG@K（🧪 用手算的小例子验证）
   -   `runner.py`：读取配置（通道开关、参数）→ 调用 M11 → 保存每条查询的原始排名 → 输出指标，并按查询类型分层
   -   配置 B0、B1、B2
-  -   **里程碑 MVP-1（打 tag `mvp-1`）：** 四类格式 + OCR 可检索；B0–B2 能在小标注集上跑出真实数字（T19 完成时**未达成**，没有打 tag，原因见 §5 T19。2026-11-16 补测后：OCR 全链路与 `test_experiments_db.py` 已通过，剩余阻塞只有评测数据和标注）
+  -   **里程碑 MVP-1（打 tag `mvp-1`）：** 四类格式 + OCR 可检索；B0–B2 能在小标注集上跑出真实数字（T19 完成时**未达成**，原因见 §5 T19。**2026-12-01 仍没有打 tag**：四类格式和 OCR 可检索已达成（OCR 全链路 2026-11-16 通过）；B0–B2 的真实数字已经在公开数据集 DocVQA 上跑出（W3，2026-11-21，10 个配置各 3 次，指标经独立重算一致），但它是验证流水线用的公开数据集，不是论文用的评测集。DocVQA 算不算这里说的“小标注集”，由 Barry 决定；按论文评测集（T25）算，则仍待数据和标注）
 
 ### 阶段四：图像检索与融合（W10–W12）
 
@@ -200,7 +200,7 @@ BARRY zou/
   -   结果中显示图片缩略图、命中通道标记；某通道不可用时给出提示
 - [x] **T24 B3 与消融配置**
   -   B3、去掉 OCR、去掉 CLIP、只用 CLIP、RRF 不同 k 值
-  -   **里程碑 MVP-2（打 tag `mvp-2`）：** 完整演示流程；关闭 CLIP 后基础检索不受影响——**未达成，没有打 tag**：数据库、OpenSearch、CLIP 的端到端联调都没做，评测数据集也还没有（与 MVP-0 相同，见 decisions.md D38）
+  -   **里程碑 MVP-2（打 tag `mvp-2`）：** 完整演示流程；关闭 CLIP 后基础检索不受影响——（T24 完成时**未达成**，见 decisions.md D38。**2026-12-01 达成，已打 tag `mvp-2`**，指向 `327c674`：数据库、OpenSearch、OCR、CLIP 的端到端联调已做（W2–W4）；关闭 CLIP 后基础检索不受影响——W4 在真实后端上核对了 CLIP 停服降级与恢复；B3 与消融配置在 DocVQA 上跑过（W3）。固定的演示数据和脚本属于 T32，没有做。注意 `mvp-1` 没有打，见上面 T19 处）
 
 ### 插入任务（2026-11-19 Barry 批准，T25 之前做）
 
@@ -308,7 +308,7 @@ BARRY zou/
   - **仍未验证：** 8 项符号链接测试在普通权限的 Windows 上失败（WinError 1314，环境权限问题），以管理员权限重跑后通过；前端与真实后端的浏览器联调（T10、T16）；OCR 与 CLIP 同时运行的内存（OS-6，CLIP 尚未实现）；IK 分词器（没有匹配 OpenSearch 2.19.1 的版本）；真实扫描件、手机照片、Office 实际保存的文件；Dockerfile 构建。
   - **测试项数变化：** untested.md 记的是 188 项，实际收集到 190 项（`test_migrations.py` 13→14，`test_auth.py` 19→20），更新 untested.md 时一并核对。
 - **MVP-0 验收前必须做（T16 记录）**
-  - ~~在有 PostgreSQL 和 OpenSearch（带 analysis-smartcn）的环境里补跑全部集成测试~~（2026-11-16 已在 Windows 验证副本上完成，190/190 通过，修复已于 2026-11-17 合入）。还需要把前端接到真实后端联调一遍：上传 PDF、Word → 等处理完成 → 检索 → 定位到页或段落 → 删除后搜不到。通过后再打 tag `mvp-0`。
+  - ~~在有 PostgreSQL 和 OpenSearch（带 analysis-smartcn）的环境里补跑全部集成测试~~（2026-11-16 已在 Windows 验证副本上完成，190/190 通过，修复已于 2026-11-17 合入）。还需要把前端接到真实后端联调一遍：上传 PDF、Word → 等处理完成 → 检索 → 定位到页或段落 → 删除后搜不到。通过后再打 tag `mvp-0`。（2026-12-01：联调已由 W2、W4 完成，`mvp-0` 已打。）
   - ~~高亮摘要的 HTML 转义要在真实 OpenSearch 上确认（untested.md OS-10）~~（2026-11-16 已确认：`<script>` 被转义，只保留 `<em>`）。前端已对摘要做白名单清洗，只放行 `<em>`。
 - **打包体积（T16 记录）**
   - ~~Vite 提示主包（约 874 KB）和 pdf.worker（约 1.27 MB）超过 500 KB。worker 本来就是单独加载的；主包可以在 T30 部署前考虑按需引入 Element Plus（D22）。~~（Barry 于 2026-11-21 批准，T24p 已完成：主包 349 KB）
@@ -473,6 +473,7 @@ BARRY zou/
 | Windows 第五轮核对 | 2026-11-25 | 217381f | 由 Codex 在 Barry 的 Windows 机器上执行，**测的代码是 `54d9760`**（不含 T24v–T24ac），任务书 W9 基本没有开始；Barry 告知后由本会话快进到 `217381f` 并核对原始数据。**完成：** W8 16.8 对照组、Docker Desktop 上的 compose 与 OpenSearch 镜像（OS-7 基本完成）、Linux 容器里的 `RLIMIT_AS`（部分）。**OCR 崩溃：** 复现了，但编排脚本取 `.ProcessId` 导致 Worker 没停掉、逐轮累积，“单 Worker 退化”不成立；按实际活着的数量重算：≤4 个 24 个任务 0 失败，≥5 个 10 轮每轮都有崩溃，日志有“页面文件太小”，判断为内存耗尽（`0xC0000005` 的因果是推断）。改良方案见任务书第 17.14 节。Docker Desktop、WSL、镜像装在 Windows 测试机上，Barry 说明不需要管（`docs/downloads.md` 第 5 节只作记录）。核对记录 `docs/changes/windows-2026-11-25-核对.md` |
 | Windows W9 核对 | 2026-11-26 | 0629caa | 执行方在 Barry 的 Windows 机器上按 `windows任务书.md` 第 17 节执行，**测的代码是 `e1d61eb`**（含 T24aa–T24ag、T24ba–T24bh）；Barry 告知后由本会话快进到 `0629caa` 并核对原始数据。**完成：** 17.2（backend 1052 项中只有 6 项符号链接和 1 项测试写法问题失败；从没运行过的 12 项集成测试全部通过；mapping hash 与 Mac 一致）、17.1 Docker 补测（OS-7）、17.3、17.4、17.5、17.8、17.14、17.15、17.16、17.17；17.6 发现 Bug 1。**结论：** T24aa–T24ag 在 Windows 上全部验证；16 GB 机器上最多开 3 个 OCR Worker。**未完成：** 17.7、17.10、17.11（Barry 本人）；17.9 权限已有，shared 2 项通过，backend 6 项因临时目录不存在没跑起来。核对记录 `docs/changes/windows-2026-11-26-核对.md` |
 | Windows W10 核对 | 2026-12-01 | 1537967 | 执行方在 Barry 的 Windows 机器上按 `windows任务书.md` 第 18 节执行，**测的代码是 `327c674`**（含 T24ah–T24ak，不含 T24al、T24am、T25a）；本地与 GitHub 同为 `1537967`，没有新的要拉取。**完成：** 18.2、18.3（backend 1056 项：1049 通过，6 项符号链接因普通终端无权限失败，1 项 Windows 上按设计跳过；T24ai 的测试和 T24ah、T24aj 新增的 4 项都通过；全部集成测试通过；ruff 通过）、18.4（6/6 通过，8 项符号链接测试在 Windows 上全部通过）、18.5（A–G 通过：数据库停掉时 5 秒返回 503，设 2 秒则 2 秒返回；命令行不挂起；Bug 1 已修）、18.6（`git_dirty` 为 False）。**核对中发现：** 任务书 18.7 的验收写得不准（Claude 的错，已改）；12.10 第 2 步的 `view=` 预期写错（已改）；SHA-256 有 2 个日志类文件对不上，不影响结论。W9 17.10 补交的 8 份真实样本：全部解析成功、预览与高亮核对通过，但样本不齐（无扫描 PDF、手机照片）、抄录是 AI 代抄，算不了 CER。**未完成：** 17.7、17.11、17.10 缺的样本和人工抄录（Barry 本人）；T24al、T25a 等合并进来的代码和 `后端六项联调测试计划.md` 还没在 Windows 上跑（已随 `77e5deb` 推送到 GitHub，等 Windows 拉取执行）。核对记录 `docs/changes/windows-2026-12-01-核对.md` |
+| MVP 里程碑 | 2026-12-01 | 327c674 | Barry 于 2026-12-01 要求“更新并打 tag”。更新 DEVPLAN §3 里 MVP-0/1/2 三处过期的状态说明（写于 W1 之前，仍写着联调没做）；给 `327c674`（Windows W10 的基线）打 `mvp-0`、`mvp-2` 两个带说明的 tag。`mvp-1` 没有打：B0–B2 的真实数字只来自公开数据集 DocVQA，论文评测集（T25）还没有，是否算达成由 Barry 决定。tag 只在本地，没有推送。没有改代码 |
 | T24aa | 2026-11-23 | da6f29a | Barry 于 2026-11-23 批准（“先修 Ctrl+C”，来自 Windows 第四轮核对 §2 第 1、2 条）；不带 🔒。`backend/app/worker/runner.py`、`services/ocr_worker/ocr_worker/engine_process.py` 各加 `_poll`：`poll()` 遇到 `InterruptedError`（Windows 上按 Ctrl-C 时抛出，W6 12.7 实测）按剩余时间接着等；通用 Worker 子进程入口忽略 SIGINT（原来会把 `KeyboardInterrupt` 当作一次可重试的失败）。没有改表结构、接口、配置、附录 A，没有新依赖。已执行：`backend/` pytest 725 passed、229 skipped；`services/ocr_worker/` pytest 75 passed、4 skipped；ocr 环境真实识别 4 项通过；两处 ruff 通过；去掉修复后新增测试按预期失败。**未测试（Not Tested）**：Windows 上真实按 Ctrl+C（`windows任务书.md` 第 17.5 节）、macOS 上对着真实 Worker 按 Ctrl+C（本机没有 PostgreSQL），已登记 `docs/untested.md`。修改记录 `docs/changes/T24aa.md`，决策 D52 |
 | T24ab | 2026-11-23 | 3d1eaf2 | Barry 于 2026-11-23 批准（“先修 R1”）；不带 🔒。新增 `shared/parent_watch.py`，`runner.py`、`engine_process.py` 的子进程入口调用：父进程被强制结束时子进程立即退出（W6 12.5 日志显示原来会继续跑完）。没有改表结构、接口、配置、附录 A，没有新依赖。已执行：`backend/` 726 passed、229 skipped；`shared/` 109 passed；`services/ocr_worker/` 76 passed、4 skipped；ocr 环境真实识别 4 项通过；三处 ruff 通过；去掉看门狗后两项强杀测试失败，恢复后各重复 6 次通过。**未测试（Not Tested）**：Windows 上的强制结束、真实 Worker 上的强制结束（`windows任务书.md` 第 17.5 节 C），已登记 `docs/untested.md`。顺带更正：代码复核建议里“退出码不同没有问题”的说法是错的，改列为 R5。修改记录 `docs/changes/T24ab.md`，决策 D53 |
 | T24ac | 2026-11-23 | 664e54a | Barry 于 2026-11-23 批准（“修 R5”）；不带 🔒。`ocr_worker/__main__.py` 收到停止信号返回 130（与通用 Worker 一致），做满任务数仍返回 0；新增 `tests/test_main.py` 4 项。没有改表结构、接口、配置、附录 A，没有新依赖。已执行：`services/ocr_worker/` 80 passed、4 skipped；ocr 环境真实识别 4 项通过；ruff 通过；改之前新增测试 3 项失败；用真实信号驱动真实循环：bash 改之前被重新拉起、改之后停下，zsh 前后都能停。backend、shared 没有改动，没有重跑。**未测试（Not Tested）**：Windows 的 `run_ocr_worker_loop.ps1`（`windows任务书.md` 第 17.5 节 D），已登记 `docs/untested.md`。修改记录 `docs/changes/T24ac.md`，决策 D54 |
