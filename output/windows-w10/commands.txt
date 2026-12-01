@@ -1,0 +1,24 @@
+﻿[2026-12-01 10:29:01] exit=0 | 18.2: git rev-parse HEAD && git status --porcelain > output/windows-w10/git-head.txt
+[2026-12-01 10:29:08] exit=0 | 18.3: backend pytest --collect-only -q > output/windows-w10/backend-collect.txt
+[2026-12-01 10:38:42] exit=1 | 18.3: backend full pytest (TEST_DATABASE_URL=docmgr_w10_test, TEST_OPENSEARCH_URL=9200) --basetemp=w10-data/pytest-tmp-backend --junitxml=output/windows-w10/backend.xml
+[2026-12-01 10:38:43] exit=0 | 18.3: backend ruff check .
+[2026-12-01 10:38:43] exit=0 | 18.3: backend ruff format --check .
+[2026-12-01 11:23:33] exit=0 | 18.5 precheck: python -m app.modules.consistency check (docmgr_ui, ui_)
+[2026-12-01 11:23:46] exit=0 | 18.5: pg_ctl stop (before Steps A/B/C)
+[2026-12-01 11:23:51] exit=0 | 18.5 A: GET /api/auth/me while PG stopped -> status=503 elapsed=5.021s
+[2026-12-01 11:24:06] exit=0 | 18.5 B: 3x GET /api/auth/me while PG stopped -> timings=5.009s, 5.012s, 5.011s
+[2026-12-01 11:24:22] exit=0 | 18.5 C: browser reload retained (10.136s) + /login db unavailable (4.731s)
+[2026-12-01 11:24:25] exit=0 | 18.5 D: pg_ctl start
+[2026-12-01 11:24:28] exit=0 | 18.5 D: recheck cleared + GET /api/auth/me -> status=200 (0.073s)
+[2026-12-01 11:24:39] exit=0 | 18.5 E: restart API with DATABASE_CONNECT_TIMEOUT_SECONDS=2 and stop PG
+[2026-12-01 11:24:41] exit=0 | 18.5 E: DATABASE_CONNECT_TIMEOUT_SECONDS=2 GET /api/auth/me -> status=503 elapsed=2.011s
+[2026-12-01 11:24:56] exit=1 | 18.5 F-1: python -m app.modules.consistency check (PG stopped, elapsed=7.098s)
+[2026-12-01 11:24:56] exit=1 | 18.5 F-2: python -m alembic current (PG stopped, elapsed=6.467s)
+[2026-12-01 11:24:58] exit=0 | 18.5 G: pg_ctl start
+[2026-12-01 11:25:01] exit=0 | 18.5 G: python -m app.modules.consistency check (PG restarted, elapsed=2.812s)
+[2026-12-01 11:25:21] exit=0 | 18.6: git status --porcelain > output/windows-w10/git-status-all.txt
+[2026-12-01 11:25:21] exit=0 | 18.6: git status --porcelain --untracked-files=no > output/windows-w10/git-status-tracked.txt
+[2026-12-01 11:25:22] exit=0 | 18.6: python machine_info()['git_dirty'] > output/windows-w10/git-dirty.txt
+[2026-12-01 11:46:47] exit=4 | 18.4: backend 6 symlink tests -> output/windows-w10/symlink-backend.xml
+[2026-12-01 11:47:04] exit=4 | 18.4: backend 6 symlink tests -> output/windows-w10/symlink-backend.xml
+[2026-12-01 11:48:19] exit=0 | 18.4: backend 6 symlink tests -> output/windows-w10/symlink-backend.xml

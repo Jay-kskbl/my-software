@@ -1,0 +1,89 @@
+{
+  "executed_at": "2026-12-01T03:23:24.413Z",
+  "database": "docmgr_ui",
+  "index_prefix": "ui_",
+  "browser": "Google Chrome 158.0.8127.37",
+  "precheck": {
+    "exit_code": 0,
+    "elapsed_s": 4.568
+  },
+  "steps": {
+    "A": {
+      "status": 503,
+      "code": "DATABASE_UNAVAILABLE",
+      "elapsed_s": 5.021,
+      "pass": true
+    },
+    "B": {
+      "runs": [
+        {
+          "run": 1,
+          "status": 503,
+          "code": "DATABASE_UNAVAILABLE",
+          "elapsed_s": 5.009
+        },
+        {
+          "run": 2,
+          "status": 503,
+          "code": "DATABASE_UNAVAILABLE",
+          "elapsed_s": 5.012
+        },
+        {
+          "run": 3,
+          "status": 503,
+          "code": "DATABASE_UNAVAILABLE",
+          "elapsed_s": 5.011
+        }
+      ],
+      "pass": true
+    },
+    "C": {
+      "reload_elapsed_s": 10.136,
+      "url_after_reload": "http://127.0.0.1:5173/login",
+      "token_retained": true,
+      "retained_msg_shown": true,
+      "me_503_count": 2,
+      "login_db_unavailable_elapsed_s": 4.731,
+      "db_unavailable_msg_shown": true,
+      "screenshots": [
+        "dbdown/C1-pg-down-retained.png",
+        "dbdown/C2-login-db-unavailable.png"
+      ],
+      "pass": true
+    },
+    "D": {
+      "recheck_elapsed_s": 2.479,
+      "warning_cleared": true,
+      "me_status": 200,
+      "me_elapsed_s": 0.073,
+      "screenshot": "dbdown/D-recheck-recovered.png",
+      "pass": true
+    },
+    "E": {
+      "connect_timeout_seconds": 2,
+      "status": 503,
+      "code": "DATABASE_UNAVAILABLE",
+      "elapsed_s": 2.011,
+      "pass": true
+    },
+    "F": {
+      "consistency_check": {
+        "exit_code": 1,
+        "elapsed_s": 7.098,
+        "pass": true
+      },
+      "alembic_current": {
+        "exit_code": 1,
+        "elapsed_s": 6.467,
+        "pass": true
+      },
+      "pass": true
+    },
+    "G": {
+      "exit_code": 0,
+      "elapsed_s": 2.812,
+      "same_as_precheck": true,
+      "pass": true
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "executed_at": "2026-12-01T03:35:09.621Z",
+  "database": "docmgr_w9_real",
+  "index_prefix": "w9real_",
+  "documents": [
+    {
+      "name": "1-毕业设计（论文）选题申报（审查）表",
+      "kind": "word",
+      "filename": "1-毕业设计（论文）选题申报（审查）表.docx",
+      "document_id": "377dc6c1-81e4-4fa7-ae91-d197626d8686",
+      "status": "succeeded",
+      "chunk_count": 2,
+      "ocr_chunk_count": 0,
+      "locator_types": [
+        "docx_para"
+      ],
+      "tasks": [
+        {
+          "task_type": "parse",
+          "status": "succeeded",
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "name": "算法设计与分析复习资料",
+      "kind": "word",
+      "filename": "算法设计与分析复习资料.docx",
+      "document_id": "c0d939b8-4310-4b1c-bc47-79493faa2a0b",
+      "status": "succeeded",
+      "chunk_count": 20,
+      "ocr_chunk_count": 0,
+      "locator_types": [
+        "docx_para"
+      ],
+      "tasks": [
+        {
+          "task_type": "parse",
+          "status": "succeeded",
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "name": "番",
+      "kind": "excel",
+      "filename": "番.xlsx",
+      "document_id": "ff572e89-f370-4524-a023-9c3f88aaec17",
+      "status": "succeeded",
+      "chunk_count": 6,
+      "ocr_chunk_count": 0,
+      "locator_types": [
+        "xlsx_range"
+      ],
+      "tasks": [
+        {
+          "task_type": "parse",
+          "status": "succeeded",
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "name": "第十二届物理实验竞赛（校赛）复赛观众有效报名表",
+      "kind": "excel",
+      "filename": "第十二届物理实验竞赛（校赛）复赛观众有效报名表.xlsx",
+      "document_id": "08d14d0a-9365-41fe-8f9a-0818c8636975",
+      "status": "succeeded",
+      "chunk_count": 3,
+      "ocr_chunk_count": 0,
+      "locator_types": [
+        "xlsx_range"
+      ],
+      "tasks": [
+        {
+          "task_type": "parse",
+          "status": "succeeded",
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "name": "算法选择题易错点总结",
+      "kind": "pdf",
+      "filename": "算法选择题易错点总结.pdf",
+      "document_id": "fb3c19fc-a11d-49cc-994c-4703c4abd90f",
+      "status": "succeeded",
+      "chunk_count": 7,
+      "ocr_chunk_count": 0,
+      "locator_types": [
+        "pdf_page"
+      ],
+      "tasks": [
+        {
+          "task_type": "parse",
+          "status": "succeeded",
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "name": "基于分布式存储的非结构化文档管理与分析_彭亮(1)",
+      "kind": "pdf",
+      "filename": "基于分布式存储的非结构化文档管理与分析_彭亮(1).pdf",
+      "document_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9",
+      "status": "succeeded",
+      "chunk_count": 20,
+      "ocr_chunk_count": 1,
+      "locator_types": [
+        "pdf_page"
+      ],
+      "tasks": [
+        {
+          "task_type": "ocr",
+          "status": "succeeded",
+          "attempts": 1
+        },
+        {
+          "task_type": "parse",
+          "status": "succeeded",
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "name": "Snipaste_2026-11-26_11-35-29",
+      "kind": "image",
+      "filename": "Snipaste_2026-11-26_11-35-29.png",
+      "document_id": "9ad0bbca-8116-4bfa-90b8-149eb9ece5bb",
+      "status": "succeeded",
+      "chunk_count": 4,
+      "ocr_chunk_count": 4,
+      "locator_types": [
+        "image"
+      ],
+      "tasks": [
+        {
+          "task_type": "ocr",
+          "status": "succeeded",
+          "attempts": 1
+        },
+        {
+          "task_type": "embed",
+          "status": "pending",
+          "attempts": 2
+        },
+        {
+          "task_type": "parse",
+          "status": "succeeded",
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "name": "f874e02550d499bcc221aef8969b8874",
+      "kind": "image",
+      "filename": "f874e02550d499bcc221aef8969b8874.jpg",
+      "document_id": "0b7b6b45-5c86-4a84-8c6c-ba9a248c8bc6",
+      "status": "succeeded",
+      "chunk_count": 1,
+      "ocr_chunk_count": 1,
+      "locator_types": [
+        "image"
+      ],
+      "tasks": [
+        {
+          "task_type": "embed",
+          "status": "pending",
+          "attempts": 2
+        },
+        {
+          "task_type": "ocr",
+          "status": "succeeded",
+          "attempts": 1
+        },
+        {
+          "task_type": "parse",
+          "status": "succeeded",
+          "attempts": 1
+        }
+      ]
+    }
+  ],
+  "preview": {
+    "step1_pdf": {
+      "document_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9",
+      "chunk_count": 0,
+      "ocr_chunk_count": 0,
+      "screenshot": "preview/pdf-extracted.png"
+    },
+    "step2_ocr_hit": {
+      "query": "系统",
+      "url": "http://127.0.0.1:5173/documents/9ad0bbca-8116-4bfa-90b8-149eb9ece5bb?chunk=9ad0bbca-8116-4bfa-90b8-149eb9ece5bb:c1-m500-o50-8c7eff2e2b4f:1000000002&q=%E7%B3%BB%E7%BB%9F",
+      "has_view_param": false,
+      "screenshot": "preview/ocr-hit-preview.png"
+    },
+    "step3_highlights": [
+      {
+        "index": 1,
+        "query": "分布式存储",
+        "hit_count": 1,
+        "top_filename": "基于分布式存储的非结构化文档管理与分析_彭亮(1).pdf",
+        "has_em_highlight": true,
+        "json": "preview/search-1.json",
+        "screenshot": "preview/search-highlight-1.png"
+      },
+      {
+        "index": 2,
+        "query": "算法",
+        "hit_count": 4,
+        "top_filename": "算法设计与分析复习资料.docx",
+        "has_em_highlight": true,
+        "json": "preview/search-2.json",
+        "screenshot": "preview/search-highlight-2.png"
+      },
+      {
+        "index": 3,
+        "query": "物理实验",
+        "hit_count": 3,
+        "top_filename": "第十二届物理实验竞赛（校赛）复赛观众有效报名表.xlsx",
+        "has_em_highlight": true,
+        "json": "preview/search-3.json",
+        "screenshot": "preview/search-highlight-3.png"
+      }
+    ]
+  }
+}

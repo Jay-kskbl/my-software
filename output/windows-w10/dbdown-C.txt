@@ -1,0 +1,15 @@
+Step C: Browser 17.6 Step 3 (3a + 3b) with PostgreSQL stopped
+{
+  "reload_elapsed_s": 10.136,
+  "url_after_reload": "http://127.0.0.1:5173/login",
+  "token_retained": true,
+  "retained_msg_shown": true,
+  "me_503_count": 2,
+  "login_db_unavailable_elapsed_s": 4.731,
+  "db_unavailable_msg_shown": true,
+  "screenshots": [
+    "dbdown/C1-pg-down-retained.png",
+    "dbdown/C2-login-db-unavailable.png"
+  ],
+  "pass": true
+}

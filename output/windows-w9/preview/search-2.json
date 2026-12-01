@@ -1,0 +1,175 @@
+{
+  "hits": [
+    {
+      "document": {
+        "id": "c0d939b8-4310-4b1c-bc47-79493faa2a0b",
+        "filename": "算法设计与分析复习资料.docx",
+        "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "size_bytes": 55221,
+        "status": "succeeded",
+        "tags": [],
+        "owner": {
+          "id": "ab5a4ac3-9c7c-498c-8b96-6006011b548a",
+          "username": "realadmin"
+        },
+        "access": "owner",
+        "created_at": "2026-12-01T11:35:22.675605+08:00",
+        "updated_at": "2026-12-01T11:35:29.615787+08:00"
+      },
+      "score": 0.03252247488101534,
+      "channels": [
+        {
+          "channel": "meta",
+          "rank": 1,
+          "score": 1.4290338
+        },
+        {
+          "channel": "text",
+          "rank": 2,
+          "score": 2.1398175
+        }
+      ],
+      "evidence": {
+        "chunk_id": "c0d939b8-4310-4b1c-bc47-79493faa2a0b:c1-m500-o50-0e8834706871:13",
+        "image_id": null,
+        "snippet": "十一、<em>算法</em>选择速记\n遇到“应选择哪种<em>算法</em>”的选择题时，先看物品能否拆分、目标是数量最多还是总价值最大，再判断问题能否用局部选择直接得到全局最优。\n问题\n标准方法\n选择依据\n普通活动安排\n贪心<em>算法</em>\n按结束时间非降序，每次选择最早结束且相容的活动，可得到最多活动数。",
+        "source_type": "body",
+        "locator": {
+          "type": "docx_para",
+          "para_index": 382
+        }
+      }
+    },
+    {
+      "document": {
+        "id": "fb3c19fc-a11d-49cc-994c-4703c4abd90f",
+        "filename": "算法选择题易错点总结.pdf",
+        "mime_type": "application/pdf",
+        "size_bytes": 377414,
+        "status": "succeeded",
+        "tags": [],
+        "owner": {
+          "id": "ab5a4ac3-9c7c-498c-8b96-6006011b548a",
+          "username": "realadmin"
+        },
+        "access": "owner",
+        "created_at": "2026-12-01T11:35:22.751808+08:00",
+        "updated_at": "2026-12-01T11:35:37.390645+08:00"
+      },
+      "score": 0.03200204813108039,
+      "channels": [
+        {
+          "channel": "meta",
+          "rank": 2,
+          "score": 1.4290338
+        },
+        {
+          "channel": "text",
+          "rank": 3,
+          "score": 1.7567651
+        }
+      ],
+      "evidence": {
+        "chunk_id": "fb3c19fc-a11d-49cc-994c-4703c4abd90f:c1-m500-o50-bb857d1f2552:4",
+        "image_id": null,
+        "snippet": "<em>算法</em>选择题易错点总结  |  3\n目标\n优先策略\n数据结构\n典型问题\n最小化\n最小耗费优先\n最小堆\n旅行售货员、单源最短路径\n按进入顺序\nFIFO\n普通队列\n队列式分支限界\n不要机械记忆“最大团一定最大堆、最小问题一定最小堆”。本质是：最大化看较大的上界，最小化看较小的\n下界或耗费。\n5.",
+        "source_type": "body",
+        "locator": {
+          "type": "pdf_page",
+          "page": 3
+        }
+      }
+    },
+    {
+      "document": {
+        "id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9",
+        "filename": "基于分布式存储的非结构化文档管理与分析_彭亮(1).pdf",
+        "mime_type": "application/pdf",
+        "size_bytes": 1894691,
+        "status": "succeeded",
+        "tags": [],
+        "owner": {
+          "id": "ab5a4ac3-9c7c-498c-8b96-6006011b548a",
+          "username": "realadmin"
+        },
+        "access": "owner",
+        "created_at": "2026-12-01T11:35:22.784943+08:00",
+        "updated_at": "2026-12-01T11:35:40.298238+08:00"
+      },
+      "score": 0.01639344262295082,
+      "channels": [
+        {
+          "channel": "text",
+          "rank": 1,
+          "score": 2.2095718
+        }
+      ],
+      "evidence": {
+        "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:49",
+        "image_id": null,
+        "snippet": "2.3 数据分析<em>算法</em>\n大数据时代数据核心价值的体现关键在于数据分析<em>算法</em>的好坏，特别是在非结构\n化文档分析领域，文档内容复杂多样，信息呈现多维分布，通常单一的<em>算法</em>很难满足\n实际需求。",
+        "source_type": "body",
+        "locator": {
+          "type": "pdf_page",
+          "page": 19
+        }
+      }
+    },
+    {
+      "document": {
+        "id": "9ad0bbca-8116-4bfa-90b8-149eb9ece5bb",
+        "filename": "Snipaste_2026-11-26_11-35-29.png",
+        "mime_type": "image/png",
+        "size_bytes": 916959,
+        "status": "succeeded",
+        "tags": [],
+        "owner": {
+          "id": "ab5a4ac3-9c7c-498c-8b96-6006011b548a",
+          "username": "realadmin"
+        },
+        "access": "owner",
+        "created_at": "2026-12-01T11:35:22.811940+08:00",
+        "updated_at": "2026-12-01T11:35:43.701371+08:00"
+      },
+      "score": 0.015625,
+      "channels": [
+        {
+          "channel": "text",
+          "rank": 4,
+          "score": 1.7321587
+        }
+      ],
+      "evidence": {
+        "chunk_id": "9ad0bbca-8116-4bfa-90b8-149eb9ece5bb:c1-m500-o50-8c7eff2e2b4f:1000000000",
+        "image_id": null,
+        "snippet": ".docx\n(Word，1份)\n17.1中的 Docker Compose后端&#x2F;health、\naction.auto_create_index校验与\n<em>算法</em>选择题易错点总结.pdf\n(PDF，1份)\ndown厂\n后数据卷保留验证。",
+        "source_type": "ocr",
+        "locator": {
+          "type": "image",
+          "image_id": "9ad0bbca-8116-4bfa-90b8-149eb9ece5bb"
+        }
+      }
+    }
+  ],
+  "channels": [
+    {
+      "channel": "meta",
+      "status": "ok",
+      "took_ms": 8,
+      "detail": null
+    },
+    {
+      "channel": "text",
+      "status": "ok",
+      "took_ms": 14,
+      "detail": null
+    },
+    {
+      "channel": "image",
+      "status": "unavailable",
+      "took_ms": 2030,
+      "detail": "CLIP 服务连接失败（ConnectError）"
+    }
+  ],
+  "took_ms": 2033
+}

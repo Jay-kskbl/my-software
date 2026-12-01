@@ -1,0 +1,66 @@
+# Windows W10 测试报告（基线 327c6747fd311ad7ce5e9a73e2a3e5b2c7b476c3）
+
+执行日期：2026-12-01
+Git 基线：`327c6747fd311ad7ce5e9a73e2a3e5b2c7b476c3`（包含 T24ah、T24ai、T24aj、T24ak 全部提交）
+修改检查：全程未修改任何 `.md`、业务代码、测试代码或配置文件（`git status --porcelain --untracked-files=no` 为空）；未安装任何新依赖或工具；未执行 `git push`。
+
+---
+
+## 一、总览表
+
+| 节次 | 内容 | 结果 | 关键结论 / 偏差 |
+|---|---|---|---|
+| 18.2 | 基线确认 | 通过 | `HEAD = 327c6747fd311ad7ce5e9a73e2a3e5b2c7b476c3`，包含 T24ah / T24ai / T24aj 提交；已写入 `git-head.txt` |
+| 18.3 | backend 全套测试与 ruff | 业务与新增项全过（6 项权限符号链接失败 + 1 项 Windows 按设计跳过） | 共收集 **1056 项**：**1049 passed、1 skipped、6 failed**（耗时 571.279s）。`test_database_address_is_hidden` 及 T24ah（3 项）、T24aj（1 项）新增用例 **全部 PASSED**；全部 PostgreSQL/OpenSearch 集成测试通过。`ruff check .` 与 `ruff format --check .`（134 文件）均为 0 错误 |
+| 18.4 | backend 6 项符号链接测试 | **通过（6/6）** | 管理员 PowerShell 下 `whoami /priv` 含 `SeCreateSymbolicLinkPrivilege`（已存 `symlink-priv.txt`），6 项符号链接用例全部 **PASSED**（0 failed / 0 skipped，耗时 1.473s，已存 `symlink-backend.xml`） |
+| 18.5 | 数据库停机时的接口、浏览器与命令行（Bug 1 重测） | **A–G 全部通过** | PG 停机后：A 为 503 `DATABASE_UNAVAILABLE`（5.021s <= 15s）；B 三次均 503（5.009s / 5.012s / 5.011s）；C 浏览器刷新保留令牌并提示“暂时连不上服务器，登录状态已保留……”（10.136s），清令牌访问 `/login` 提示“后端已启动，但数据库不可用……”（4.731s）；D 启动 PG 点“重新检查”提示消失（2.479s），`/api/auth/me` 返回 200（0.073s）；E 设超时 2s 返回 503（2.011s <= 6s）；F 停机时 `consistency check`（7.098s，exit 1）与 `alembic current`（6.467s，exit 1）均不挂起；G 恢复后 `consistency check` 返回 exit 0（2.812s，与停机前一致） |
+| 18.6 | `git_dirty`（T24aj） | **通过** | `git-status-all.txt` 含未跟踪条目（含 `output/windows-w10/`）；`git-status-tracked.txt` 为空；`machine_info()['git_dirty']` 返回 `False`（已存 `git-dirty.txt`） |
+
+---
+
+## 二、各节详细核验
+
+### 18.3 backend 全套测试（`docmgr_w10_test` + OpenSearch 2.19.1）
+- 原始文件：`backend-collect.txt`、`backend.xml`、`backend-pytest.txt`、`ruff.txt`。
+- 关键用例结果（来自 `backend.xml`）：
+  - `tests.unit.test_task_errors::test_database_address_is_hidden`：**PASSED**（T24ai 修复验证通过）
+  - `tests.unit.test_auth_api::test_database_that_never_answers_gives_503_within_timeout`：**PASSED**（T24ah）
+  - `tests.unit.test_db_session::test_engine_passes_connect_timeout_to_psycopg`：**PASSED**（T24ah）
+  - `tests.unit.test_db_session::test_connect_timeout_is_required`：**PASSED**（T24ah）
+  - `tests.unit.test_experiment_framework::test_git_dirty_ignores_untracked_files`：**PASSED**（T24aj）
+- 1 项跳过：`tests.unit.test_worker_runner::test_ctrl_c_reaching_the_child_does_not_fail_the_task`（Windows 上 `os.kill(pid, SIGINT)` 直接终止进程，按设计跳过，对应 W9 第 17.5 节手动验证）。
+- 6 项失败：全部为普通权限终端缺少 `SeCreateSymbolicLinkPrivilege` 引起的 `WinError 1314`：
+  1. `tests.unit.test_consistency::test_symlinks_are_never_treated_as_stored_files`
+  2. `tests.unit.test_storage::test_file_symlink_pointing_outside_rejected`
+  3. `tests.unit.test_storage::test_directory_symlink_pointing_outside_rejected[year]`
+  4. `tests.unit.test_storage::test_directory_symlink_pointing_outside_rejected[document]`
+  5. `tests.unit.test_storage::test_put_refuses_to_write_through_directory_symlink`
+  6. `tests.unit.test_storage::test_symlinked_temp_directory_refused_at_startup`
+
+### 18.4 backend 6 项符号链接测试
+- 原始文件：`symlink-priv.txt`、`symlink-backend.xml`。
+- 在管理员 PowerShell 下执行，`whoami /priv` 包含 `SeCreateSymbolicLinkPrivilege`，6 项用例全部通过（`tests=6, errors=0, failures=0, skipped=0, time=1.473s`）。
+
+### 18.5 数据库停机时的接口、浏览器与命令行（T24ah / Bug 1 重测）
+- 环境：`docmgr_ui`（PostgreSQL 16.15 @ 127.0.0.1:55432）、OpenSearch 2.19.1（127.0.0.1:9200，前缀 `ui_`）、Vite 前端（127.0.0.1:5173）、Google Chrome 158.0.8127.37。
+- 原始文件：`dbdown.json`、`dbdown-A.txt` ~ `dbdown-G.txt`、`dbdown/C1-pg-down-retained.png`、`dbdown/C2-login-db-unavailable.png`、`dbdown/D-recheck-recovered.png`、`dbdown/dbdown-C.har`。
+- 停机前预检：`python -m app.modules.consistency check` -> `exit_code=0`（没有发现不一致）。
+- 步骤明细：
+  - **A**：`GET /api/auth/me` -> HTTP `503`，`error.code = DATABASE_UNAVAILABLE`，耗时 `5.021s`（<= 15s）。
+  - **B**：连续 3 次 `GET /api/auth/me` -> 均 HTTP `503` / `DATABASE_UNAVAILABLE`，耗时 `5.009s`、`5.012s`、`5.011s`（均 <= 15s）。
+  - **C**：刷新文件页 `10.136s` 出现“暂时连不上服务器，登录状态已保留……”且保留 localStorage 令牌（截图 `dbdown/C1-pg-down-retained.png`）；清令牌打开 `/login` `4.731s` 出现“后端已启动，但数据库不可用……”（截图 `dbdown/C2-login-db-unavailable.png`）。
+  - **D**：启动 PG 后点击“重新检查”，`2.479s` 提示消失（截图 `dbdown/D-recheck-recovered.png`）；再请求 `/api/auth/me` 返回 HTTP `200`（`0.073s`）。
+  - **E**：`DATABASE_CONNECT_TIMEOUT_SECONDS=2` 重启后端并停 PG，请求 `/api/auth/me` 返回 HTTP `503` / `DATABASE_UNAVAILABLE`，耗时 `2.011s`（<= 6s）。
+  - **F**：PG 停机下 `python -m app.modules.consistency check`（`7.098s`，exit 1，输出“无法连接数据库（OperationalError），检查中止”）与 `python -m alembic current`（`6.467s`，exit 1，`ConnectionTimeout`）均在 15s 内结束、不挂起。
+  - **G**：重启 PG 后 `python -m app.modules.consistency check` 返回 `exit_code=0`（`2.812s`），与停机前一致。
+
+### 18.6 `git_dirty`（T24aj）
+- 原始文件：`git-status-all.txt`、`git-status-tracked.txt`、`git-dirty.txt`。
+- 结论：存在未跟踪目录（含 `output/windows-w10/`）且无已跟踪改动时，`machine_info()['git_dirty']` 返回 `False`，Bug 已修复。
+
+---
+
+## 三、仍待 Barry 本人完成的事项
+
+1. **W10 第 18.7 节提交推送**：核对 `output/windows-w10/` 后自行 `git add` / `commit` / `push`。
+2. **W9 遗留人工项（可选，按论文需求决定）**：第 17.7 节（资源管理器真实拖入）、第 17.11 节（30 条 B2 漏检查询人工核对）；第 17.10 + 12.10 节已用 8 份真实样本通过脚本完成并导出至 `output/windows-w9/real-files/` 与 `output/windows-w9/preview/`。

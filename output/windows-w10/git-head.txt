@@ -1,0 +1,8 @@
+327c6747fd311ad7ce5e9a73e2a3e5b2c7b476c3
+?? .playwright-cli/
+?? backend/v/
+?? output/real-data-runtime-20261125/
+?? output/windows-w9/real-files/
+?? services/clip_service/v/
+?? services/ocr_worker/v/
+?? shared/v/

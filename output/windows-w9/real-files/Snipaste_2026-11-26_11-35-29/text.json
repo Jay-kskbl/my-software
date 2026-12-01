@@ -1,0 +1,47 @@
+{
+  "items": [
+    {
+      "chunk_id": "9ad0bbca-8116-4bfa-90b8-149eb9ece5bb:c1-m500-o50-8c7eff2e2b4f:1000000000",
+      "seq": 1000000000,
+      "source_type": "ocr",
+      "text": "Antigravity\n工作区视图窗口\nロ\n←\nmy-software\nMarkdown Project Analysis and Test..\n重启以应用更新\n目\nF+ Quote Operation Guide\nF+ @[Quote]\n●\n新建对话\n已完成基线e1d61eb\n的\nruff四目录检查（192文件全过）、CLIP/OCR真实模型测\n侧边提问：@[Quote]\n个\n回\n试（全过）、DocVQA脚本单测（12/12）与OCR端到端烟测（PASS）；接下来补测\n自动化\n算法设计与分析复习资料.docx\n(Word，1份)\n17.1中的 Docker Compose后端/health、\naction.auto_create_index校验与\n算法选择题易错点总结.pdf\n(PDF，1份)\ndown厂\n后数据卷保留验证。\n自定义\n番.xlsx\n(Excel，1份)\n总耗时1m\nf874e02550d499bcc221aef8969b8874.jpg\n(图片，1张)\n项目",
+      "locator": {
+        "type": "image",
+        "image_id": "9ad0bbca-8116-4bfa-90b8-149eb9ece5bb"
+      }
+    },
+    {
+      "chunk_id": "9ad0bbca-8116-4bfa-90b8-149eb9ece5bb:c1-m500-o50-8c7eff2e2b4f:1000000001",
+      "seq": 1000000001,
+      "source_type": "ocr",
+      "text": "m\nf874e02550d499bcc221aef8969b8874.jpg\n(图片，1张)\n项目\n已优雅关闭本地 PostgreSQL 与OpenSearch 以释放端口，正在启动 Docker Desktop\n广\n1.txt\n（不支持类型，不用于17.10，但正好可直接用于17.7拖拽拒绝测试）\n并执行17.1Docker补测（task-644：a\naction.auto_create_index校验、后端\nGmy-software-main\n对照m+ windows任务书.md\n(S12.9&$17.10）的完整清单：\n/health探活与down后数据卷保留）。完成后立即整理最终报告与留痕并推送\nMarkdown Project Analysi..\nX\nGitHub.\n还需补充的样本（不能含个人隐私，且不能用AI/脚本伪造）：\n0\nGitHub Software Update .\n18h\n总耗时14m>1/4步\n0\nWord：再补1份(2份合计需包含标题、正文、表格，其中1份中英混排；若本\n后 实习\n机装了WPS另补1份WPS保存的，没装可标“末测试”)",
+      "locator": {
+        "type": "image",
+        "image_id": "9ad0bbca-8116-4bfa-90b8-149eb9ece5bb"
+      }
+    },
+    {
+      "chunk_id": "9ad0bbca-8116-4bfa-90b8-149eb9ece5bb:c1-m500-o50-8c7eff2e2b4f:1000000002",
+      "seq": 1000000002,
+      "source_type": "ocr",
+      "text": "文、表格，其中1份中英混排；若本\n后 实习\n机装了WPS另补1份WPS保存的，没装可标“末测试”)\n1个文件已更改+186-0\n画 审查\nExcel：再补1份(2份中至少1份含多工作表、合并单元格、且保存了计算结果\n广东省毕业生就业推荐表..\n16h\n的公式)\nCGQ\njust now\n有文本层的PDF：再补1份双栏排版的公开论文PDF\n对话\n扫描版PDF×1份(打印一页公开文字后扫描/拍照转PDF，无文本层)\n个人日程提醒智能体项目计划\n1h\n手机实拍照片×2 张（拍公开海报或书的版权页，至少1张竖拍带EXIF 方向，原\n还有多久能完成这个操作\n图直传不压缩）\nCheck API Usage And Plugins\n18h\n截图×1张（带中文文字的系统设置截图，无个人信息；若现有·jpg就是截图\nGitHub Antigravity 汉化脚本\n19h\n则只补手机照)\n大概还需要2 分钟左右：目前只差最后一步补跑 Docker OpenSearch 数据卷重启保留\n还需4段人工抄录：从“扫描PDF、2张手机照、1张截图”里各选一段50-200字，照",
+      "locator": {
+        "type": "image",
+        "image_id": "9ad0bbca-8116-4bfa-90b8-149eb9ece5bb"
+      }
+    },
+    {
+      "chunk_id": "9ad0bbca-8116-4bfa-90b8-149eb9ece5bb:c1-m500-o50-8c7eff2e2b4f:1000000003",
+      "seq": 1000000003,
+      "source_type": "ocr",
+      "text": "据卷重启保留\n还需4段人工抄录：从“扫描PDF、2张手机照、1张截图”里各选一段50-200字，照\n验证(约1分钟)，接着立刻写入.txt1\n任务报告与留痕、重算\nSHA256SUMS.txt\n并\n原图逐字抄成ground-truth.txt\n（第1行写位置如“第1页第2段”，第2行起正\n推送到GitHub。正在执行中。\n文），并写明各文件来源(填\nsources.csv\n0\n总耗时12s\n哪些能交给我自动跑：你把真实样本和4段抄录放好后，上传到\ndocmgr_w6、等待解\n-\n析/OCR、导出每个文件的 3份 JSON、以及 S12.10 的预览与中文高亮截图都可以用脚\nDocker 容器已启动，正在等待\ndown ->\nup\n数据卷保留验证完成，马上写入报告并推\n本一键自动完成 (若某类样本实在凑不齐，按任务书要求如实注明即可)\n送。\n+\n1任务运行中\n输入任何问题，输入@提及，/触发操作\n输入任何问题，输入@提及，/触发操作\n小\nL\nGemini 4 Neon 极高\n超\nU\n+\nGemini 4 Neon 极高\n0\n极速模式\n+\n章\n设置\nT",
+      "locator": {
+        "type": "image",
+        "image_id": "9ad0bbca-8116-4bfa-90b8-149eb9ece5bb"
+      }
+    }
+  ],
+  "total": 4,
+  "page": 1,
+  "page_size": 20
+}

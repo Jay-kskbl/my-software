@@ -1,0 +1,8 @@
+Step G: python -m app.modules.consistency check after PostgreSQL restarted
+exit_code=0
+elapsed_s=2.812
+--- stdout ---
+没有发现不一致。
+
+--- stderr ---
+

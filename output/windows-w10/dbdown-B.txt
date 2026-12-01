@@ -1,0 +1,4 @@
+Step B: 3 repeated GET /api/auth/me with PostgreSQL stopped
+run=1 status=503 elapsed_s=5.009 body={"error":{"code":"DATABASE_UNAVAILABLE","message":"数据库不可用，请稍后重试"}}
+run=2 status=503 elapsed_s=5.012 body={"error":{"code":"DATABASE_UNAVAILABLE","message":"数据库不可用，请稍后重试"}}
+run=3 status=503 elapsed_s=5.011 body={"error":{"code":"DATABASE_UNAVAILABLE","message":"数据库不可用，请稍后重试"}}

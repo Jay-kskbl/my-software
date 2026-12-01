@@ -1,0 +1,4 @@
+Step E: GET /api/auth/me with DATABASE_CONNECT_TIMEOUT_SECONDS=2 and PostgreSQL stopped
+status=503
+elapsed_s=2.011
+body={"error":{"code":"DATABASE_UNAVAILABLE","message":"数据库不可用，请稍后重试"}}

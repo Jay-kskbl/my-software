@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "chunk_id": "0b7b6b45-5c86-4a84-8c6c-ba9a248c8bc6:c1-m500-o50-8c7eff2e2b4f:1000000000",
+      "seq": 1000000000,
+      "source_type": "ocr",
+      "text": "-\nPRI.NCE\nESS.\nCONNEC\nV\nA\nRU",
+      "locator": {
+        "type": "image",
+        "image_id": "0b7b6b45-5c86-4a84-8c6c-ba9a248c8bc6"
+      }
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "page_size": 20
+}

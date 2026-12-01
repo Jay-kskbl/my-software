@@ -1,0 +1,15 @@
+{
+  "id": "0b7b6b45-5c86-4a84-8c6c-ba9a248c8bc6",
+  "filename": "f874e02550d499bcc221aef8969b8874.jpg",
+  "mime_type": "image/jpeg",
+  "size_bytes": 272946,
+  "status": "succeeded",
+  "tags": [],
+  "owner": {
+    "id": "ab5a4ac3-9c7c-498c-8b96-6006011b548a",
+    "username": "realadmin"
+  },
+  "access": "owner",
+  "created_at": "2026-12-01T11:35:22.835680+08:00",
+  "updated_at": "2026-12-01T11:35:47.184255+08:00"
+}

@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": "e0a05b3b-1e74-4761-99bf-ac6a4d4d576d",
+      "document_id": "0b7b6b45-5c86-4a84-8c6c-ba9a248c8bc6",
+      "task_type": "embed",
+      "status": "pending",
+      "attempts": 2,
+      "max_attempts": 3,
+      "error": "CLIP 服务连接失败（ConnectError）",
+      "created_at": "2026-12-01T11:35:47.184255+08:00",
+      "started_at": "2026-12-01T11:36:24.439591+08:00",
+      "finished_at": null
+    },
+    {
+      "id": "eccb748b-a59d-441b-aebb-f491d13663c2",
+      "document_id": "0b7b6b45-5c86-4a84-8c6c-ba9a248c8bc6",
+      "task_type": "ocr",
+      "status": "succeeded",
+      "attempts": 1,
+      "max_attempts": 3,
+      "error": null,
+      "created_at": "2026-12-01T11:35:47.184255+08:00",
+      "started_at": "2026-12-01T11:36:38.222074+08:00",
+      "finished_at": "2026-12-01T11:36:42.850354+08:00"
+    },
+    {
+      "id": "10b555de-0e99-4843-a243-d0a153622f79",
+      "document_id": "0b7b6b45-5c86-4a84-8c6c-ba9a248c8bc6",
+      "task_type": "parse",
+      "status": "succeeded",
+      "attempts": 1,
+      "max_attempts": 3,
+      "error": null,
+      "created_at": "2026-12-01T11:35:22.835680+08:00",
+      "started_at": "2026-12-01T11:35:44.043775+08:00",
+      "finished_at": "2026-12-01T11:35:47.547374+08:00"
+    }
+  ]
+}

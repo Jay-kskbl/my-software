@@ -1,0 +1,8 @@
+﻿?? .playwright-cli/
+?? backend/v/
+?? output/real-data-runtime-20261125/
+?? output/windows-w10/
+?? output/windows-w9/real-files/
+?? services/clip_service/v/
+?? services/ocr_worker/v/
+?? shared/v/

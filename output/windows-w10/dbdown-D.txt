@@ -1,0 +1,6 @@
+Step D: Start PostgreSQL, click 重新检查, then GET /api/auth/me
+recheck_elapsed_s=2.479
+warning_cleared=true
+me_status=200
+me_elapsed_s=0.073
+me_body={"id":"c7b7bdd8-466b-4a09-9b91-54d1f0969c8a","username":"w9admin","role":"admin","created_at":"2026-11-25T20:05:06.844679+08:00"}

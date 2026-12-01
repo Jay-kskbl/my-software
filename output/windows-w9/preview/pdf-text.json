@@ -1,0 +1,207 @@
+{
+  "items": [
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:0",
+      "seq": 0,
+      "source_type": "body",
+      "text": "分 类 号\n\n\n\n               学号   M201471812\n学校代码   10487                             密级\n\n\n\n\n\n硕士学位论文\n\n基于分布式存储的非结构化文档管理与\n分析\n\n\n\n学位申请人：彭亮\n学科专业：信息与通信工程\n指导教师：王玉明 副教授\n答辩日期：2017 年5 月20 日",
+      "locator": {
+        "type": "pdf_page",
+        "page": 1
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:1",
+      "seq": 1,
+      "source_type": "body",
+      "text": "A Dissertation Submitted in Partial Fulfillment of the Requirements\nfor the Degree of Master of Engineering\n\n\n\n\n\nUnstructured Document Management and\nAnalysis Based on Distributed Storage\n\n\n\n\nCandidate : Peng Liang\nMajor    : Information and Communication Engineering\nSupervisor: Associate Prof. Wang Yuming\n\n\n\n\n\n\nHuazhong University of Science and Technology\nWuhan, Hubei 430074, P. R. China\nMay, 2017",
+      "locator": {
+        "type": "pdf_page",
+        "page": 2
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:1000002000",
+      "seq": 1000002000,
+      "source_type": "ocr",
+      "text": "中国知网\nhttps://www.cnki.net",
+      "locator": {
+        "type": "pdf_page",
+        "page": 3
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:2",
+      "seq": 2,
+      "source_type": "body",
+      "text": "华中科技大学硕士学位论文\n\nI\n摘  要\n随着我国高校科研管理信息化建设的不断推进，各类非结构化科研文档得到快速\n增长和积累。面对规模巨大、种类繁多的科研文档数据，如何为这些数据提供集中的、\n安全的、可靠的存储环境和智能化的管理平台，提高科研管理人员的文档管理效率，\n成为目前亟待解决的一个问题。另一方面，科研文档数据是全国高校科研工作者长期\n研究积累的知识结晶，如何有效发挥出隐藏在文档中的潜在价值，也成为当下科研管\n理的重点发展方向。为此本课题以分布式存储系统为基础支撑，结合自然语言处理与\n机器学习等大数据相关理论与技术，设计了一个安全、可靠、扩展性良好的文档管理\n与分析平台。\n本课题首先对国内外非结构化数据管理与分析平台的现状进行了充分调研，分析\n现有系统在非结构化数据管理和分析中存在的不足，并结合当前科研文档的实际情\n况，梳理出文档管理与分析平台的需求；然后，以分布式文件系统HDFS 和大数据分\n析理论与技术为核心，以SpringMVC 和ExtJS 等Web 前后端开发框架为基础，详细\n设计并实现了海量文档存储、文档管理以及非结构化文档分析等功能；最后对平台进",
+      "locator": {
+        "type": "pdf_page",
+        "page": 4
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:3",
+      "seq": 3,
+      "source_type": "body",
+      "text": "端开发框架为基础，详细\n设计并实现了海量文档存储、文档管理以及非结构化文档分析等功能；最后对平台进\n行了详细测试和分析，以验证各模块功能的准确性和可靠性。\n科研文档管理与分析平台具有较高的易维护性和可扩展性。通过搭建高可用分布\n式集群存储环境，为文档存储安全性提供了保障；通过提供简洁直观的操作页面，大\n大提高了文档管理的效率；通过从原始大量非结构化文档中挖掘隐含的、预先未知的\n并有潜在价值的信息，找到科研数据的相关性和发展规律，为广大科研工作者提供了\n更加智能化和个性化的数据服务，在高校科研管理信息化建设过程中具有很好的决策\n指导作用和现实使用价值。\n\n关键词：非结构化；分布式存储；文档管理；文档分析",
+      "locator": {
+        "type": "pdf_page",
+        "page": 4
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:4",
+      "seq": 4,
+      "source_type": "body",
+      "text": "华中科技大学硕士学位论文\n\nII\nAbstract\nWith the continuous development of the informatization of university scientific\nresearch management in our country, all kinds of unstructured scientific research\ndocuments get fast growth and accumulation. In the face of scientific research documents\nwith huge scale and wide variety, how to provide them with centralized, safe and reliable\nstorage environment and intelligent management platform to improve the efficiency of",
+      "locator": {
+        "type": "pdf_page",
+        "page": 5
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:5",
+      "seq": 5,
+      "source_type": "body",
+      "text": "management platform to improve the efficiency of\nscientific research documents management has become a very urgent problem. Otherwise,\nscientific\nresearch\ndocuments\nare\nlong-term\nresearch\naccumulated\nknowledge\ncrystallization of researchers, how to play the potential value effectively which hidden in\nthe documents, has become the focus of the present scientific research management\nrequirements. Therefor this paper designs a document management and analysis platform",
+      "locator": {
+        "type": "pdf_page",
+        "page": 5
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:6",
+      "seq": 6,
+      "source_type": "body",
+      "text": "signs a document management and analysis platform\nbased on distributed storage system and combined with the theory and technology about\nlarge data of natural language processing and machine learning, which is safe, reliable and\nextensible.\nFirstly, the paper conducts a full research for the present status of unstructured data\nmanagement and analysis at home and abroad, analysises the deficiencies of them, also",
+      "locator": {
+        "type": "pdf_page",
+        "page": 5
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:7",
+      "seq": 7,
+      "source_type": "body",
+      "text": "abroad, analysises the deficiencies of them, also\nteases out the requirements of the documents management and analysis platform combined\nwith the actual situation of scientific research document data. Next based on distributed\nstorage system and some Web development frameworks such as SpringMVC and ExtJS, it\ndetailed designs and implements the functions, including huge documents storage,\ndocuments management and unstructured documents analysis. Finally, the paper takes a",
+      "locator": {
+        "type": "pdf_page",
+        "page": 5
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:8",
+      "seq": 8,
+      "source_type": "body",
+      "text": "ed documents analysis. Finally, the paper takes a\ncomprehensive testing and analysis to verify the accuracy and reliability of each module.\nScientific research documents management and analysis platform has high\nmaintainability and extendibility. It provides a guarantee for the security of documents\nstorage by building a highly available distributed cluster storage environment, greatly\nimproves the efficiency of scientific research management by providing a simple and",
+      "locator": {
+        "type": "pdf_page",
+        "page": 5
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:9",
+      "seq": 9,
+      "source_type": "body",
+      "text": "fic research management by providing a simple and\nintuitive interface, provides more intelligent and personalized data services for the majority\nof researchers by the extraction of implicit, previously unknown and potentially valuable\ninformation from huge unstructured documents. It has a good decision-making effect and\npractical value in the process of scientific research management information construction\nprocess.",
+      "locator": {
+        "type": "pdf_page",
+        "page": 5
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:10",
+      "seq": 10,
+      "source_type": "body",
+      "text": "rch management information construction\nprocess.\n\nKeywords: Unstructured, Distributed storage, Document management, Document analysis",
+      "locator": {
+        "type": "pdf_page",
+        "page": 5
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:11",
+      "seq": 11,
+      "source_type": "body",
+      "text": "华中科技大学硕士学位论文\n\nIII\n目  录\n摘  要 ................................................................................................................ I\nAbstract .............................................................................................................. II\n缩略语 .............................................................................................................. V\n1\n绪论\n1.1 课题背景及来源 ...................................................................................... (1)",
+      "locator": {
+        "type": "pdf_page",
+        "page": 6
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:12",
+      "seq": 12,
+      "source_type": "body",
+      "text": "............................................. (1)\n1.2 课题现状及分析 ...................................................................................... (2)\n1.3 课题研究内容 .......................................................................................... (5)\n1.4 论文的组织结构 ...................................................................................... (5)\n2\n相关技术与理论介绍\n2.1 大数据存储 .............................................................................................. (7)",
+      "locator": {
+        "type": "pdf_page",
+        "page": 6
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:13",
+      "seq": 13,
+      "source_type": "body",
+      "text": "............................................. (7)\n2.2 中文文本处理 .......................................................................................... (8)\n2.3 数据分析算法 ........................................................................................ (11)\n2.4 Web 相关技术 ....................................................................................... (14)\n2.5 本章小结 ................................................................................................ (17)\n3\n文档管理与分析平台的设计",
+      "locator": {
+        "type": "pdf_page",
+        "page": 6
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:14",
+      "seq": 14,
+      "source_type": "body",
+      "text": "............................. (17)\n3\n文档管理与分析平台的设计\n3.1 总体需求分析 ........................................................................................ (18)\n3.2 总体架构设计 ........................................................................................ (21)\n3.3 文档存储设计 ........................................................................................ (24)\n3.4 文档管理模块设计 ................................................................................ (26)",
+      "locator": {
+        "type": "pdf_page",
+        "page": 6
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:15",
+      "seq": 15,
+      "source_type": "body",
+      "text": "............................................ (26)\n3.5 数据分析模块设计 ................................................................................ (27)\n3.6 本章小结 ................................................................................................ (35)\n4\n文档管理与分析平台的实现\n4.1 开发环境 ................................................................................................ (36)\n4.2 存储集群搭建与框架整合.................................................................... (36)",
+      "locator": {
+        "type": "pdf_page",
+        "page": 6
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:16",
+      "seq": 16,
+      "source_type": "body",
+      "text": "............................................ (36)\n4.3 文档管理模块实现 ................................................................................ (38)\n4.4 文档分析模块实现 ................................................................................ (40)",
+      "locator": {
+        "type": "pdf_page",
+        "page": 6
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:17",
+      "seq": 17,
+      "source_type": "body",
+      "text": "华中科技大学硕士学位论文\n\nIV\n4.5 本章小结 ................................................................................................ (50)\n5\n文档管理与分析平台的测试\n5.1 测试概述 ................................................................................................ (51)\n5.2 功能测试 ................................................................................................ (52)\n5.3 性能测试 ................................................................................................ (62)",
+      "locator": {
+        "type": "pdf_page",
+        "page": 7
+      }
+    },
+    {
+      "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:18",
+      "seq": 18,
+      "source_type": "body",
+      "text": "............................................ (62)\n5.4 本章小结 ................................................................................................ (63)\n6\n总结与展望\n6.1 论文总结 ................................................................................................ (64)\n6.2 论文展望 ................................................................................................ (65)",
+      "locator": {
+        "type": "pdf_page",
+        "page": 7
+      }
+    }
+  ],
+  "total": 182,
+  "page": 1,
+  "page_size": 20
+}

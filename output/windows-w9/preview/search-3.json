@@ -1,0 +1,136 @@
+{
+  "hits": [
+    {
+      "document": {
+        "id": "08d14d0a-9365-41fe-8f9a-0818c8636975",
+        "filename": "第十二届物理实验竞赛（校赛）复赛观众有效报名表.xlsx",
+        "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size_bytes": 12651,
+        "status": "succeeded",
+        "tags": [],
+        "owner": {
+          "id": "ab5a4ac3-9c7c-498c-8b96-6006011b548a",
+          "username": "realadmin"
+        },
+        "access": "owner",
+        "created_at": "2026-12-01T11:35:22.726947+08:00",
+        "updated_at": "2026-12-01T11:35:34.851710+08:00"
+      },
+      "score": 0.03278688524590164,
+      "channels": [
+        {
+          "channel": "meta",
+          "rank": 1,
+          "score": 2.981748
+        },
+        {
+          "channel": "text",
+          "rank": 1,
+          "score": 7.3126373
+        }
+      ],
+      "evidence": {
+        "chunk_id": "08d14d0a-9365-41fe-8f9a-0818c8636975:c1-m500-o50-8b013cfdc6f4:1",
+        "image_id": null,
+        "snippet": "人文与政法学院\t郝婧婷\t240202\t3224005007\n应用<em>物理</em>与材料学院\t欧恩源\t250703\t3125004023\n<em>物理</em>学院\t张培彦\t240706\t3124005097\n应用<em>物理</em>与材料学院\t李余珍\t250701\t3225001759\n电子与信息工程学院\t朱仕颖\t240934\t3124003979",
+        "source_type": "body",
+        "locator": {
+          "type": "xlsx_range",
+          "sheet": "Sheet1",
+          "range": "A17:D32"
+        }
+      }
+    },
+    {
+      "document": {
+        "id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9",
+        "filename": "基于分布式存储的非结构化文档管理与分析_彭亮(1).pdf",
+        "mime_type": "application/pdf",
+        "size_bytes": 1894691,
+        "status": "succeeded",
+        "tags": [],
+        "owner": {
+          "id": "ab5a4ac3-9c7c-498c-8b96-6006011b548a",
+          "username": "realadmin"
+        },
+        "access": "owner",
+        "created_at": "2026-12-01T11:35:22.784943+08:00",
+        "updated_at": "2026-12-01T11:35:40.298238+08:00"
+      },
+      "score": 0.016129032258064516,
+      "channels": [
+        {
+          "channel": "text",
+          "rank": 2,
+          "score": 5.5884314
+        }
+      ],
+      "evidence": {
+        "chunk_id": "4cb5b9ee-cddf-4fe6-bac1-460c545f61f9:c1-m500-o50-bb857d1f2552:67",
+        "image_id": null,
+        "snippet": "互联网分布式文件系统为海量文档存储提供了解决方案，通过在多台廉价的<em>物理</em>\n机上部署分布式文件系统集群，整合各<em>物理</em>机的硬件资源，达到高效存储的目的[45]。",
+        "source_type": "body",
+        "locator": {
+          "type": "pdf_page",
+          "page": 27
+        }
+      }
+    },
+    {
+      "document": {
+        "id": "377dc6c1-81e4-4fa7-ae91-d197626d8686",
+        "filename": "1-毕业设计（论文）选题申报（审查）表.docx",
+        "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "size_bytes": 19868,
+        "status": "succeeded",
+        "tags": [],
+        "owner": {
+          "id": "ab5a4ac3-9c7c-498c-8b96-6006011b548a",
+          "username": "realadmin"
+        },
+        "access": "owner",
+        "created_at": "2026-12-01T11:35:22.636861+08:00",
+        "updated_at": "2026-12-01T11:35:26.747357+08:00"
+      },
+      "score": 0.015873015873015872,
+      "channels": [
+        {
+          "channel": "text",
+          "rank": 3,
+          "score": 4.8320093
+        }
+      ],
+      "evidence": {
+        "chunk_id": "377dc6c1-81e4-4fa7-ae91-d197626d8686:c1-m500-o50-0e8834706871:0",
+        "image_id": null,
+        "snippet": "毕业设计（论文）类型\n○工程设计类       ○理论研究类   ○<em>实验</em>研究类\n○计算机软件研制类 ○综合类       ○经管文类\n○法学类           ○艺术设计类\n二、课题与教学目标的支撑关系\n课程目标\n毕业设计（论文）任务及要求与课程目标的支撑关系\n目标1\n目标2\n目标3\n目标……\n…",
+        "source_type": "body",
+        "locator": {
+          "type": "docx_para",
+          "para_index": 0
+        }
+      }
+    }
+  ],
+  "channels": [
+    {
+      "channel": "meta",
+      "status": "ok",
+      "took_ms": 7,
+      "detail": null
+    },
+    {
+      "channel": "text",
+      "status": "ok",
+      "took_ms": 12,
+      "detail": null
+    },
+    {
+      "channel": "image",
+      "status": "unavailable",
+      "took_ms": 2029,
+      "detail": "CLIP 服务连接失败（ConnectError）"
+    }
+  ],
+  "took_ms": 2032
+}
