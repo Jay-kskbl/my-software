@@ -246,6 +246,8 @@ BARRY zou/
 - [x] **T24ae 把失败的 embed、ocr 任务成批放回队列**（R2 的 b，Barry 于 2026-11-25 批准“做 T24ae”）：`python -m app.modules.documents requeue-failed --type embed|ocr [--yes]`，默认演练。见 D56
 - [x] **T24af 检索服务不可用时，repair 不再说“没有需要修复的问题”**（R3，Barry 于 2026-11-25 批准“先做 R3”）：只对检查过的类别这样说
 - [x] **T24ag 内存上限提示只打一次、网页图标**（R4 的前两处，Barry 于 2026-11-25 批准“先做 R4”）：不支持的系统上由 Worker 启动时说明一次；加 `favicon.svg`
+- [x] **T24al 图像通道把查询编码和向量检索分开计时**（来自 `docs/changes/2026-11-26-后端优化分析.md` 第 4 项，Barry 于 2026-11-26 要求按计划书在克隆库修改；编号接主仓库的 T24ak）：检索日志 `channels.image` 多 `encode_ms`、`vector_ms` 两项，接口应答不变。计划书其余五项按建议不改代码
+- [x] **T24am 后端六项联调测试计划**（Barry 于 2026-11-26 要求“补充这六个新改项目后端来进行新的联调测试计划……书写完成后放入 GitHub”）：新文件 `后端六项联调测试计划.md`（J0–J7），在 Windows 上用真实服务验证计划书六项和 T24al，每项写明操作、要达成的条件、怎么判定、怎么报告；只写文档，不改代码
 
 ### 插入任务：克隆库前端整体放入（2026-11-25 Barry 批准，T25 之前做）
 
@@ -270,8 +272,11 @@ BARRY zou/
 ### 阶段五：实验（W13–W15）
 
 - [ ] **T25 冻结数据集与标注**：查询总数、各类型数量、qrels 数量写进 `experiments/README.md`；冻结后不再修改
+  - 方案（2026-11-26，只在克隆库）：`docs/T25-评测数据集与标注方案.md`。D1–D6 都已定：D1–D5 按建议批准（Barry：“确定”）——200 个文件、75 条查询；B0 只查文件名；做候选池工具 T25a（不在 Mac 上测试）；校对 20 份 OCR 标准文本；正式结果进 Git。D6：最终以主仓库为准，克隆库作为构想和实际之间的缓冲，先在这里测试
+- [x] **T25a 候选池工具**（Barry 于 2026-11-26 批准 T25 方案 D3；实现计划同日批准，P1–P3 按建议）：`python -m app.modules.experiments pool`，读若干次运行的 `results.jsonl`，输出盲判用的待判列表（不带名次和配置名，去掉已判的），`--check` 报告前 N 名里未判的对数，并提供把填好的列表转成 `qrels/pool.tsv` 的一步；设计见方案 §8。先给 Barry 看实现计划；在克隆库写，Barry 同意后同步到主仓库。**测试不在 Mac 上运行**（Barry 决定），交给 Windows，运行前按规定登记 `docs/untested.md`。要在 T25 第三周的候选池步骤之前完成
 - [ ] **T26 质量实验**：B0–B3 和消融，每组重复运行，保存全部原始结果
 - [ ] **T27 性能实验**：查询延迟 P50/P95（每个通道分别统计）、索引构建时间、OCR 每页耗时、CLIP 吞吐、各组件内存
+  - 另加三条测量（2026-11-26 后端审查，见 §4 和 `docs/changes/2026-11-26-后端优化分析.md`）：① OCR Worker 和 embed 任务都在运行时检索，读 `search_logs.channels` 里图像通道的 `status`、`took_ms`、`encode_ms`；③ Windows 上每个任务的子进程固定开销；④ 图像通道耗时拆成 `encode_ms`、`vector_ms`（T24al 起写进检索日志），说明 W3 里 clip-only 的 96 ms 花在哪里
 - [ ] **T28 分析**：图表、按查询类型分层的结论、失败案例分析、负面结果和局限性
 
 ### 阶段六：论文与答辩（W16–W20）
@@ -390,6 +395,14 @@ BARRY zou/
   - ~~文件名一栏较窄时，标签会被省略号截断。~~（Barry 于 2026-11-21 批准，T24n 已完成）
   - （T24be 已解决）（2026-11-22 记录，来自对克隆库 `feat/search-motion` 的审查）：检索请求可取消 + 超时。现在检索页靠 `loading` 守卫和 `rerun` 标记避免结果错位，上一次没返回时连按回车不会发新请求，也没有超时。分支上的做法：`api/client.ts` 的请求加可选 `signal`，新的检索中断旧请求、丢弃旧返回，30 秒没返回算失败。分支上它和扫描加载动画绑在一起，单独移植要拆开
   - 待议（T24s 记录，见 `docs/changes/T24s.md` §6）：① 上传百分比进度（要把上传请求从 fetch 改成 XHR）；② 图片预览缩放（现在只按容器宽度缩小显示）；③ 检索结果分页或“加载更多”（现在不传 `top_k`，最多 20 个文件）。三项都是新功能，由 Barry 决定。另外提醒：T24s 改了全部页面的布局和配色，T31 之前要按新界面重截文档和论文里的界面截图
+- **待议（后端审查，2026-11-26 记录，见 `docs/changes/2026-11-26-后端优化分析.md`；四张流程图见 `docs/backend-flow.html`）**：只读分析，没有改代码。结论是六项都不用现在改，其中两条测量留给 T27、一条写进论文局限
+  - ① CLIP 服务一次只算一个请求：锁只包住前向计算，一个通用 Worker 同时最多只有一个 embed 请求在排队；W3 共 9,000 次图像通道检索，降级 0 次（P95 112 ms，超时 3 s）。不改。T27 加测一组：OCR Worker 和 embed 任务都在运行时检索，读 `search_logs.channels` 的 `status`、`took_ms`
+  - ② 非管理员的可访问 document_id 全部作为 `terms` 过滤，三个通道各带一份：500 个文档时每次约 57 KB；`index.max_terms_count` 默认 65,536，超过时检索返回 503。这是附录 A12 的代价，写进论文“局限与改进”
+  - ③ 每个任务 spawn 一个子进程：本机（Apple M4）固定开销约 0.36 s；W3 中不在关键路径上（OCR 约占 1 小时 52 分）。不改。**未测试（Not Tested）：** Windows 上的开销
+  - ④ meta、text 两个通道依次执行：并行最多省约 2 ms，开了图像通道时省 0 ms（clip-only P50 96 ms）。不改；~~T27 前再决定要不要在 `channels.search_image` 里把编码和向量检索分开计时~~（T24al 已做：检索日志 `channels.image` 多 `encode_ms`、`vector_ms`）
+  - 待议（T24al 记录）：实验运行器的 `results.jsonl` 只记每条查询的总耗时和各通道状态，不记各通道耗时。T27 按通道统计时现在要读 `search_logs`；要直接从 `results.jsonl` 算，需另开任务让运行器把各通道的 `took_ms` 和图像通道的两个阶段写进去。由 Barry 决定
+  - ⑤ 写索引一律 `refresh=true`：这是 D26 的正确性前提（按条件删除只删得到已刷新的数据）；W3 平均每秒约 0.3 次刷新。不改
+  - ⑥ 每个任务开头 `ensure_indices`：parse、ocr、cleanup 各 2 个 HEAD，embed 1 个；W3 约 2,500 个。保持（D27）
 
 ------------------------------------------------------------------------
 
@@ -478,3 +491,6 @@ BARRY zou/
 | T24ai | 2026-11-26 | cd1c31c | Windows W9 核对 Bug 2，Barry 于 2026-11-26 批准（“Fix both”）；不带 🔒。只改测试：`backend/tests/unit/test_task_errors.py::test_database_address_is_hidden` 原来真的去连 `127.0.0.1:1`，指望错误文字里带地址；Windows 上得到的是不带地址的 `connection timeout expired`，前置断言失败。改为用真实的异常类型（`sqlalchemy.exc.OperationalError` 包 `psycopg.OperationalError`）包一段写死的文字，文字是 macOS 上同样连接实际得到的原文，存进任务表后的格式与原来逐字相同。被测的 `public_task_error()` 没有改。没有改产品代码、配置、附录 A，没有新依赖。已执行（macOS，main 环境）：该文件 42 项通过；`backend/` 814 passed、241 skipped；ruff 通过。**未测试（Not Tested）**：Windows 上重跑，已登记 `docs/untested.md` 第 7.5 节。修改记录 `docs/changes/T24ai.md` |
 | T24aj | 2026-11-26 | fc259ae | Windows W9 核对“其他”第 1 条，Barry 于 2026-11-26 批准（“Fix both”）；不带 🔒。`backend/app/modules/experiments/environment.py` 的 `machine_info()` 改用 `git status --porcelain --untracked-files=no`：未跟踪的文件（Windows 上的 `output/` 等）不再让 `git_dirty` 变成 true，已跟踪文件有未提交改动时仍为 true。`config.json` 的字段和格式不变；以前的实验记录里的 true 可能只是因为有未跟踪文件。没有改表结构、接口、附录 A，没有新依赖。已执行（macOS，main 环境）：新增单元测试 1 项（临时 git 仓库：只有未跟踪目录时为 false，改已跟踪文件后为 true），换回旧代码时失败；`backend/` 815 passed、241 skipped；ruff 通过。**未测试（Not Tested）**：Windows 上实际跑一次实验看 `config.json`，已登记 `docs/untested.md` 第 7.5 节。修改记录 `docs/changes/T24aj.md` |
 | T24ak | 2026-11-26 | 8b5ce23 | Barry 于 2026-11-26 指示（“如果还有什么测试需要完成，依旧是写入 windows 任务书”）；不带 🔒，只改文档。`windows任务书.md` 新增第 18 节 W10：18.3 backend 全套测试（含 T24ah 改过的集成测试夹具和迁移入口、T24ai 改写的测试；`--basetemp` 目录要先建好），18.4 backend 6 项符号链接（W9 因临时目录不存在没跑起来），18.5 数据库停掉时的接口与命令行（Bug 1 重测，A–G 七步，含第 17.6 节第 3a 步），18.6 `git_dirty`；第 17.1 节的 W9 更新指向第 18 节，文件头加增补说明。`docs/untested.md` 第 7.5 节三行的“未测试”指向第 18 节。顺带更正 T24ah 记录里的测试数（新增 3 项，原来误写 2 项；Mac 上 backend 共收集 1056 项，`e1d61eb` 为 1052 项）。没有运行测试（只改文档）。修改记录 `docs/changes/T24ak.md` |
+| T24al | 2026-11-26 | d8bbd85 | Barry 于 2026-11-26 要求按 `docs/changes/2026-11-26-后端优化分析.md` 优化、先在克隆库改；不带 🔒；只改克隆库，没有同步主仓库。计划书六项的建议都是不改代码：第 1、3 项的测量写进 T27，第 2 项留给论文局限，第 5、6 项不动；唯一的代码改动是第 4 项留下的分开计时。`channels.search_image` 把 CLIP 编码和向量检索分别计时（`ImageTimings`，用 `finally` 记录，阶段中途失败也记得下来）；`service.py` 的 `ChannelReport` 加 `stages`，新增 `_channels_log`，图像通道开启时检索日志 `channels.image` 多 `encode_ms`、`vector_ms`（没走到的为 null），其余通道和接口应答不变。没有改表结构、索引、接口、配置、附录 A，没有新依赖。已执行：`backend/` 821 passed、241 skipped（新增 10 项单元测试）；ruff 通过；用修改前的代码跑，新增 10 项中 9 项失败（剩下一项检查接口应答不变）。shared、OCR Worker、CLIP 服务、前端没有改动，没有重跑。**未测试（Not Tested）**：`test_search_db.py::test_clip_service_down_degrades_to_text_search` 新增的 2 条断言（需要 PostgreSQL）；真实 CLIP 和 OpenSearch 上两个阶段的实际数字，已登记 `docs/untested.md`。修改记录 `docs/changes/T24al.md` |
+| T24am | 2026-11-26 | 354b3ec | Barry 于 2026-11-26 要求为六项后端优化补一份新的联调测试计划，写明具体操作、要达成的条件、怎么判定通过、怎么向他报告结果，写完放进 GitHub；不带 🔒。只写文档：新增 `后端六项联调测试计划.md`。J0 取代码（Windows 上在原签出里切到克隆库分支，沿用三个虚拟环境）与回归测试（含 T24al 的集成测试）；J1 一边处理一边检索（计划书第 1 项）；J2 可访问 ID 过滤的请求大小、耗时和超过 `index.max_terms_count` 时返回 503（第 2 项）；J3 子进程固定开销（第 3 项）；J4 分阶段计时的字段、降级记录、接口不变和 W3 数据上 96 ms 的拆分（第 4 项）；J5 `refresh=true` 的三项正确性（第 5 项）；J6 按需建索引与索引被删后重建（第 6 项）；J7 交回。每项给出通过 / 未通过 / 测量完成 / 未测试四种结论和对计划书结论的判定规则；执行方写 `output/windows-j/report.txt`，Claude 核对后写核对记录并给 Barry 一张总表。已执行：三个脚本在 Mac 上编译通过；`make_pdfs.py` 生成的 PDF 经项目的 PDF 解析器得到 1 个文本块、0 个 OCR 页；`probe_j3.py` 在 Mac 上 24 次全部成功（0.067 / 0.347 / 0.365 s，与计划书一致）；`j2_request_size.py` 的导入和记录方式用假的网络层验证过（每个 ID 约 39.3 字节）。**未测试（Not Tested）**：计划里需要 PostgreSQL、OpenSearch、CLIP、OCR Worker 的步骤（J0–J2、J4–J6 的全部和 J3 在 Windows 上的运行）都没有在 Mac 上跑过，由 Windows 执行。没有改代码、表结构、索引、接口、配置、附录 A，没有新依赖 |
+| T25a | 2026-11-26 | ef2ac98 | Barry 于 2026-11-26 批准 T25 方案 D3 和实现计划 `docs/T25a-候选池工具实现计划.md`（“批准，开始写”，P1–P3 按建议）；不带 🔒。新增 `backend/app/modules/experiments/pool.py` 和 `pool`（`--name`/`--check`、`--depth`、`--theme-images`、`--allow-incomplete`）、`collect --name` 两个用法：把若干次运行每条查询前 20 名合成盲判用的待判列表（UTF-8 带 BOM 的 CSV，不带名次和配置名），可按主题（`datasets/files/<主题>/`）补上视觉型、混合型查询的全部图片，填好后转成 `qrels/<名字>.tsv`（逐行检查、有问题一行不写、固定 LF），`--check` 报告未判对数（退出码 0/2/1）；不需要 `.env`、不连数据库。同步改了 `experiments/README.md`（第 1、7 节）、`CLAUDE.md`、T25 方案 §2.2、§3.4、§8；修改与复核记录 `docs/changes/T25a.md`。**测试：** ruff 在 Mac 上通过（静态检查，P3）；新增的 47 项单元测试**未测试（Not Tested）**——Barry 决定不在 Mac 上运行，交给 Windows，已登记 `docs/untested.md`，运行命令见 `docs/changes/T25a.md` 第 4 节；复核中改正了 1 处测试预期。只改克隆库，没有同步到主仓库 |
