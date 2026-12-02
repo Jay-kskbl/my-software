@@ -561,6 +561,11 @@ def cmd_run(args: argparse.Namespace, root: Path, settings: Any, session: Sessio
             file=sys.stderr,
         )
 
+    versions = {**code_versions(), **_snapshot_versions(session, document_ids)}
+    # 结束运行前检查与版本快照留下的只读事务：PostgreSQL 的 now() 取事务开始时刻，
+    # 不结束时第 1 条查询写入的 SearchLog.created_at 会早于 started（T24an）
+    session.rollback()
+
     started = datetime.now(UTC)
     # 先建好结果目录再跑查询：名字带微秒和随机后缀，连续运行也不会重名；
     # 跑到一半出错时，至少目录和配置已经在，便于追查
@@ -573,7 +578,8 @@ def cmd_run(args: argparse.Namespace, root: Path, settings: Any, session: Sessio
     client = client_from_settings(settings)
     # 与 API 用同一种查询编码客户端和超时：实验测到的就是系统实际的行为
     query_clip = query_clip_client_from_settings(settings)
-    run_row = ExperimentRun(name=config.name, config={})
+    # run_row 在运行结束后才插入，显式写入开始时刻避免落回 server_default now()（T24an）
+    run_row = ExperimentRun(name=config.name, config={}, started_at=started)
     try:
 
         def do_search(text: str) -> SearchResult:
@@ -616,7 +622,7 @@ def cmd_run(args: argparse.Namespace, root: Path, settings: Any, session: Sessio
             },
             "dataset": dataset.summary(),
             "documents_outside_dataset": outside,
-            "versions": {**code_versions(), **_snapshot_versions(session, document_ids)},
+            "versions": versions,
             "opensearch": opensearch_info(client),
             # 开了图像通道时为查询编码所用的 CLIP 模型，没开时为 None
             "clip_model": clip_model,

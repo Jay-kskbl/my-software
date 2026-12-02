@@ -8,6 +8,7 @@
 
 import argparse
 import json
+import time
 import uuid
 from datetime import UTC, datetime
 
@@ -636,3 +637,57 @@ def test_rrf_k_override_is_used_and_recorded(session, settings, root, monkeypatc
     # meta 与 text 都把 a 排第 1 → 1/(10+1) × 2
     record = json.loads((run_dir / "results.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert record["ranking"][0]["score"] == pytest.approx(2 / 11)
+
+
+# ---- T24an：experiment_runs.started_at 记录真实开始时间 ----
+
+
+def test_experiment_run_records_actual_start_time_not_insert_time(
+    session, settings, root, monkeypatch, tmp_path
+):
+    """T24an：run_row 在运行结束后插入，started_at 必须等于运行开始时刻（与 config.json 一致），
+    而不是插入时数据库 server_default 的 now()，这样按 started_at..finished_at 查 search_logs
+    才能覆盖本次运行的全部检索日志。
+    """
+    user = cli._experiment_user(session, create=True)
+    a, b = make_documents(session, user)
+    save_document_map({"f1": (str(a.id), "x"), "f2": (str(b.id), "y")}, root)
+    config = tmp_path / "B1.json"
+    config.write_text(
+        json.dumps(
+            {
+                "name": "B1",
+                "channels": {"meta": False, "text": True, "image": False},
+                "source_types": ["body"],
+                "top_k": 10,
+                "ks": [1],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    class SlowFakeIndex(FakeIndex):
+        def handle(self, request: httpx.Request) -> httpx.Response:
+            if request.url.path.endswith("/_search"):
+                time.sleep(0.05)
+            return super().handle(request)
+
+    fake = SlowFakeIndex({"报销": [str(a.id)], "会议": [str(b.id)]})
+    monkeypatch.setattr(cli, "client_from_settings", lambda _settings: fake.client())
+    args = cli.argparse.Namespace(config=str(config), repeat=1, allow_incomplete=False)
+
+    assert cli.cmd_run(args, root, settings, session) == 0
+
+    (run_dir,) = (root / "runs").iterdir()
+    saved = json.loads((run_dir / "config.json").read_text(encoding="utf-8"))
+    expected_started = datetime.fromisoformat(saved["started_at"])
+
+    session.expire_all()
+    row = session.scalars(select(ExperimentRun)).one()
+    logs = session.scalars(select(SearchLog)).all()
+
+    assert len(logs) == 2
+    assert row.started_at == expected_started
+    assert row.finished_at is not None
+    assert (row.finished_at - row.started_at).total_seconds() >= 0.1
+    assert all(row.started_at <= log.created_at <= row.finished_at for log in logs)
