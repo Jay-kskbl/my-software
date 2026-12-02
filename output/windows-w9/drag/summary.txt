@@ -1,0 +1,47 @@
+W9 17.7 鼠标从资源管理器真实拖入测试记录
+========================================
+执行日期：2026-12-02
+操作人：Barry（从 Windows 文件资源管理器用鼠标真实拖拽到浏览器上传区）
+归档整理：Antigravity（Gemini 4 Neon）
+代码基线：4369a8faa71665920378eae4bf24aef793f6c38d（主仓跟踪文件无修改）
+
+一、测试环境与隔离确认
+- 数据库：docmgr_ui（127.0.0.1:55432，独立测试库）
+- 索引前缀：ui_（OpenSearch 127.0.0.1:9200）
+- 后端：FastAPI uvicorn 127.0.0.1:8000（临时测试账号 admin，仅写入 docmgr_ui）
+- 前端：Vite npm run dev（http://127.0.0.1:5173）
+- 浏览器：Chrome/158.0.0.0（Windows x64，取自 HAR User-Agent）
+- 其他库未被写入确认（测后只读查询 documents 表的行数与最新 created_at）：
+  - docmgr：0|none
+  - docmgr_docvqa：500|2026-11-21 13:19:56 CST
+  - docmgr_ui：26|2026-12-02 16:57:59 CST
+
+二、样本文件
+- drag-sample.pdf（1,228 B，支持类型：application/pdf）
+- drag-sample.jpg（301,316 B，支持类型：image/jpeg）
+- unsupported-sample.txt（87 B，不支持类型：text/plain）
+
+三、验收点与材料对应
+1. 真实鼠标拖入与防默认打开：支持文件直接上传并进入列表，不支持文件在页面提示拒绝原因，浏览器未直接打开被拖入的文件。
+2. 截图（共 2 张，覆盖任务书 17.7 要求的三项视觉状态：拖动时高亮、上传记录、拒绝原因）：
+   - 01-pdf-uploaded.jpg：单拖 drag-sample.pdf 后的页面状态，展示“上传记录”（drag-sample.pdf 1.2 KB 已上传）及文件列表新增 drag-sample.pdf（等待解析）。
+   - 02-highlight-upload-reject.jpg：同时包含三项状态——上传区蓝色虚线高亮（拖动经过时）、上传记录（drag-sample.pdf 已上传、drag-sample.jpg 已上传、unsupported-sample.txt 上传失败）以及红字拒绝原因“不支持的文件类型。按文件内容识别，允许的类型：docx、jpg、pdf、png、xlsx”（与后端 415 UNSUPPORTED_FILE_TYPE 一致）。
+   - 说明：任务书 17.7 写“截三张图：拖动时高亮、上传记录、拒绝原因”，本次 Barry 实际截了 2 张，其中第 2 张同时呈现了高亮、上传记录与拒绝原因三项内容。
+3. 网络记录（drag.har）：
+   - 主机检查：仅包含 ['127.0.0.1:5173']，无外部网站请求。
+   - 脱敏与体积说明：Chrome 原始导出的 HAR 含 Vite 开发态依赖包响应正文（element-plus.js 等，总计 12,484,404 B，超过 5 MB 单文件上限）；入库的 drag.har 保留全部 119 条记录和全部 7 条 /api/* 请求/响应原文，仅省略非 /api/* 静态资源的 response.content.text（并检查 Authorization/Cookie/口令字段，均为 0 命中），处理后体积 517,222 B。
+   - /api/* 请求明细（全部按原始记录保留）：
+     - [92] 2026-12-02T08:57:54.665Z GET /api/auth/me -> HTTP 200
+     - [113] 2026-12-02T08:57:55.075Z GET /api/documents?page=1&page_size=20 -> HTTP 200
+     - [114] 2026-12-02T08:57:59.755Z POST /api/documents -> HTTP 201
+     - [115] 2026-12-02T08:57:59.785Z POST /api/documents -> HTTP 201
+     - [116] 2026-12-02T08:57:59.811Z POST /api/documents -> HTTP 415
+     - [117] 2026-12-02T08:57:59.823Z GET /api/documents?page=1&page_size=20 -> HTTP 200
+     - [118] 2026-12-02T08:58:04.840Z GET /api/documents?page=1&page_size=20 -> HTTP 200
+   - 关键上传请求核对：
+     - drag-sample.jpg：POST /api/documents -> 201 Created
+     - drag-sample.pdf：POST /api/documents -> 201 Created
+     - unsupported-sample.txt：POST /api/documents -> 415 Unsupported Media Type（UNSUPPORTED_FILE_TYPE）
+
+四、结论
+- 17.7（W4 第 10.3 节真实鼠标拖入）在 Chrome/158.0.0.0（Windows）下通过：两个支持文件返回 201 并进入列表，.txt 返回 415 并展示预期拒绝原因，拖动高亮正常，浏览器未直接打开文件。
