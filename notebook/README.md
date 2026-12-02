@@ -37,13 +37,14 @@ notebook/
 ├─ docs/
 │  ├─ design/                 计划、评审、原型（从「日记程序架构与界面设计评审」会话复制）
 │  ├─ changes/                逐文件修改记录
+│  ├─ test-plan.md            测试方案、用例表单与准出标准
 │  └─ untested.md             未执行的测试清单
 └─ scripts/gen_icons.py       只用 Python 标准库生成应用图标
 ```
 
 ## 当前进度
 
-**本轮完成：工程骨架 + M1 底座（plan §7.1）。所有代码都没有编译过，也没有运行过任何测试**（本机没有 Rust 工具链和 npm 依赖，本轮按 Barry 的决定不安装）。未测试项见 [`docs/untested.md`](docs/untested.md)，逐文件记录见 [`docs/changes/2026-12-02-工程骨架与M1底座.md`](docs/changes/2026-12-02-工程骨架与M1底座.md)。
+**本轮完成：工程骨架 + M1 底座（plan §7.1）。所有代码都没有编译过，也没有运行过任何测试**（本机没有 Rust 工具链和 npm 依赖，本轮按 Barry 的决定不安装）。未测试项见 [`docs/untested.md`](docs/untested.md)，逐文件记录见 [`docs/changes/2026-12-02-工程骨架与M1底座.md`](docs/changes/2026-12-02-工程骨架与M1底座.md)。怎么测、用例怎么选、怎样判定没有问题，见 [`docs/test-plan.md`](docs/test-plan.md)。
 
 已写：
 
