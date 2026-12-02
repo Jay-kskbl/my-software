@@ -1,0 +1,768 @@
+{
+    "http":  200,
+    "body":  {
+                 "hits":  [
+                              {
+                                  "document":  {
+                                                   "id":  "1509baf2-7186-481d-81c4-ab3bd340e83b",
+                                                   "filename":  "j2-0004.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1228,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:34.687857+08:00",
+                                                   "updated_at":  "2026-12-02T14:29:46.800021+08:00"
+                                               },
+                                  "score":  0.01639344262295082,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  1,
+                                                       "score":  0.4168275
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "1509baf2-7186-481d-81c4-ab3bd340e83b:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 4 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 4 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "1d84343c-0909-45cd-a1ad-827c2f383898",
+                                                   "filename":  "ffhv0228.jpg",
+                                                   "mime_type":  "image/jpeg",
+                                                   "size_bytes":  301316,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:42.901587+08:00",
+                                                   "updated_at":  "2026-12-02T14:35:03.788314+08:00"
+                                               },
+                                  "score":  0.01639344262295082,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "image",
+                                                       "rank":  1,
+                                                       "score":  0.6987844
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  null,
+                                                   "image_id":  "1d84343c-0909-45cd-a1ad-827c2f383898",
+                                                   "snippet":  null,
+                                                   "source_type":  null,
+                                                   "locator":  {
+                                                                   "type":  "image",
+                                                                   "image_id":  "1d84343c-0909-45cd-a1ad-827c2f383898"
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "2ae03b96-53df-4ee7-86d9-e28f0d31a3b6",
+                                                   "filename":  "j2-0001.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1228,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:34.464580+08:00",
+                                                   "updated_at":  "2026-12-02T14:29:38.636728+08:00"
+                                               },
+                                  "score":  0.016129032258064516,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  2,
+                                                       "score":  0.4168275
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "2ae03b96-53df-4ee7-86d9-e28f0d31a3b6:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 1 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 1 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "4af875d6-74f2-4bad-a365-b292507ec4a0",
+                                                   "filename":  "ffjw0228.jpg",
+                                                   "mime_type":  "image/jpeg",
+                                                   "size_bytes":  322656,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:42.975028+08:00",
+                                                   "updated_at":  "2026-12-02T14:35:07.131087+08:00"
+                                               },
+                                  "score":  0.016129032258064516,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "image",
+                                                       "rank":  2,
+                                                       "score":  0.6793406
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  null,
+                                                   "image_id":  "4af875d6-74f2-4bad-a365-b292507ec4a0",
+                                                   "snippet":  null,
+                                                   "source_type":  null,
+                                                   "locator":  {
+                                                                   "type":  "image",
+                                                                   "image_id":  "4af875d6-74f2-4bad-a365-b292507ec4a0"
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "358e16fe-c0c9-47d5-8d51-b88eb28294d0",
+                                                   "filename":  "j2-0002.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1228,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:34.561427+08:00",
+                                                   "updated_at":  "2026-12-02T14:29:41.540278+08:00"
+                                               },
+                                  "score":  0.015873015873015872,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  3,
+                                                       "score":  0.4168275
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "358e16fe-c0c9-47d5-8d51-b88eb28294d0:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 2 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 2 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "421a5bdd-e83d-4319-b177-0a60fe32d111",
+                                                   "filename":  "j2-0006.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1229,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:34.806030+08:00",
+                                                   "updated_at":  "2026-12-02T14:29:51.746426+08:00"
+                                               },
+                                  "score":  0.015625,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  4,
+                                                       "score":  0.4168275
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "421a5bdd-e83d-4319-b177-0a60fe32d111:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 6 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 6 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "423ee931-238d-4f9a-b9fd-5033c2043cfb",
+                                                   "filename":  "j2-0005.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1229,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:34.752249+08:00",
+                                                   "updated_at":  "2026-12-02T14:29:49.292664+08:00"
+                                               },
+                                  "score":  0.015384615384615385,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  5,
+                                                       "score":  0.4168275
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "423ee931-238d-4f9a-b9fd-5033c2043cfb:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 5 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 5 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "6975c757-76d1-4ee6-9775-04b44b1e0362",
+                                                   "filename":  "j2-0009.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1227,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:35.034511+08:00",
+                                                   "updated_at":  "2026-12-02T14:29:59.252556+08:00"
+                                               },
+                                  "score":  0.015151515151515152,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  6,
+                                                       "score":  0.4168275
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "6975c757-76d1-4ee6-9775-04b44b1e0362:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 9 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 9 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "ab9bb491-f01a-4824-a9be-4bbca3fd4f2d",
+                                                   "filename":  "j2-0008.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1227,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:34.957183+08:00",
+                                                   "updated_at":  "2026-12-02T14:29:56.711508+08:00"
+                                               },
+                                  "score":  0.014925373134328358,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  7,
+                                                       "score":  0.4168275
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "ab9bb491-f01a-4824-a9be-4bbca3fd4f2d:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 8 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 8 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "db82d84c-0552-49c8-911f-7bc34c6bdf3f",
+                                                   "filename":  "j2-0007.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1228,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:34.876548+08:00",
+                                                   "updated_at":  "2026-12-02T14:29:54.212125+08:00"
+                                               },
+                                  "score":  0.014705882352941176,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  8,
+                                                       "score":  0.4168275
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "db82d84c-0552-49c8-911f-7bc34c6bdf3f:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 7 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 7 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "ecef1eca-cc4d-4436-955c-4d7d1792acd7",
+                                                   "filename":  "j2-0003.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1227,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:34.632481+08:00",
+                                                   "updated_at":  "2026-12-02T14:29:44.247922+08:00"
+                                               },
+                                  "score":  0.014492753623188406,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  9,
+                                                       "score":  0.4168275
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "ecef1eca-cc4d-4436-955c-4d7d1792acd7:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 3 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 3 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "02f1792f-311f-4688-b836-1122e976b4ac",
+                                                   "filename":  "j2-0089.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1229,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:40.644740+08:00",
+                                                   "updated_at":  "2026-12-02T14:33:38.676526+08:00"
+                                               },
+                                  "score":  0.014285714285714285,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  10,
+                                                       "score":  0.4102139
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "02f1792f-311f-4688-b836-1122e976b4ac:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 89 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 89 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "03b3ec6b-9ed5-4951-80b7-874fa2450796",
+                                                   "filename":  "j2-0071.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1230,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:39.430535+08:00",
+                                                   "updated_at":  "2026-12-02T14:32:50.988860+08:00"
+                                               },
+                                  "score":  0.014084507042253521,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  11,
+                                                       "score":  0.4102139
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "03b3ec6b-9ed5-4951-80b7-874fa2450796:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 71 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 71 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "04746341-327d-4520-89bb-788bd57717bb",
+                                                   "filename":  "j2-0096.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1230,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:41.138339+08:00",
+                                                   "updated_at":  "2026-12-02T14:33:56.594690+08:00"
+                                               },
+                                  "score":  0.013888888888888888,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  12,
+                                                       "score":  0.4102139
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "04746341-327d-4520-89bb-788bd57717bb:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 96 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 96 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "058e2972-6597-4f94-baa3-9e63ca8e2742",
+                                                   "filename":  "j2-0038.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1229,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:37.077888+08:00",
+                                                   "updated_at":  "2026-12-02T14:31:16.519170+08:00"
+                                               },
+                                  "score":  0.0136986301369863,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  13,
+                                                       "score":  0.4102139
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "058e2972-6597-4f94-baa3-9e63ca8e2742:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 38 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 38 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "086fd391-17ff-4715-9b67-25268738d312",
+                                                   "filename":  "j2-0024.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1230,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:36.086157+08:00",
+                                                   "updated_at":  "2026-12-02T14:30:38.059307+08:00"
+                                               },
+                                  "score":  0.013513513513513514,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  14,
+                                                       "score":  0.4102139
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "086fd391-17ff-4715-9b67-25268738d312:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 24 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 24 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "0f6c1dd0-4804-4993-8669-ec8699f23ac9",
+                                                   "filename":  "j2-0045.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1231,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:37.616037+08:00",
+                                                   "updated_at":  "2026-12-02T14:31:35.781050+08:00"
+                                               },
+                                  "score":  0.013333333333333334,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  15,
+                                                       "score":  0.4102139
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "0f6c1dd0-4804-4993-8669-ec8699f23ac9:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 45 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 45 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "10b22923-96fe-4bb4-bacf-3287640111e4",
+                                                   "filename":  "j2-0083.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1229,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:40.252752+08:00",
+                                                   "updated_at":  "2026-12-02T14:33:22.965236+08:00"
+                                               },
+                                  "score":  0.013157894736842105,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  16,
+                                                       "score":  0.4102139
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "10b22923-96fe-4bb4-bacf-3287640111e4:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 83 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 83 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "10dea3cb-0d72-447b-bd1d-38c82a6b4f79",
+                                                   "filename":  "j2-0010.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1229,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:35.105600+08:00",
+                                                   "updated_at":  "2026-12-02T14:30:01.744960+08:00"
+                                               },
+                                  "score":  0.012987012987012988,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  17,
+                                                       "score":  0.4102139
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "10dea3cb-0d72-447b-bd1d-38c82a6b4f79:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 10 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 10 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              },
+                              {
+                                  "document":  {
+                                                   "id":  "13c5f7b4-2be5-4dfa-810e-d27dc7fde4cb",
+                                                   "filename":  "j2-0022.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1231,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "8c4a571f-8682-4c50-9709-f558d6e78c94",
+                                                                 "username":  "j2_user"
+                                                             },
+                                                   "access":  "admin",
+                                                   "created_at":  "2026-12-02T14:29:35.942620+08:00",
+                                                   "updated_at":  "2026-12-02T14:30:32.888337+08:00"
+                                               },
+                                  "score":  0.01282051282051282,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  18,
+                                                       "score":  0.4102139
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "13c5f7b4-2be5-4dfa-810e-d27dc7fde4cb:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 22 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e æ¥éæ å ç¬¬ 22 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eæé\u003c/em\u003e\u003cem\u003eè¿æ»¤\u003c/em\u003e",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              }
+                          ],
+                 "channels":  [
+                                  {
+                                      "channel":  "meta",
+                                      "status":  "ok",
+                                      "took_ms":  4,
+                                      "detail":  null
+                                  },
+                                  {
+                                      "channel":  "text",
+                                      "status":  "ok",
+                                      "took_ms":  17,
+                                      "detail":  null
+                                  },
+                                  {
+                                      "channel":  "image",
+                                      "status":  "ok",
+                                      "took_ms":  58,
+                                      "detail":  null
+                                  }
+                              ],
+                 "took_ms":  64
+             }
+}

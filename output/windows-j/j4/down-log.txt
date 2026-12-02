@@ -1,0 +1,1 @@
+{"hits": 0, "detail": "CLIP 服务连接失败（ConnectError）", "status": "unavailable", "took_ms": 2031, "encode_ms": 2030, "vector_ms": null}

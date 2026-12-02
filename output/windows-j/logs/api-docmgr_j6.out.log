@@ -1,0 +1,10 @@
+INFO:     127.0.0.1:54530 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54530 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54530 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54530 - "POST /api/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54558 - "POST /api/documents HTTP/1.1" 201 Created
+INFO:     127.0.0.1:54562 - "POST /api/documents HTTP/1.1" 201 Created
+INFO:     127.0.0.1:54070 - "POST /api/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54088 - "POST /api/documents HTTP/1.1" 201 Created
+INFO:     127.0.0.1:54098 - "POST /api/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54129 - "POST /api/search HTTP/1.1" 200 OK

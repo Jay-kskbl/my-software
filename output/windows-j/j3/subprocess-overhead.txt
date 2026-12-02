@@ -1,0 +1,3 @@
+noop median 0.588 s (runs 2-8)
+import_handlers median 2.035 s (runs 2-8)
+with_context median 2.145 s (runs 2-8)

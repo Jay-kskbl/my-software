@@ -1,0 +1,13 @@
+i/lf    w/lf    attr/text eol=lf      	backend/app/modules/vector_index/mappings/image_vectors.json
+i/lf    w/lf    attr/text eol=lf      	shared/text_index/mappings/chunks.json
+i/lf    w/lf    attr/text eol=lf      	shared/text_index/mappings/doc_meta.json
+
+
+Algorithm Hash                                                             Path                                        
+--------- ----                                                             ----                                        
+SHA256    0C7937251BAB45B8BFD360117137EF3524EBF368320F8CB8B78FD5713D78E4E9 C:\Users\lenovo\Desktop\my-software-main\...
+SHA256    BE91F8071D05831460E4B0BDAD17C04312E55CE1C138EF0F67BD0A939B6A5688 C:\Users\lenovo\Desktop\my-software-main\...
+SHA256    C984E85B889BF1067BD60537297615FC6AC307BE9E7C1DD81FA3BAD74BDF81E0 C:\Users\lenovo\Desktop\my-software-main\...
+
+
+

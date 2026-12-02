@@ -1,0 +1,865 @@
+{
+    "hits":  [
+                 {
+                     "document":  {
+                                      "id":  "a9e63828-51df-46d7-b2c0-e55f9337b958",
+                                      "filename":  "fkxn0226.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  172186,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.042178+08:00",
+                                      "updated_at":  "2026-12-02T14:39:44.502501+08:00"
+                                  },
+                     "score":  0.03252247488101534,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  1,
+                                          "score":  0.7079712
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  2,
+                                          "score":  9.639057
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "a9e63828-51df-46d7-b2c0-e55f9337b958:c1-m500-o50-8c7eff2e2b4f:1000000000",
+                                      "image_id":  null,
+                                      "snippet":  "Herlihy-Paoli\u0026#x27;\u003cem\u003es\u003c/em\u003e Losses\nLoss of Earnings Capacity\nEarnings Capacity \u003cem\u003eis\u003c/em\u003e \u003cem\u003ewhat\u003c/em\u003e an individual was able\nto earn before and \u003cem\u003eis\u003c/em\u003e not limited to \u003cem\u003ewhat\u003c/em\u003e an\nindividual",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "a9e63828-51df-46d7-b2c0-e55f9337b958"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "fedeadf2-b503-42e9-b268-46e19adfe007",
+                                      "filename":  "hmwn0226.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  670903,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.783906+08:00",
+                                      "updated_at":  "2026-12-02T14:45:40.763413+08:00"
+                                  },
+                     "score":  0.031024531024531024,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  3,
+                                          "score":  0.70378745
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  6,
+                                          "score":  8.243772
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "fedeadf2-b503-42e9-b268-46e19adfe007:c1-m500-o50-8c7eff2e2b4f:1000000000",
+                                      "image_id":  null,
+                                      "snippet":  "In \u003cem\u003ewhat\u003c/em\u003e circumstances \u003cem\u003eis\u003c/em\u003e using an alternative bearing a\n\u003cem\u003eWhat\u003c/em\u003e risks are there to you and your patient from\nsafer or better option?",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "fedeadf2-b503-42e9-b268-46e19adfe007"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "b8d43b63-790e-485c-b4ea-9a8e8d3c0836",
+                                      "filename":  "hlmd0217.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  451916,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.748600+08:00",
+                                      "updated_at":  "2026-12-02T14:45:23.635612+08:00"
+                                  },
+                     "score":  0.029571646010002173,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  13,
+                                          "score":  0.6984271
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  3,
+                                          "score":  8.824657
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "b8d43b63-790e-485c-b4ea-9a8e8d3c0836:c1-m500-o50-8c7eff2e2b4f:1000000000",
+                                      "image_id":  null,
+                                      "snippet":  "\u003cem\u003eThe\u003c/em\u003e Invltatlon Was Mado By A:\nYe\nPhurnacutical Sales Representative\n195\nCompany \u003cem\u003eName\u003c/em\u003e:P12EA\nNo\n国\nFirm other than Pharmaccutical Company\n\u003cem\u003eWhat\u003c/em\u003e Type Of Honorarlum",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "b8d43b63-790e-485c-b4ea-9a8e8d3c0836"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "e6b0ee72-fd6e-4a91-8669-292c768b6301",
+                                      "filename":  "hjyc0079.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  269002,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.672805+08:00",
+                                      "updated_at":  "2026-12-02T14:44:47.322008+08:00"
+                                  },
+                     "score":  0.029051670471052088,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  19,
+                                          "score":  0.69400555
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  1,
+                                          "score":  10.045588
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "e6b0ee72-fd6e-4a91-8669-292c768b6301:c1-m500-o50-8c7eff2e2b4f:1000000002",
+                                      "image_id":  null,
+                                      "snippet":  "uality Improvement \u003cem\u003eTeam\u003c/em\u003e\u0026#x27;\u003cem\u003es\u003c/em\u003e latest data from FA\u0026#x27;\u003cem\u003es\u003c/em\u003e\n0\n1, 2, 6, 8, 9 are attached.",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "e6b0ee72-fd6e-4a91-8669-292c768b6301"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "998d5338-5853-4049-84b2-988060258608",
+                                      "filename":  "gxyd0217.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  369953,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.499716+08:00",
+                                      "updated_at":  "2026-12-02T14:43:28.379467+08:00"
+                                  },
+                     "score":  0.027242401779095628,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  16,
+                                          "score":  0.6965006
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  11,
+                                          "score":  6.0562744
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "998d5338-5853-4049-84b2-988060258608:c1-m500-o50-8c7eff2e2b4f:1000000000",
+                                      "image_id":  null,
+                                      "snippet":  "YOU WOULDLIKE TO HAVE CONSIDERED FOR THEMEDICAL RESEARCE\nPHASE IIB\u0026#x2F;TV TROGLITAZONE PROGRAMS.\n5dney Aexanclen, MD\nDoctor\u0026#x27;\u003cem\u003es\u003c/em\u003e \u003cem\u003eName\u003c/em\u003e:\nAddress:\n41mhelRn\nBurlington",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "998d5338-5853-4049-84b2-988060258608"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "af013d5d-bfdd-4e64-9837-ec9016687adb",
+                                      "filename":  "flbx0227.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  267632,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.051088+08:00",
+                                      "updated_at":  "2026-12-02T14:39:49.081613+08:00"
+                                  },
+                     "score":  0.027106227106227107,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  10,
+                                          "score":  0.69984305
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  18,
+                                          "score":  4.440814
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "af013d5d-bfdd-4e64-9837-ec9016687adb:c1-m500-o50-8c7eff2e2b4f:1000000002",
+                                      "image_id":  null,
+                                      "snippet":  "Sugar helps to curb one\u0026#x27;\u003cem\u003es\u003c/em\u003e appetite faster than any other food,\nbecause \u003cem\u003ethe\u003c/em\u003e appetite \u003cem\u003eis\u003c/em\u003e directly releted to \u003cem\u003ethe\u003c/em\u003e body\u0026#x27;\u003cem\u003es\u003c/em\u003e need for\nenergy, which \u003cem\u003eis\u003c/em\u003e provided",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "af013d5d-bfdd-4e64-9837-ec9016687adb"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "0539fd84-faba-4df9-a873-8b268b30e96d",
+                                      "filename":  "fkbk0226.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  604990,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.017944+08:00",
+                                      "updated_at":  "2026-12-02T14:39:27.970567+08:00"
+                                  },
+                     "score":  0.024961240310077522,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  15,
+                                          "score":  0.6971798
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  26,
+                                          "score":  3.2733808
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "0539fd84-faba-4df9-a873-8b268b30e96d:c1-m500-o50-8c7eff2e2b4f:1000000003",
+                                      "image_id":  null,
+                                      "snippet":  "He \u003cem\u003eis\u003c/em\u003e\nmarried and has two children. During World War I he served in \u003cem\u003ethe\u003c/em\u003e U. \u003cem\u003eS\u003c/em\u003e.\nNavy for two years.\nDr.",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "0539fd84-faba-4df9-a873-8b268b30e96d"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "6dc3806f-0559-4b03-86d9-57991f7e3d7c",
+                                      "filename":  "hkbp0078.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  322672,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.681551+08:00",
+                                      "updated_at":  "2026-12-02T14:44:51.972474+08:00"
+                                  },
+                     "score":  0.02490842490842491,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  45,
+                                          "score":  0.68704426
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  5,
+                                          "score":  8.437611
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "6dc3806f-0559-4b03-86d9-57991f7e3d7c:c1-m500-o50-8c7eff2e2b4f:1000000000",
+                                      "image_id":  null,
+                                      "snippet":  "DOES \u003cem\u003eTHE\u003c/em\u003e CHANGE AP\nOPINION\nTO ALL FAMILY MEMBERS\nOR JUST TO YOU O\nEADDRESS CHANGED\n\u003cem\u003eWHAT\u003c/em\u003e \u003cem\u003eIS\u003c/em\u003e YOUR NEW PHONE NUMBER? (INCLUDE AREA CODE!\nLABORATOR\nP.O.",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "6dc3806f-0559-4b03-86d9-57991f7e3d7c"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "a96ac995-a46b-4e28-a949-c2161aa8ca1b",
+                                      "filename":  "ghkw0228.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  260899,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.396308+08:00",
+                                      "updated_at":  "2026-12-02T14:42:38.765473+08:00"
+                                  },
+                     "score":  0.024691358024691357,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  21,
+                                          "score":  0.692968
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  21,
+                                          "score":  4.052262
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "a96ac995-a46b-4e28-a949-c2161aa8ca1b:c1-m500-o50-8c7eff2e2b4f:1000000000",
+                                      "image_id":  null,
+                                      "snippet":  "Interurban Club Spring Meeting\nDraft Program (Working Titles) wi..\nn431\nWho:\nInterurban Club\n\u003cem\u003eWhat\u003c/em\u003e:\nSpring Meeting\nWhere:\nPenn State\nWhen:\nMay 24,25\u0026#x2F;143",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "a96ac995-a46b-4e28-a949-c2161aa8ca1b"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "0761f40d-7aa4-411e-9f97-fcd4bf075d38",
+                                      "filename":  "fkmj0226.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  236831,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.034298+08:00",
+                                      "updated_at":  "2026-12-02T14:39:40.083481+08:00"
+                                  },
+                     "score":  0.024568195354377605,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  32,
+                                          "score":  0.6887044
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  13,
+                                          "score":  5.7270694
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "0761f40d-7aa4-411e-9f97-fcd4bf075d38:c1-m500-o50-8c7eff2e2b4f:1000000000",
+                                      "image_id":  null,
+                                      "snippet":  "owner\u0026#x27;\u003cem\u003es\u003c/em\u003e \u003cem\u003eName\u003c/em\u003e (contaciname):Boocrt Putvam\nChecks Made Payable To:\nAddress: 25a5 \u003cem\u003eS\u003c/em\u003e.Jefferson.\ncity, state, Zip Code:St.loiS,mO 631l8\nPhone Number:31466-7639",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "0761f40d-7aa4-411e-9f97-fcd4bf075d38"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "46214d75-d4e5-41b6-8785-2a0f0a7ac1df",
+                                      "filename":  "hfcl0079.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  784898,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.528680+08:00",
+                                      "updated_at":  "2026-12-02T14:43:41.760076+08:00"
+                                  },
+                     "score":  0.0243593353984793,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  46,
+                                          "score":  0.6867939
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  7,
+                                          "score":  8.185424
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "46214d75-d4e5-41b6-8785-2a0f0a7ac1df:c1-m500-o50-8c7eff2e2b4f:1000000002",
+                                      "image_id":  null,
+                                      "snippet":  "\u003cem\u003eThe\u003c/em\u003e \u003cem\u003eteam\u003c/em\u003e collec-\ndone,but also why it\u0026#x27;\u003cem\u003es\u003c/em\u003e done a certain\ntwo supervisors \u003cem\u003eis\u003c/em\u003e never far away from\ntively drives nearly a quarter-million\nway,\u0026quot;adds Pahl.",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "46214d75-d4e5-41b6-8785-2a0f0a7ac1df"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "40a65864-b393-4063-9dc1-be1f00a0d009",
+                                      "filename":  "fypn0000.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  528821,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.290971+08:00",
+                                      "updated_at":  "2026-12-02T14:41:49.554165+08:00"
+                                  },
+                     "score":  0.024108138238573024,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  44,
+                                          "score":  0.6872171
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  9,
+                                          "score":  7.3962173
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "40a65864-b393-4063-9dc1-be1f00a0d009:c1-m500-o50-8c7eff2e2b4f:1000000000",
+                                      "image_id":  null,
+                                      "snippet":  "Work Plan)\nToday\u0026#x27;\u003cem\u003es\u003c/em\u003e Date\n(Submit form at least 4 weeks prior to promotion)\n10-16-96\nWho we can contact if we have questions\n\u003cem\u003eIs\u003c/em\u003e this a Chain, Wholesaler",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "40a65864-b393-4063-9dc1-be1f00a0d009"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "743f2445-5088-4167-9c65-271fd26b9a66",
+                                      "filename":  "hhhh0224.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  390668,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.603082+08:00",
+                                      "updated_at":  "2026-12-02T14:44:16.700242+08:00"
+                                  },
+                     "score":  0.02399425287356322,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  27,
+                                          "score":  0.6904782
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  20,
+                                          "score":  4.055767
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "743f2445-5088-4167-9c65-271fd26b9a66:c1-m500-o50-8c7eff2e2b4f:1000000000",
+                                      "image_id":  null,
+                                      "snippet":  "Reynolds Tobacco Company\nAttachment 1\n52379 7183\n20Burley Grower Profile\nPage.\nof\nPLEASE PRINT\nDan Thaclker\n2-27-01\nIndividual or Corporate \u003cem\u003eName\u003c/em\u003e:\nEffective",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "743f2445-5088-4167-9c65-271fd26b9a66"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "618e4a47-a2ed-440f-9ad2-b56fba1c840b",
+                                      "filename":  "fxcv0079.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  443882,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.267646+08:00",
+                                      "updated_at":  "2026-12-02T14:41:36.428304+08:00"
+                                  },
+                     "score":  0.02370478983382209,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  2,
+                                          "score":  0.7068322
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  72,
+                                          "score":  0.56156605
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "618e4a47-a2ed-440f-9ad2-b56fba1c840b:c1-m500-o50-8c7eff2e2b4f:1000000000",
+                                      "image_id":  null,
+                                      "snippet":  "VOLUME MEANS AT PRE-EXPOSURE AND 6O MINUTE\nEXPOSURE PERIOD AVERAGE\nBOTH SEXES COMBINED\n125T\n100+\n75+\nPERCENT OF\nPRE-EXPOSURE\nVALUES\n50+\n25+\nMC\nTLE\nTME\n\u003cem\u003eTHE\u003c/em\u003e",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "618e4a47-a2ed-440f-9ad2-b56fba1c840b"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "9cdfd1dc-be08-468d-bd35-09c477664392",
+                                      "filename":  "fggw0081.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  301861,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:16.950071+08:00",
+                                      "updated_at":  "2026-12-02T14:38:59.239817+08:00"
+                                  },
+                     "score":  0.023392612859097127,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  26,
+                                          "score":  0.690833
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  25,
+                                          "score":  3.4085588
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "9cdfd1dc-be08-468d-bd35-09c477664392:c1-m500-o50-8c7eff2e2b4f:1000000001",
+                                      "image_id":  null,
+                                      "snippet":  "ty Code\nTargeting Routine\nDuplicate PIDsNo\nStatus\nFlow\nCOMMENTS\n52250\nHelpful Hints: System = Brand Sub-system(\u003cem\u003es\u003c/em\u003e) if this code \u003cem\u003eis\u003c/em\u003e for evaluation and\u0026#x2F;or",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "9cdfd1dc-be08-468d-bd35-09c477664392"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "a999d8fb-8829-477e-a6e8-c4d8bb620b53",
+                                      "filename":  "ggbm0227.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  289716,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.336640+08:00",
+                                      "updated_at":  "2026-12-02T14:42:11.860114+08:00"
+                                  },
+                     "score":  0.02332285115303983,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  12,
+                                          "score":  0.6994366
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  46,
+                                          "score":  2.1499019
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "a999d8fb-8829-477e-a6e8-c4d8bb620b53:c1-m500-o50-8c7eff2e2b4f:1000000001",
+                                      "image_id":  null,
+                                      "snippet":  "Ph.B., \u003cem\u003eS\u003c/em\u003e.T.D.",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "a999d8fb-8829-477e-a6e8-c4d8bb620b53"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "3d5a40eb-b54f-4de5-bbc0-bbd8af5a91c3",
+                                      "filename":  "gshk0226.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  226209,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.476815+08:00",
+                                      "updated_at":  "2026-12-02T14:43:19.244565+08:00"
+                                  },
+                     "score":  0.02321603128054741,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  6,
+                                          "score":  0.70114213
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  64,
+                                          "score":  1.2452189
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "3d5a40eb-b54f-4de5-bbc0-bbd8af5a91c3:c1-m500-o50-8c7eff2e2b4f:1000000000",
+                                      "image_id":  null,
+                                      "snippet":  "\u003cem\u003eS\u003c/em\u003e. Bragg\nDavid J. Bryan\nCharles L. Elliot\nPaul R. Kelley\nAlfred H. Kingon\nMatthew Levison\n吸\nLeonard Marx, Jr.\nJohn W. Peel\nL. Richard Wenzel\nEddie J.",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "3d5a40eb-b54f-4de5-bbc0-bbd8af5a91c3"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "d5b0f9a9-c6e2-4167-b8cc-39c3d847b806",
+                                      "filename":  "gzlf0227.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  263888,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.518329+08:00",
+                                      "updated_at":  "2026-12-02T14:43:37.383991+08:00"
+                                  },
+                     "score":  0.022856436866814926,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  11,
+                                          "score":  0.6996242
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  54,
+                                          "score":  1.8893857
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "d5b0f9a9-c6e2-4167-b8cc-39c3d847b806:c1-m500-o50-8c7eff2e2b4f:1000000000",
+                                      "image_id":  null,
+                                      "snippet":  "9:15- 9:45\nReport from \u003cem\u003ethe\u003c/em\u003e Multi-Risk\nJeanne Tillotson, M.\u003cem\u003eS\u003c/em\u003e.",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "d5b0f9a9-c6e2-4167-b8cc-39c3d847b806"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "18908329-8a83-4143-b2ef-4ec764454c87",
+                                      "filename":  "hkvd0079.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  248087,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.710222+08:00",
+                                      "updated_at":  "2026-12-02T14:45:06.639976+08:00"
+                                  },
+                     "score":  0.022622834924001415,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  9,
+                                          "score":  0.70003825
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  63,
+                                          "score":  1.2452189
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "18908329-8a83-4143-b2ef-4ec764454c87:c1-m500-o50-8c7eff2e2b4f:1000000000",
+                                      "image_id":  null,
+                                      "snippet":  "Efficiency-\nRan .7\u003cem\u003es\u003c/em\u003e above planned efficiency for this reporting period.",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "18908329-8a83-4143-b2ef-4ec764454c87"
+                                                  }
+                                  }
+                 },
+                 {
+                     "document":  {
+                                      "id":  "31187ff2-372a-46a5-aa14-9b586c7cf1f2",
+                                      "filename":  "fyvw0217.jpg",
+                                      "mime_type":  "image/jpeg",
+                                      "size_bytes":  215815,
+                                      "status":  "succeeded",
+                                      "tags":  [
+
+                                               ],
+                                      "owner":  {
+                                                    "id":  "592b15a7-6c5a-437f-9279-f998d1da7b89",
+                                                    "username":  "experiment"
+                                                },
+                                      "access":  "admin",
+                                      "created_at":  "2026-12-02T14:38:17.307664+08:00",
+                                      "updated_at":  "2026-12-02T14:41:58.498273+08:00"
+                                  },
+                     "score":  0.022579898100972672,
+                     "channels":  [
+                                      {
+                                          "channel":  "image",
+                                          "rank":  8,
+                                          "score":  0.7003652
+                                      },
+                                      {
+                                          "channel":  "text",
+                                          "rank":  67,
+                                          "score":  0.69539475
+                                      }
+                                  ],
+                     "evidence":  {
+                                      "chunk_id":  "31187ff2-372a-46a5-aa14-9b586c7cf1f2:c1-m500-o50-8c7eff2e2b4f:1000000000",
+                                      "image_id":  null,
+                                      "snippet":  "Achieving Clarity, Renewing Confidence\nKey Medical Journals for Nurses, Nurse Practitioners, Physician Assistants\nJournal\nCirculation\nComments\n\u003cem\u003eThe\u003c/em\u003e Nurse",
+                                      "source_type":  "ocr",
+                                      "locator":  {
+                                                      "type":  "image",
+                                                      "image_id":  "31187ff2-372a-46a5-aa14-9b586c7cf1f2"
+                                                  }
+                                  }
+                 }
+             ],
+    "channels":  [
+                     {
+                         "channel":  "meta",
+                         "status":  "ok",
+                         "took_ms":  3,
+                         "detail":  null
+                     },
+                     {
+                         "channel":  "text",
+                         "status":  "ok",
+                         "took_ms":  19,
+                         "detail":  null
+                     },
+                     {
+                         "channel":  "image",
+                         "status":  "ok",
+                         "took_ms":  78,
+                         "detail":  null
+                     }
+                 ],
+    "took_ms":  87
+}

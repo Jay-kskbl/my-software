@@ -1,0 +1,1 @@
+{"hits": 0, "detail": "CLIP 服务连接失败（ReadTimeout）", "status": "unavailable", "took_ms": 5, "encode_ms": 4, "vector_ms": null}

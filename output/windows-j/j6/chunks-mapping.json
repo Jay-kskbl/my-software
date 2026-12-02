@@ -1,0 +1,1 @@
+{"j6_chunks":{"mappings":{"dynamic":"strict","properties":{"chunk_id":{"type":"keyword"},"document_id":{"type":"keyword"},"locator":{"type":"object","enabled":false},"parse_version":{"type":"keyword"},"seq":{"type":"integer"},"source_type":{"type":"keyword"},"text":{"type":"text","analyzer":"docmgr_text"}}}}}

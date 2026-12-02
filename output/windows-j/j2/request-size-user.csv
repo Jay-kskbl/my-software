@@ -1,0 +1,4 @@
+username,role,accessible_ids,path,request_bytes,http_status,channel_status
+j2_user,user,122,/j2_doc_meta/_search,5039,200,"{'meta': 'ok', 'text': 'ok', 'image': 'ok'}"
+j2_user,user,122,/j2_chunks/_search,5259,200,"{'meta': 'ok', 'text': 'ok', 'image': 'ok'}"
+j2_user,user,122,/j2_image_vectors/_search,16029,200,"{'meta': 'ok', 'text': 'ok', 'image': 'ok'}"

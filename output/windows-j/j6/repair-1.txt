@@ -1,0 +1,6 @@
+将要修复 2 处：
+- index：chunks_missing_in_index [9331e5b2-9ba4-4a8f-9b1a-7847aee1b04b] 数据库里有 3 个片段不在 chunks 索引里，这部分内容搜不到
+- index：chunks_missing_in_index [a8b584e4-08b1-4863-8010-be230b2538ef] 数据库里有 1 个片段不在 chunks 索引里，这部分内容搜不到
+
+这是演练，没有改动任何东西。确认无误后加上 --yes 执行。
+exit=2

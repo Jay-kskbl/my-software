@@ -1,0 +1,1 @@
+{"j6_chunks":{"settings":{"index":{"replication":{"type":"DOCUMENT"},"number_of_shards":"1","provided_name":"j6_chunks","similarity":{"default":{"type":"BM25","b":"0.75","k1":"1.2"}},"creation_date":"1796192811070","analysis":{"analyzer":{"docmgr_text":{"type":"smartcn"}}},"number_of_replicas":"0","uuid":"9GYSmGxTR4OO8tMoFpAKQQ","version":{"created":"136407927"}}}}}

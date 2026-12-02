@@ -1,0 +1,9 @@
+{
+    "http":  503,
+    "body":  {
+                 "error":  {
+                               "code":  "SEARCH_UNAVAILABLE",
+                               "message":  "检索服务暂时不可用，请稍后重试"
+                           }
+             }
+}

@@ -1,0 +1,1 @@
+{"meta": {"hits": 0, "detail": null, "status": "disabled", "took_ms": 0}, "text": {"hits": 0, "detail": null, "status": "disabled", "took_ms": 0}, "image": {"hits": 0, "detail": "向量索引检索失败：检索服务拒绝了请求（HTTP 400，search_phase_execution_exception：all shards failed）", "status": "unavailable", "took_ms": 59, "encode_ms": 52, "vector_ms": 5}}

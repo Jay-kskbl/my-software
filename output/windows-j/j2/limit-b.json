@@ -1,0 +1,29 @@
+{
+    "http":  200,
+    "body":  {
+                 "hits":  [
+
+                          ],
+                 "channels":  [
+                                  {
+                                      "channel":  "meta",
+                                      "status":  "disabled",
+                                      "took_ms":  0,
+                                      "detail":  null
+                                  },
+                                  {
+                                      "channel":  "text",
+                                      "status":  "disabled",
+                                      "took_ms":  0,
+                                      "detail":  null
+                                  },
+                                  {
+                                      "channel":  "image",
+                                      "status":  "unavailable",
+                                      "took_ms":  59,
+                                      "detail":  "åéç´¢å¼æ£ç´¢å¤±è´¥ï¼æ£ç´¢æå¡æç»äºè¯·æ±ï¼HTTP 400ï¼search_phase_execution_exceptionï¼all shards failedï¼"
+                                  }
+                              ],
+                 "took_ms":  60
+             }
+}

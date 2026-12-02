@@ -1,0 +1,11 @@
+file,document_id,status,upload_to_done_ms,search_after_done_ms,found,hits
+j5-0001.pdf,b2d317e6-df24-4c1e-a171-42cd44556240,succeeded,4651,88,True,1
+j5-0002.pdf,b258b3a3-12ef-4ca9-8155-949fea7cd61d,succeeded,4581,34,True,2
+j5-0003.pdf,47f8db7b-69de-40f6-bf47-66312ea28f35,succeeded,2865,48,True,3
+j5-0004.pdf,ffb98761-e126-4877-b2b9-ca76528e6ece,succeeded,2824,35,True,4
+j5-0005.pdf,a7ce9f3c-2b0a-4537-801e-57c42bec2000,succeeded,2842,41,True,5
+j5-0006.pdf,919dcaa4-e261-48e5-acd7-caf1973996b0,succeeded,2636,43,True,6
+j5-0007.pdf,84a448c4-7d0d-40da-b59c-0b7708f507fa,succeeded,2760,40,True,7
+j5-0008.pdf,ecd88ca2-85dd-4ffd-b339-a65f7e6ff681,succeeded,2879,33,True,8
+j5-0009.pdf,b87bdb8b-46a8-456d-a716-c5716b427ee5,succeeded,2792,45,True,9
+j5-0010.pdf,1887e38a-f640-4156-9ebb-71a53b07ed46,succeeded,2821,31,True,10

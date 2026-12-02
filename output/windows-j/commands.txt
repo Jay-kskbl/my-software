@@ -1,0 +1,46 @@
+[2026-12-02 14:16:32] exit=0 | J0: git rev-parse HEAD && git status --porcelain > output/windows-j/git-head.txt (HEAD=220b413a5380129556bd1491fd64f1e1adba8b50, tracked_dirty=0)
+[2026-12-02 14:16:34] exit=0 | J0: collect machine.txt
+[2026-12-02 14:16:34] exit=0 | J0: mapping EOL and SHA-256 > output/windows-j/j0/mapping-eol.txt
+[2026-12-02 14:16:38] exit=0 | J0: backend pytest -p no:cacheprovider --collect-only -q > output/windows-j/j0/backend-collect.txt
+[2026-12-02 14:17:06] exit=0 | J0: backend pytest tests/integration/test_search_db.py -v > output/windows-j/j0/search-db.txt
+[2026-12-02 14:17:06] exit=0 | J0: backend ruff check .
+[2026-12-02 14:17:07] exit=0 | J0: backend ruff format --check .
+[2026-12-02 14:24:05] exit=1 | J0: backend full pytest (TEST_DATABASE_URL=docmgr_j_test, TEST_OPENSEARCH_URL=9200) --junitxml=output/windows-j/j0/backend.xml
+[2026-12-02 14:25:31] exit=0 | J3: probe_j3.py -> output/windows-j/j3/subprocess-overhead.csv
+[2026-12-02 14:26:30] exit=0 | J6: init docmgr_j6, alembic upgrade head, create j_admin
+[2026-12-02 14:26:50] exit=0 | J6: step 2 head-1 (doc_meta=404 chunks=404 image_vectors=404)
+[2026-12-02 14:26:50] exit=0 | J6: step 3 auto_create_index probe (after=404)
+[2026-12-02 14:26:54] exit=0 | J6: step 4 consistency check --json > check-1.json
+[2026-12-02 14:27:38] exit=0 | J6: step 5.1 consistency check --json > check-2.json
+[2026-12-02 14:27:43] exit=2 | J6: step 5.2 DELETE j6_chunks & check-3 (head=404)
+[2026-12-02 14:27:50] exit=2 | J6: step 5.3 consistency check --json > check-4.json (head=200)
+[2026-12-02 14:27:53] exit=2 | J6: step 5.4 consistency repair --fix index (dry-run)
+[2026-12-02 14:27:55] exit=0 | J6: step 5.4 consistency repair --fix index --yes
+[2026-12-02 14:27:58] exit=0 | J6: step 5.4 consistency check --json > check-5.json
+[2026-12-02 14:29:16] exit=0 | J2: init docmgr_j2, alembic upgrade head, create j_admin
+[2026-12-02 14:29:42] exit=0 | J2: step 3 uploaded 122 files as j2_user
+[2026-12-02 14:36:09] exit=0 | J2: step 5 j2_request_size.py j2_user
+[2026-12-02 14:36:11] exit=0 | J2: step 5 j2_request_size.py j_admin
+[2026-12-02 14:37:05] exit=0 | J2: step 6 latency comparison 50+50
+[2026-12-02 14:37:06] exit=0 | J2: step 7 max_terms_count=100 tests a/b/c and restore d
+[2026-12-02 14:37:08] exit=0 | J2: step 8 consistency check --json > check.json
+[2026-12-02 14:38:09] exit=0 | J1: step 1 make_subset.py 0 100 > j1/subset.txt
+[2026-12-02 14:38:14] exit=0 | J1: step 2 init docmgr_j1, alembic upgrade head, create j_admin
+[2026-12-02 14:38:15] exit=0 | J1: step 3 experiments validate docvqa100
+[2026-12-02 14:38:18] exit=0 | J1: step 3 experiments import docvqa100
+[2026-12-02 15:10:08] exit=0 | J1: step 6-7 search-under-load loop (1560 queries)
+[2026-12-02 15:10:08] exit=0 | J1: step 8 export refresh-stats.json
+[2026-12-02 15:14:25] exit=0 | J1: step 8 search-idle loop (200 queries)
+[2026-12-02 15:14:29] exit=0 | J1: step 9 exported tasks.csv, search-logs.csv, stats.txt
+[2026-12-02 15:15:24] exit=0 | J4: step 2 normal search on docmgr_j1
+[2026-12-02 15:15:28] exit=0 | J4: step 3 CLIP down search on docmgr_j1
+[2026-12-02 15:15:43] exit=0 | J4: step 4 SEARCH_IMAGE_TIMEOUT_SECONDS=0.01 search on docmgr_j1
+[2026-12-02 15:16:33] exit=0 | J4: step 5 experiments run clip-only.json on docmgr_docvqa
+[2026-12-02 15:17:28] exit=0 | J4: step 5 experiments run B3.json on docmgr_docvqa
+[2026-12-02 15:17:29] exit=0 | J4: step 6 full-row SQL checks
+[2026-12-02 15:19:07] exit=0 | J5: step 1 10 PDFs immediate search test
+[2026-12-02 15:19:09] exit=0 | J5: step 2 reocr dry-run
+[2026-12-02 15:19:11] exit=0 | J5: step 2 reocr --yes
+[2026-12-02 15:48:33] exit=0 | J5: step 2 consistency check after reocr
+[2026-12-02 15:48:48] exit=0 | J5: step 3 delete 5 PDFs & verify cleanup (db_remaining=0)
+[2026-12-02 15:48:48] exit=0 | J5: step 4 export refresh-stats-end.json

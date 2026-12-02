@@ -1,0 +1,2 @@
+PUT: {"acknowledged":true}
+GET: {"j2_image_vectors":{"settings":{"index":{"max_terms_count":"100"}}},"j2_doc_meta":{"settings":{"index":{"max_terms_count":"100"}}},"j2_chunks":{"settings":{"index":{"max_terms_count":"100"}}}}

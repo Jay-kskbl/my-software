@@ -1,0 +1,22 @@
+2026-12-02 15:18:37,165 WARNING app.worker 当前系统不支持限制子进程的内存（只有 Linux 支持），任务只受超时保护
+2026-12-02 15:18:37,166 INFO app.worker Worker Barry-Zou:12224:350ad8be 启动，可处理的任务类型：['cleanup', 'embed', 'parse']
+2026-12-02 15:18:37,172 INFO app.worker.loop 开始任务 c2306174-6586-4b32-8d4f-1e13263987f1（类型 parse，文档 b2d317e6-df24-4c1e-a171-42cd44556240，第 1/3 次尝试）
+2026-12-02 15:18:42,061 INFO app.worker.loop 开始任务 983f5898-2148-457c-bebd-7979b6622a3b（类型 parse，文档 b258b3a3-12ef-4ca9-8155-949fea7cd61d，第 1/3 次尝试）
+2026-12-02 15:18:44,914 INFO app.worker.loop 开始任务 e6cb10be-17fd-4d73-8ec5-e414edf21513（类型 parse，文档 47f8db7b-69de-40f6-bf47-66312ea28f35，第 1/3 次尝试）
+2026-12-02 15:18:47,786 INFO app.worker.loop 开始任务 b2742c01-a203-49bc-b63b-29537bba84d6（类型 parse，文档 ffb98761-e126-4877-b2b9-ca76528e6ece，第 1/3 次尝试）
+2026-12-02 15:18:50,618 INFO app.worker.loop 开始任务 de197b38-de70-487b-b747-0f8fbebfcc5a（类型 parse，文档 a7ce9f3c-2b0a-4537-801e-57c42bec2000，第 1/3 次尝试）
+2026-12-02 15:18:53,469 INFO app.worker.loop 开始任务 a3601d0f-cdad-41fe-a997-8b64d673eac7（类型 parse，文档 919dcaa4-e261-48e5-acd7-caf1973996b0，第 1/3 次尝试）
+2026-12-02 15:18:56,215 INFO app.worker.loop 开始任务 dbc516de-945b-4e8f-a9b3-d71062006f21（类型 parse，文档 84a448c4-7d0d-40da-b59c-0b7708f507fa，第 1/3 次尝试）
+2026-12-02 15:18:59,041 INFO app.worker.loop 开始任务 413d4658-1738-4e53-9a86-4deb2a1e94c1（类型 parse，文档 ecd88ca2-85dd-4ffd-b339-a65f7e6ff681，第 1/3 次尝试）
+2026-12-02 15:19:01,823 INFO app.worker.loop 开始任务 9464d4d5-f303-4b8c-b780-b27b046d77c6（类型 parse，文档 b87bdb8b-46a8-456d-a716-c5716b427ee5，第 1/3 次尝试）
+2026-12-02 15:19:04,643 INFO app.worker.loop 开始任务 bf807ffa-3fdd-4135-9930-98529d55a907（类型 parse，文档 1887e38a-f640-4156-9ebb-71a53b07ed46，第 1/3 次尝试）
+2026-12-02 15:48:35,479 INFO app.worker.loop 开始任务 318f7f38-25d9-456d-81e2-6fe4fe66d2d2（类型 cleanup，文档 b2d317e6-df24-4c1e-a171-42cd44556240，第 1/3 次尝试）
+2026-12-02 15:48:37,822 INFO app.worker.loop 清理任务 318f7f38-25d9-456d-81e2-6fe4fe66d2d2 已完成，任务记录已随文档一并删除
+2026-12-02 15:48:37,824 INFO app.worker.loop 开始任务 0799b230-861f-43b8-997a-2f7fb565eadf（类型 cleanup，文档 b258b3a3-12ef-4ca9-8155-949fea7cd61d，第 1/3 次尝试）
+2026-12-02 15:48:40,281 INFO app.worker.loop 清理任务 0799b230-861f-43b8-997a-2f7fb565eadf 已完成，任务记录已随文档一并删除
+2026-12-02 15:48:40,283 INFO app.worker.loop 开始任务 0caead40-1faa-431e-b702-a4db13ea38a3（类型 cleanup，文档 47f8db7b-69de-40f6-bf47-66312ea28f35，第 1/3 次尝试）
+2026-12-02 15:48:42,863 INFO app.worker.loop 清理任务 0caead40-1faa-431e-b702-a4db13ea38a3 已完成，任务记录已随文档一并删除
+2026-12-02 15:48:42,865 INFO app.worker.loop 开始任务 f4e1ffdc-35c4-4af4-90a8-2ebf82b15cf3（类型 cleanup，文档 ffb98761-e126-4877-b2b9-ca76528e6ece，第 1/3 次尝试）
+2026-12-02 15:48:45,474 INFO app.worker.loop 清理任务 f4e1ffdc-35c4-4af4-90a8-2ebf82b15cf3 已完成，任务记录已随文档一并删除
+2026-12-02 15:48:45,476 INFO app.worker.loop 开始任务 ea3ee18f-d62d-43d5-8c23-2454d647eff3（类型 cleanup，文档 a7ce9f3c-2b0a-4537-801e-57c42bec2000，第 1/3 次尝试）
+2026-12-02 15:48:47,965 INFO app.worker.loop 清理任务 ea3ee18f-d62d-43d5-8c23-2454d647eff3 已完成，任务记录已随文档一并删除

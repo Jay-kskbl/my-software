@@ -1,0 +1,302 @@
+[32mCreating model: ('PP-OCRv5_mobile_det', 'C:\\Users\\lenovo\\Desktop\\my-software-main\\_gh_upload\\models\\ocr\\PP-OCRv5_mobile_det', None)[0m
+��Ϣ: ���ṩ��ģʽ�޷��ҵ��ļ���
+C:\Users\lenovo\Desktop\my-software-main\_gh_upload\env_check\.venv-ocr\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[32mCreating model: ('PP-OCRv5_mobile_rec', 'C:\\Users\\lenovo\\Desktop\\my-software-main\\_gh_upload\\models\\ocr\\PP-OCRv5_mobile_rec', None)[0m
+2026-12-02 14:38:45,964 INFO ocr_worker OCR 模型已加载：PP-OCRv5_mobile_det+PP-OCRv5_mobile_rec，paddleocr-3.7.0/det-afa1820c/rec-2460da90
+2026-12-02 14:38:46,651 INFO ocr_worker.loop 开始 OCR 任务 792e4e63-093d-4d8f-9c8f-9f0f7a9bdd3a（文档 1fc4765d-aece-4455-9c2d-c6e3daf4ba9d，第 1/3 次尝试）
+2026-12-02 14:39:28,687 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:39:28,690 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:39:28,696 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:39:28,788 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:39:28,791 INFO ocr_worker.loop 任务 792e4e63-093d-4d8f-9c8f-9f0f7a9bdd3a 完成（processed:89-lines:3-chunks）
+2026-12-02 14:39:28,795 INFO ocr_worker.loop 开始 OCR 任务 705afa77-337c-4f3b-8ba1-50bfe7caffa9（文档 824850b4-cc07-4572-8a02-5e504f47489c，第 1/3 次尝试）
+2026-12-02 14:39:46,390 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:39:46,393 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:39:46,398 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:39:46,478 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:39:46,481 INFO ocr_worker.loop 任务 705afa77-337c-4f3b-8ba1-50bfe7caffa9 完成（processed:14-lines:1-chunks）
+2026-12-02 14:39:46,484 INFO ocr_worker.loop 开始 OCR 任务 ac363304-6764-4d31-898a-d9183462049c（文档 9cdfd1dc-be08-468d-bd35-09c477664392，第 1/3 次尝试）
+2026-12-02 14:40:16,280 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:40:16,283 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:40:16,288 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:40:16,383 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:40:16,386 INFO ocr_worker.loop 任务 ac363304-6764-4d31-898a-d9183462049c 完成（processed:47-lines:2-chunks）
+2026-12-02 14:40:16,390 INFO ocr_worker.loop 开始 OCR 任务 e913388f-ffbd-4a13-b2c6-d6663604957f（文档 4b92ecf1-1449-48d2-860d-dd32675a5ce7，第 1/3 次尝试）
+2026-12-02 14:41:06,285 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:41:06,288 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:41:06,293 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:41:06,378 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:41:06,381 INFO ocr_worker.loop 任务 e913388f-ffbd-4a13-b2c6-d6663604957f 完成（processed:77-lines:3-chunks）
+2026-12-02 14:41:06,385 INFO ocr_worker.loop 开始 OCR 任务 06d21db3-a065-4d84-bbb5-4395e66efb5b（文档 dfe89cd8-3e7d-42e3-9f46-f950ccd92962，第 1/3 次尝试）
+2026-12-02 14:41:34,355 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:41:34,357 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:41:34,362 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:41:34,455 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:41:34,460 INFO ocr_worker.loop 任务 06d21db3-a065-4d84-bbb5-4395e66efb5b 完成（processed:41-lines:2-chunks）
+2026-12-02 14:41:34,466 INFO ocr_worker.loop 开始 OCR 任务 a24ea497-f20b-4129-bd0e-3c2adc6100c3（文档 c56b8d87-e5e5-42c8-9a07-0d0770635d4e，第 1/3 次尝试）
+2026-12-02 14:41:43,671 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:41:43,673 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:41:43,676 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:41:43,741 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:41:43,744 INFO ocr_worker.loop 任务 a24ea497-f20b-4129-bd0e-3c2adc6100c3 完成（processed:8-lines:1-chunks）
+2026-12-02 14:41:43,748 INFO ocr_worker.loop 开始 OCR 任务 2d33658c-01b1-45c4-8928-9d6348e92c56（文档 0539fd84-faba-4df9-a873-8b268b30e96d，第 1/3 次尝试）
+2026-12-02 14:42:51,151 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:42:51,152 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:42:51,157 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:42:51,312 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:42:51,314 INFO ocr_worker.loop 任务 2d33658c-01b1-45c4-8928-9d6348e92c56 完成（processed:45-lines:7-chunks）
+2026-12-02 14:42:51,317 INFO ocr_worker.loop 开始 OCR 任务 f6f035a9-103a-44d6-be70-f4eb4ed69b19（文档 4fc940d9-69b8-4046-8c14-4328892761ec，第 1/3 次尝试）
+2026-12-02 14:43:15,590 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:43:15,592 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:43:15,597 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:43:15,692 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:43:15,694 INFO ocr_worker.loop 任务 f6f035a9-103a-44d6-be70-f4eb4ed69b19 完成（processed:47-lines:2-chunks）
+2026-12-02 14:43:15,698 INFO ocr_worker.loop 开始 OCR 任务 78d1e02b-3183-43ad-a162-ec5a04453867（文档 a9e63828-51df-46d7-b2c0-e55f9337b958，第 1/3 次尝试）
+2026-12-02 14:43:29,669 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:43:29,671 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:43:29,676 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:43:29,769 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:43:29,773 INFO ocr_worker.loop 任务 78d1e02b-3183-43ad-a162-ec5a04453867 完成（processed:13-lines:1-chunks）
+2026-12-02 14:43:29,777 INFO ocr_worker.loop 开始 OCR 任务 e8915fca-405a-440e-8192-64e9d658d7f5（文档 0cf18658-7170-4761-8a20-033ea8de690d，第 1/3 次尝试）
+2026-12-02 14:43:33,934 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:43:33,937 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:43:33,942 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:43:34,007 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:43:34,010 INFO ocr_worker.loop 任务 e8915fca-405a-440e-8192-64e9d658d7f5 完成（processed:9-lines:1-chunks）
+2026-12-02 14:43:34,013 INFO ocr_worker.loop 开始 OCR 任务 5a277c0f-78ef-4e0f-b7af-5259a6f7b50d（文档 a41628dc-214c-4d66-af3f-d9e1ffe37145，第 1/3 次尝试）
+2026-12-02 14:44:21,948 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:44:21,950 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:44:21,955 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:44:22,041 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:44:22,044 INFO ocr_worker.loop 任务 5a277c0f-78ef-4e0f-b7af-5259a6f7b50d 完成（processed:56-lines:3-chunks）
+2026-12-02 14:44:22,047 INFO ocr_worker.loop 开始 OCR 任务 949a00a0-5107-439a-97e6-796928abf763（文档 49c87b52-be81-40df-9f33-29d939a3e1c8，第 1/3 次尝试）
+2026-12-02 14:44:42,960 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:44:42,963 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:44:42,968 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:44:43,153 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:44:43,157 INFO ocr_worker.loop 任务 949a00a0-5107-439a-97e6-796928abf763 完成（processed:31-lines:1-chunks）
+2026-12-02 14:44:43,160 INFO ocr_worker.loop 开始 OCR 任务 2f09bcb6-7562-4cbe-96f2-ba0588e00f0e（文档 2da328f2-8818-4135-81ed-c0c68fc666c1，第 1/3 次尝试）
+[33mResized image size (7035x9660) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+2026-12-02 14:45:52,563 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:45:52,565 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:45:52,570 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:45:52,670 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:45:52,674 INFO ocr_worker.loop 任务 2f09bcb6-7562-4cbe-96f2-ba0588e00f0e 完成（processed:95-lines:4-chunks）
+2026-12-02 14:45:52,678 INFO ocr_worker.loop 开始 OCR 任务 25da6aea-8191-44b0-aeae-47be9b2a86b6（文档 5c9ceabb-f496-40cf-8cb4-3176cc776852，第 1/3 次尝试）
+2026-12-02 14:46:51,629 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:46:51,631 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:46:51,635 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:46:51,722 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:46:51,725 INFO ocr_worker.loop 任务 25da6aea-8191-44b0-aeae-47be9b2a86b6 完成（processed:157-lines:3-chunks）
+2026-12-02 14:46:51,727 INFO ocr_worker.loop 开始 OCR 任务 26783245-9d5a-404f-b128-0636480d0765（文档 5b9e97a1-3777-49e2-b99e-15978270e139，第 1/3 次尝试）
+2026-12-02 14:47:45,597 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:47:45,600 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:47:45,605 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:47:45,705 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:47:45,708 INFO ocr_worker.loop 任务 26783245-9d5a-404f-b128-0636480d0765 完成（processed:78-lines:4-chunks）
+2026-12-02 14:47:45,711 INFO ocr_worker.loop 开始 OCR 任务 1d45b1ea-78af-4a54-87a8-c917c863ca39（文档 f8b6d135-9502-467e-8485-3806d948879b，第 1/3 次尝试）
+2026-12-02 14:48:52,390 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:48:52,393 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:48:52,397 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:48:52,490 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:48:52,492 INFO ocr_worker.loop 任务 1d45b1ea-78af-4a54-87a8-c917c863ca39 完成（processed:56-lines:6-chunks）
+2026-12-02 14:48:52,495 INFO ocr_worker.loop 开始 OCR 任务 52341b4f-4d98-4bf3-a34a-d57f06ea97ff（文档 97d34d6f-a3c5-42bd-90c6-77e63dc9fa9a，第 1/3 次尝试）
+2026-12-02 14:49:27,563 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:49:27,565 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:49:27,570 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:49:27,641 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:49:27,643 INFO ocr_worker.loop 任务 52341b4f-4d98-4bf3-a34a-d57f06ea97ff 完成（processed:55-lines:3-chunks）
+2026-12-02 14:49:27,646 INFO ocr_worker.loop 开始 OCR 任务 b5d1ecb5-648b-449e-a325-66eac0603549（文档 34e4810e-e7ad-43f5-a8c2-0820e79441b8，第 1/3 次尝试）
+2026-12-02 14:49:49,619 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:49:49,621 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:49:49,625 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:49:49,732 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:49:49,735 INFO ocr_worker.loop 任务 b5d1ecb5-648b-449e-a325-66eac0603549 完成（processed:29-lines:1-chunks）
+2026-12-02 14:49:49,738 INFO ocr_worker.loop 开始 OCR 任务 ab659fda-6cfd-4576-a830-0d1e515c587a（文档 5818ccd1-c27a-47f9-80aa-820215b58f9d，第 1/3 次尝试）
+2026-12-02 14:50:33,847 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:50:33,850 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:50:33,854 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:50:33,927 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:50:33,930 INFO ocr_worker.loop 任务 ab659fda-6cfd-4576-a830-0d1e515c587a 完成（processed:41-lines:4-chunks）
+2026-12-02 14:50:33,933 INFO ocr_worker.loop 开始 OCR 任务 5c730de8-a8ea-474c-b449-5c9959909d15（文档 cb492a27-9f9f-4f74-b973-eb25adb8c232，第 1/3 次尝试）
+2026-12-02 14:51:02,178 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:51:02,180 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:51:02,185 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:51:02,393 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:51:02,395 INFO ocr_worker.loop 任务 5c730de8-a8ea-474c-b449-5c9959909d15 完成（processed:20-lines:2-chunks）
+2026-12-02 14:51:02,397 INFO ocr_worker.loop 开始 OCR 任务 7126edba-063a-4ce2-a310-468da056d85f（文档 618e4a47-a2ed-440f-9ad2-b56fba1c840b，第 1/3 次尝试）
+2026-12-02 14:51:21,643 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:51:21,646 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:51:21,650 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:51:21,737 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:51:21,739 INFO ocr_worker.loop 任务 7126edba-063a-4ce2-a310-468da056d85f 完成（processed:23-lines:1-chunks）
+2026-12-02 14:51:21,742 INFO ocr_worker.loop 开始 OCR 任务 65f731b6-206d-48c5-baa8-f1239748db42（文档 a343ee75-b722-4f1f-ba59-519e17af059b，第 1/3 次尝试）
+2026-12-02 14:51:51,207 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:51:51,209 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:51:51,221 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:51:51,303 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:51:51,305 INFO ocr_worker.loop 任务 65f731b6-206d-48c5-baa8-f1239748db42 完成（processed:31-lines:2-chunks）
+2026-12-02 14:51:51,308 INFO ocr_worker.loop 开始 OCR 任务 cecf5e52-5edd-4ce3-b415-e13ccf8d4b63（文档 40a65864-b393-4063-9dc1-be1f00a0d009，第 1/3 次尝试）
+2026-12-02 14:52:31,505 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:52:31,507 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:52:31,523 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:52:31,589 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:52:31,592 INFO ocr_worker.loop 任务 cecf5e52-5edd-4ce3-b415-e13ccf8d4b63 完成（processed:56-lines:3-chunks）
+2026-12-02 14:52:31,595 INFO ocr_worker.loop 开始 OCR 任务 dff23eb6-0e17-4395-aeb1-be1d637885d6（文档 cdfe7015-155e-488e-a601-55fc471a2cb8，第 1/3 次尝试）
+2026-12-02 14:53:53,561 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:53:53,564 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:53:53,568 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:53:53,645 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:53:53,648 INFO ocr_worker.loop 任务 dff23eb6-0e17-4395-aeb1-be1d637885d6 完成（processed:103-lines:6-chunks）
+2026-12-02 14:53:53,652 INFO ocr_worker.loop 开始 OCR 任务 95b3c892-021b-4929-84b6-c1b6a4275cab（文档 cbf6615c-bdf0-4001-a43c-f964ed122a3c，第 1/3 次尝试）
+2026-12-02 14:54:34,070 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:54:34,073 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:54:34,077 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:54:34,172 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:54:34,175 INFO ocr_worker.loop 任务 95b3c892-021b-4929-84b6-c1b6a4275cab 完成（processed:75-lines:3-chunks）
+2026-12-02 14:54:34,178 INFO ocr_worker.loop 开始 OCR 任务 b8977e70-91a9-416f-8dd1-f681d103185f（文档 cc0ecc75-a558-43c6-ac07-295c7de2a1ae，第 1/3 次尝试）
+2026-12-02 14:55:27,089 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:55:27,092 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:55:27,095 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:55:27,159 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:55:27,161 INFO ocr_worker.loop 任务 b8977e70-91a9-416f-8dd1-f681d103185f 完成（processed:54-lines:5-chunks）
+2026-12-02 14:55:27,164 INFO ocr_worker.loop 开始 OCR 任务 78b11a1e-1322-4dca-8c01-b0f5de15e151（文档 a96ac995-a46b-4e28-a949-c2161aa8ca1b，第 1/3 次尝试）
+2026-12-02 14:55:51,515 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:55:51,517 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:55:51,521 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:55:51,599 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:55:51,601 INFO ocr_worker.loop 任务 78b11a1e-1322-4dca-8c01-b0f5de15e151 完成（processed:40-lines:2-chunks）
+2026-12-02 14:55:51,603 INFO ocr_worker.loop 开始 OCR 任务 7c57761b-5087-420f-b3bd-52b50c6fa655（文档 91f46180-11d6-4783-b34c-64e697d986c8，第 1/3 次尝试）
+2026-12-02 14:56:04,201 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:56:04,203 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:56:04,206 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:56:04,273 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:56:04,274 INFO ocr_worker.loop 任务 7c57761b-5087-420f-b3bd-52b50c6fa655 完成（processed:26-lines:1-chunks）
+2026-12-02 14:56:04,276 INFO ocr_worker.loop 开始 OCR 任务 b5611297-6779-4a41-9516-bca8e04f4e36（文档 9e25afb3-2e7e-471b-b2bf-f9d6face8ac9，第 1/3 次尝试）
+2026-12-02 14:56:43,026 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:56:43,028 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:56:43,032 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:56:43,105 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:56:43,107 INFO ocr_worker.loop 任务 b5611297-6779-4a41-9516-bca8e04f4e36 完成（processed:27-lines:4-chunks）
+2026-12-02 14:56:43,110 INFO ocr_worker.loop 开始 OCR 任务 25e5b051-9967-46a0-9cf7-3bf50b9196eb（文档 3a483f5e-73a9-416d-af5b-eeefecf137c1，第 1/3 次尝试）
+[33mResized image size (5371x7155) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+2026-12-02 14:57:18,805 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:57:18,807 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:57:18,811 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:57:18,887 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:57:18,889 INFO ocr_worker.loop 任务 25e5b051-9967-46a0-9cf7-3bf50b9196eb 完成（processed:29-lines:2-chunks）
+2026-12-02 14:57:18,892 INFO ocr_worker.loop 开始 OCR 任务 a6db4088-7643-426f-8d6b-e808abc57e10（文档 64e2f8e2-de2d-4ad5-aaff-2bf8ab6a6d32，第 1/3 次尝试）
+2026-12-02 14:58:07,819 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:58:07,820 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:58:07,824 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:58:07,891 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:58:07,893 INFO ocr_worker.loop 任务 a6db4088-7643-426f-8d6b-e808abc57e10 完成（processed:103-lines:3-chunks）
+2026-12-02 14:58:07,896 INFO ocr_worker.loop 开始 OCR 任务 d118a9bd-7498-4ccb-af04-6a4148be713e（文档 3d5a40eb-b54f-4de5-bbc0-bbd8af5a91c3，第 1/3 次尝试）
+2026-12-02 14:58:27,293 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:58:27,295 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:58:27,304 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:58:27,366 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:58:27,370 INFO ocr_worker.loop 任务 d118a9bd-7498-4ccb-af04-6a4148be713e 完成（processed:34-lines:2-chunks）
+2026-12-02 14:58:27,373 INFO ocr_worker.loop 开始 OCR 任务 1baf5072-dbed-498d-b3c9-16035635bd5b（文档 7093414e-e350-4f1d-aa68-d819688e15fc，第 1/3 次尝试）
+2026-12-02 14:58:54,447 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:58:54,448 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:58:54,451 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:58:54,515 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:58:54,518 INFO ocr_worker.loop 任务 1baf5072-dbed-498d-b3c9-16035635bd5b 完成（processed:54-lines:2-chunks）
+2026-12-02 14:58:54,520 INFO ocr_worker.loop 开始 OCR 任务 13b95512-719d-4ec0-87b5-f755b1cb7608（文档 c59f24a6-6cfc-437d-a8bb-7013b06596bc，第 1/3 次尝试）
+2026-12-02 14:59:16,512 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 14:59:16,514 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 14:59:16,519 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 14:59:16,692 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 14:59:16,695 INFO ocr_worker.loop 任务 13b95512-719d-4ec0-87b5-f755b1cb7608 完成（processed:35-lines:2-chunks）
+2026-12-02 14:59:16,697 INFO ocr_worker.loop 开始 OCR 任务 840d566b-7bca-4a6a-a8f7-03463c5350a1（文档 46214d75-d4e5-41b6-8785-2a0f0a7ac1df，第 1/3 次尝试）
+2026-12-02 15:00:52,388 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:00:52,389 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:00:52,392 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:00:52,449 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:00:52,452 INFO ocr_worker.loop 任务 840d566b-7bca-4a6a-a8f7-03463c5350a1 完成（processed:138-lines:11-chunks）
+2026-12-02 15:00:52,454 INFO ocr_worker.loop 开始 OCR 任务 0b1b1fef-b69b-4e3d-a8a9-0960db2d65b2（文档 efe9e951-c52a-4ec3-b74c-9ba3c399ba60，第 1/3 次尝试）
+2026-12-02 15:01:06,875 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:01:06,878 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:01:06,883 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:01:06,973 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:01:06,975 INFO ocr_worker.loop 任务 0b1b1fef-b69b-4e3d-a8a9-0960db2d65b2 完成（processed:6-lines:1-chunks）
+2026-12-02 15:01:06,978 INFO ocr_worker.loop 开始 OCR 任务 8d0dfb41-6877-49da-9cb6-e06e1d560333（文档 25aa77fc-7c58-4711-b208-8bc4849b9f3e，第 1/3 次尝试）
+2026-12-02 15:02:04,815 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:02:04,817 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:02:04,821 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:02:04,875 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:02:04,877 INFO ocr_worker.loop 任务 8d0dfb41-6877-49da-9cb6-e06e1d560333 完成（processed:144-lines:3-chunks）
+2026-12-02 15:02:04,879 INFO ocr_worker.loop 开始 OCR 任务 fbaa3f2d-ce65-44b0-865c-b871e780a29b（文档 d8dac49b-705e-4ee8-bb29-5234f9d7d483，第 1/3 次尝试）
+2026-12-02 15:02:40,754 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:02:40,756 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:02:40,759 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:02:40,822 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:02:40,824 INFO ocr_worker.loop 任务 fbaa3f2d-ce65-44b0-865c-b871e780a29b 完成（processed:69-lines:3-chunks）
+2026-12-02 15:02:40,826 INFO ocr_worker.loop 开始 OCR 任务 8497c948-b9b0-4c6c-988f-97173da0d01a（文档 743f2445-5088-4167-9c65-271fd26b9a66，第 1/3 次尝试）
+2026-12-02 15:03:15,202 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:03:15,204 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:03:15,208 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:03:15,266 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:03:15,268 INFO ocr_worker.loop 任务 8497c948-b9b0-4c6c-988f-97173da0d01a 完成（processed:75-lines:3-chunks）
+2026-12-02 15:03:15,271 INFO ocr_worker.loop 开始 OCR 任务 b8a1f1e0-ab08-45c7-bf69-68de6436fd08（文档 00098e0d-1390-4b4c-9a1f-520c3455291d，第 1/3 次尝试）
+2026-12-02 15:04:31,656 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:04:31,658 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:04:31,663 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:04:31,751 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:04:31,753 INFO ocr_worker.loop 任务 b8a1f1e0-ab08-45c7-bf69-68de6436fd08 完成（processed:133-lines:7-chunks）
+2026-12-02 15:04:31,756 INFO ocr_worker.loop 开始 OCR 任务 8c34f1f5-3580-49c0-b402-b8396c20f8b2（文档 e6b0ee72-fd6e-4a91-8669-292c768b6301，第 1/3 次尝试）
+2026-12-02 15:05:08,715 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:05:08,717 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:05:08,721 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:05:08,802 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:05:08,805 INFO ocr_worker.loop 任务 8c34f1f5-3580-49c0-b402-b8396c20f8b2 完成（processed:32-lines:3-chunks）
+2026-12-02 15:05:08,808 INFO ocr_worker.loop 开始 OCR 任务 fa9a0e95-25fe-4877-8abf-b97cf5da76c4（文档 351b9c0c-e99b-440c-85cd-03d40c7d5983，第 1/3 次尝试）
+2026-12-02 15:05:27,769 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:05:27,772 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:05:27,776 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:05:27,830 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:05:27,832 INFO ocr_worker.loop 任务 fa9a0e95-25fe-4877-8abf-b97cf5da76c4 完成（processed:22-lines:1-chunks）
+2026-12-02 15:05:27,834 INFO ocr_worker.loop 开始 OCR 任务 403078e2-eabe-4d15-8579-99159af2247e（文档 18908329-8a83-4143-b2ef-4ec764454c87，第 1/3 次尝试）
+2026-12-02 15:05:59,464 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:05:59,466 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:05:59,470 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:05:59,553 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:05:59,556 INFO ocr_worker.loop 任务 403078e2-eabe-4d15-8579-99159af2247e 完成（processed:29-lines:2-chunks）
+2026-12-02 15:05:59,559 INFO ocr_worker.loop 开始 OCR 任务 c4385313-693d-4a6c-9fb6-7d0f678adad8（文档 ad28570c-1e59-4db2-a6b8-b78939353511，第 1/3 次尝试）
+2026-12-02 15:06:50,653 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:06:50,654 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:06:50,658 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:06:50,737 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:06:50,739 INFO ocr_worker.loop 任务 c4385313-693d-4a6c-9fb6-7d0f678adad8 完成（processed:67-lines:4-chunks）
+2026-12-02 15:06:50,741 INFO ocr_worker.loop 开始 OCR 任务 d31dbda4-5e1d-40a9-a3b3-6e2e6ebda2e6（文档 b8d43b63-790e-485c-b4ea-9a8e8d3c0836，第 1/3 次尝试）
+2026-12-02 15:07:42,153 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:07:42,155 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:07:42,161 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:07:42,238 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:07:42,240 INFO ocr_worker.loop 任务 d31dbda4-5e1d-40a9-a3b3-6e2e6ebda2e6 完成（processed:93-lines:5-chunks）
+2026-12-02 15:07:42,241 INFO ocr_worker.loop 开始 OCR 任务 fd54b226-55d0-48d4-baff-6729d1ffb531（文档 6d928bc3-cd2f-4619-955b-f2ec34f916f1，第 1/3 次尝试）
+2026-12-02 15:08:12,838 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:08:12,840 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:08:12,844 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:08:12,906 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:08:12,909 INFO ocr_worker.loop 任务 fd54b226-55d0-48d4-baff-6729d1ffb531 完成（processed:45-lines:2-chunks）
+2026-12-02 15:08:12,912 INFO ocr_worker.loop 开始 OCR 任务 75757dbc-1a94-4d34-b3f4-427ec9ad30d3（文档 5ff0801a-05d8-4ef1-9cc5-8d7c7c1e883e，第 1/3 次尝试）
+2026-12-02 15:08:53,017 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:08:53,019 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:08:53,024 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:08:53,098 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:08:53,100 INFO ocr_worker.loop 任务 75757dbc-1a94-4d34-b3f4-427ec9ad30d3 完成（processed:44-lines:4-chunks）
+2026-12-02 15:08:53,103 INFO ocr_worker.loop 开始 OCR 任务 883c9464-69fc-4461-a752-270cbc0a9951（文档 dd3b8323-21d9-4f6a-9333-450645eb828f，第 1/3 次尝试）
+2026-12-02 15:09:15,911 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:09:15,912 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:09:15,915 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:09:15,988 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:09:15,990 INFO ocr_worker.loop 任务 883c9464-69fc-4461-a752-270cbc0a9951 完成（processed:33-lines:2-chunks）
+2026-12-02 15:09:15,992 INFO ocr_worker.loop 开始 OCR 任务 7092ec4b-5189-4768-a512-88cb626e7516（文档 6259a7c7-dd21-489c-a67b-f56fe68c9bbd，第 1/3 次尝试）
+2026-12-02 15:09:46,881 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_doc_meta "HTTP/1.1 200 OK"
+2026-12-02 15:09:46,882 INFO httpx HTTP Request: HEAD http://127.0.0.1:9200/j1_chunks "HTTP/1.1 200 OK"
+2026-12-02 15:09:46,888 INFO httpx HTTP Request: POST http://127.0.0.1:9200/j1_chunks/_delete_by_query?refresh=true&conflicts=proceed "HTTP/1.1 200 OK"
+2026-12-02 15:09:46,974 INFO httpx HTTP Request: POST http://127.0.0.1:9200/_bulk?refresh=true "HTTP/1.1 200 OK"
+2026-12-02 15:09:46,976 INFO ocr_worker.loop 任务 7092ec4b-5189-4768-a512-88cb626e7516 完成（processed:38-lines:3-chunks）

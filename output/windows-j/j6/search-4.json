@@ -1,0 +1,65 @@
+{
+    "http":  200,
+    "body":  {
+                 "hits":  [
+                              {
+                                  "document":  {
+                                                   "id":  "53351620-0706-4504-bb04-1a312d14f54b",
+                                                   "filename":  "j6-0002.pdf",
+                                                   "mime_type":  "application/pdf",
+                                                   "size_bytes":  1227,
+                                                   "status":  "succeeded",
+                                                   "tags":  [
+
+                                                            ],
+                                                   "owner":  {
+                                                                 "id":  "f62e8f86-910d-4bb7-9dd7-dd20607253c1",
+                                                                 "username":  "j_admin"
+                                                             },
+                                                   "access":  "owner",
+                                                   "created_at":  "2026-12-02T14:27:43.304227+08:00",
+                                                   "updated_at":  "2026-12-02T14:27:47.947170+08:00"
+                                               },
+                                  "score":  0.01639344262295082,
+                                  "channels":  [
+                                                   {
+                                                       "channel":  "text",
+                                                       "rank":  1,
+                                                       "score":  2.2603593
+                                                   }
+                                               ],
+                                  "evidence":  {
+                                                   "chunk_id":  "53351620-0706-4504-bb04-1a312d14f54b:c1-m500-o50-bb857d1f2552:0",
+                                                   "image_id":  null,
+                                                   "snippet":  "\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eå»º\u003c/em\u003e\u003cem\u003eç´¢å¼\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e ä¼è®®çºªè¦ ç¬¬ 2 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eå»º\u003c/em\u003e\u003cem\u003eç´¢å¼\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e ä¼è®®çºªè¦ ç¬¬ 2 ä»½ã\u003cem\u003eè\u003c/em\u003e\u003cem\u003eè°\u003c/em\u003e\u003cem\u003eå»º\u003c/em\u003e\u003cem\u003eç´¢å¼\u003c/em\u003e\u003cem\u003eæµè¯\u003c/em\u003e ä¼è®®",
+                                                   "source_type":  "body",
+                                                   "locator":  {
+                                                                   "type":  "pdf_page",
+                                                                   "page":  1
+                                                               }
+                                               }
+                              }
+                          ],
+                 "channels":  [
+                                  {
+                                      "channel":  "meta",
+                                      "status":  "ok",
+                                      "took_ms":  29,
+                                      "detail":  null
+                                  },
+                                  {
+                                      "channel":  "text",
+                                      "status":  "ok",
+                                      "took_ms":  6,
+                                      "detail":  null
+                                  },
+                                  {
+                                      "channel":  "image",
+                                      "status":  "disabled",
+                                      "took_ms":  0,
+                                      "detail":  null
+                                  }
+                              ],
+                 "took_ms":  36
+             }
+}

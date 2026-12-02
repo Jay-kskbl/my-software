@@ -1,0 +1,6 @@
+INFO:     Started server process [7244]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+检索失败：meta 通道（检索服务拒绝了请求（HTTP 400，search_phase_execution_exception：all shards failed））
+图像通道不可用，本次降级为文本检索：向量索引检索失败：检索服务拒绝了请求（HTTP 400，search_phase_execution_exception：all shards failed）

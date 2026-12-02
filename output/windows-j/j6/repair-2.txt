@@ -1,0 +1,7 @@
+将要修复 2 处：
+- index：chunks_missing_in_index [9331e5b2-9ba4-4a8f-9b1a-7847aee1b04b] 数据库里有 3 个片段不在 chunks 索引里，这部分内容搜不到
+- index：chunks_missing_in_index [a8b584e4-08b1-4863-8010-be230b2538ef] 数据库里有 1 个片段不在 chunks 索引里，这部分内容搜不到
+
+已完成：索引：按数据库重建了文档 9331e5b2-9ba4-4a8f-9b1a-7847aee1b04b（3 个片段，1 个图片向量）
+已完成：索引：按数据库重建了文档 a8b584e4-08b1-4863-8010-be230b2538ef（1 个片段，0 个图片向量）
+exit=0

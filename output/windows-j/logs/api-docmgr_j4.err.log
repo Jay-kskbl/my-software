@@ -1,0 +1,5 @@
+INFO:     Started server process [6704]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+图像通道不可用，本次降级为文本检索：CLIP 服务连接失败（ConnectError）

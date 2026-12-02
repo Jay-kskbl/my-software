@@ -1,0 +1,35 @@
+﻿Date: 2026-12-02T14:16:34.6072437+08:00
+OS: Microsoft Windows 11 家庭中文版 10.0.22621 (Build 22621)
+CPU: 13th Gen Intel(R) Core(TM) i5-13500H
+NumberOfLogicalProcessors: 16
+TotalPhysicalMemoryBytes: 16891371520
+TotalPhysicalMemoryGB: 15.73
+Python (.venv-main): Python 3.14.0
+PostgreSQL: PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit (local .tools\postgresql-16.15 on 127.0.0.1:55432)
+OpenSearch: opensearch 2.19.1 (local .tools\opensearch-2.19.1, NOT Docker; started with -Eaction.auto_create_index=false matching scripts/windows/start_all.ps1)
+OpenSearch Plugins:
+name      component                            version
+BARRY-ZOU analysis-smartcn                     2.19.1
+BARRY-ZOU opensearch-alerting                  2.19.1.0
+BARRY-ZOU opensearch-anomaly-detection         2.19.1.0
+BARRY-ZOU opensearch-asynchronous-search       2.19.1.0
+BARRY-ZOU opensearch-cross-cluster-replication 2.19.1.0
+BARRY-ZOU opensearch-custom-codecs             2.19.1.0
+BARRY-ZOU opensearch-flow-framework            2.19.1.0
+BARRY-ZOU opensearch-geospatial                2.19.1.0
+BARRY-ZOU opensearch-index-management          2.19.1.0
+BARRY-ZOU opensearch-job-scheduler             2.19.1.0
+BARRY-ZOU opensearch-knn                       2.19.1.0
+BARRY-ZOU opensearch-ltr                       2.19.1.0
+BARRY-ZOU opensearch-ml                        2.19.1.0
+BARRY-ZOU opensearch-neural-search             2.19.1.0
+BARRY-ZOU opensearch-notifications             2.19.1.0
+BARRY-ZOU opensearch-notifications-core        2.19.1.0
+BARRY-ZOU opensearch-observability             2.19.1.0
+BARRY-ZOU opensearch-reports-scheduler         2.19.1.0
+BARRY-ZOU opensearch-security                  2.19.1.0
+BARRY-ZOU opensearch-security-analytics        2.19.1.0
+BARRY-ZOU opensearch-skills                    2.19.1.0
+BARRY-ZOU opensearch-sql                       2.19.1.0
+BARRY-ZOU opensearch-system-templates          2.19.1.0
+BARRY-ZOU query-insights                       2.19.1.0

@@ -1,0 +1,75 @@
+==== 后端六项联调（J0–J7）====
+代码：220b413a5380129556bd1491fd64f1e1adba8b50（主仓库 main；已按 docs/交接指南.md §3.2 第 4–5 项直接在 main 上执行，未再拉取旧克隆库）
+机器：Microsoft Windows 11 家庭中文版 10.0.22621 (Build 22621)，16 个逻辑处理器（13th Gen Intel Core i5-13500H），15.73 GB 内存；Python 3.14.0；PostgreSQL 16.15（本机 .tools\postgresql-16.15，端口 55432）；OpenSearch 2.19.1 + analysis-smartcn 2.19.1（本机 .tools\opensearch-2.19.1，非 Docker，按 scripts/windows/start_all.ps1 使用 -Eaction.auto_create_index=false 启动）
+开始：2026-12-02 14:16:34  结束：2026-12-02 15:48:49  执行：Antigravity（Windows 本机）
+
+一、总表
+| 编号 | 对应计划书 | 结论 | 关键数字 | 证据 |
+| J0 | — | 通过 | backend 1113 项：1106 passed、6 failed（普通终端已知符号链接 WinError 1314）、1 skipped（Windows 按设计跳过）；test_search_db 21/21；ruff 通过；mapping EOL/hash 一致 | j0/backend.xml、j0/backend-collect.txt、j0/search-db.txt、j0/ruff.txt、j0/mapping-eol.txt |
+| J1 | 第 1 项 | 测量完成；J1-1、J1-2 通过（可选 J1-B 未测试） | embed+ocr 阶段 n=403，unavailable=0，encode P50/P95/max = 121 / 177.7 / 519 ms；parse/ocr n=1154，encode P50/P95 = 89 / 145 ms；idle n=203，encode P50/P95 = 54 / 61.9 ms；300/300 任务全部 succeeded | j1/stats.txt、j1/search-under-load.csv、j1/search-idle.csv、j1/search-logs.csv、j1/tasks.csv、j1/memory.csv |
+| J2 | 第 2 项 | 通过；测量完成 | 每个 ID 39.22–39.23 字节（doc_meta +4785 B、chunks +4786 B、image_vectors +4786 B）；超限文本检索 503 SEARCH_UNAVAILABLE、图像降级 200、管理员 200；50+50 耗时 P50/P95：user 20.5/29.2 ms、admin 18/26 ms；恢复默认 65536 后全通 | j2/request-size-*.csv、j2/latency.txt、j2/limit-*.json、j2/limit-*-log.txt、j2/limit-restored.json、j2/check.json |
+| J3 | 第 3 项 | 测量完成 | noop / import_handlers / with_context 中位数（runs 2–8）= 0.588 / 2.035 / 2.145 s（24/24 ok=True） | j3/subprocess-overhead.csv、j3/subprocess-overhead.txt |
+| J4 | 第 4 项（T24al） | 部分通过（J4-1–J4-4、J4-6 通过；J4-5 触发 ReadTimeout 但 encode_ms=4 < 10 属 Windows 时钟粒度现象）；J4-7 测量完成 | ok 日志 took_ms=78（encode 55 + vector 21）；停服 ConnectError（encode_ms=2030, vector_ms=null）；超时 ReadTimeout（encode_ms=4, vector_ms=null）；clip-only（n=500）image P50=83 ms = encode 59 + vector 23 + rest 2；B3（n=500）image P50=91 ms = encode 64 + vector 25 + rest 2 | j4/ok-*、j4/down-*、j4/timeout-*、j4/all-rows-*.txt、j4/docvqa-stats.txt、j4/docvqa-runs.txt、j4/docvqa-runs.zip |
+| J5 | 第 5 项 | 通过；测量完成 | 10/10 写完立即可检出（hits 依次 1–10）；reocr 放回 100 任务，前后 OCR 片段 301 / 301 且数据库=索引、check exit=0；5 份删除全 204、立即可见结果仅剩 5 份、cleanup 后库和索引计数全 0；refresh 计数 J1 末 114/111/114 → J5 末 133/341/114 | j5/immediate.csv、j5/reocr-*.txt、j5/check-after-reocr.json、j5/delete*.txt、j5/after-delete-hits.txt、j1/refresh-stats.json、j5/refresh-stats-end.json |
+| J6 | 第 6 项 | 通过 | auto_create_index=false（启动参数配置），探针写入 404 index_not_found_exception；空库检索按项目 mapping 建索引；删 j6_chunks 后新 parse 任务自动重建正确结构索引，repair --yes 后双 PDF 均可命中且 check exit=0 | j6/head-*.txt、j6/auto-create.txt、j6/search-*.json、j6/check-*.json、j6/delete-chunks.txt、j6/repair-*.txt |
+
+二、逐条结果
+J0-1 [通过] test_search_db.py 21 passed、0 skipped，含 test_clip_service_down_degrades_to_text_search（T24al 新增 2 条断言首次在真实 PostgreSQL 通过）（j0/search-db.txt）
+J0-2 [通过] backend 全量 1113 项：1106 passed、0 errors、6 failed（全部为普通终端缺少 SeCreateSymbolicLinkPrivilege 引起的 WinError 1314，W10 已在管理员终端 6/6 验证通过）、1 skipped（test_ctrl_c_reaching_the_child_does_not_fail_the_task，Windows 按设计跳过）（j0/backend.xml、j0/backend.txt）
+J0-3 [测量完成] 共收集 1113 项，与 main 基线（docs/交接指南.md §3.2 第 5 项）完全一致（j0/backend-collect.txt）
+J0-4 [通过] ruff check . 与 ruff format --check .（136 文件）均退出码 0（j0/ruff.txt）
+J0-5 [通过] 三个 mapping 文件均为 i/lf w/lf attr/text eol=lf，SHA-256 前缀分别为 be91f8071d05（doc_meta）、0c7937251bab（chunks）、c984e85b889b（image_vectors）（j0/mapping-eol.txt）
+J1-1 [通过] search-under-load.csv（1560 行）和 search-idle.csv（200 行）每一行 http=200，meta、text 均为 ok（j1/search-under-load.csv、j1/search-idle.csv）
+J1-2 [通过] 全部 1760 次检索中图像通道 unavailable=0，无超时降级（j1/search-under-load.csv、j1/search-idle.csv、j1/search-logs.csv）
+J1-3 [测量完成] search-idle.csv 正好 200 行；search-under-load.csv 1560 行，覆盖 embed+ocr 阶段 n=403（≥ 30）（j1/stats.txt）
+J1-4 [测量完成] tasks.csv 共 300 条：parse 100、ocr 100、embed 100 全部 succeeded，0 失败（j1/tasks.csv）
+J1-5 [测量完成] stats.txt 三阶段均有数字；memory.csv 覆盖全程 2150.6 s（2119 个采样点，10 个组齐全），其中 2116/2118 次相邻间隔 ≤ 3 秒，2 次高负载期间超过 3 秒（最大 8.168 s，见第四节）（j1/stats.txt、j1/memory.csv）
+J1-B [未测试（Not Tested）] 计划标明可选；本轮先完成全部必测项，是否需要双通用 Worker 补测待 Barry 决定
+J2-1 [通过] 122 个文件全部上传 201；parse 122、ocr 2、embed 2 全部 succeeded；j2_user 未删除文档 122 个（j2/uploads.csv、j2/tasks.txt）
+J2-2 [测量完成] request-size-user.csv 三路径全 200、三通道 ok、accessible_ids=122；普通用户相对管理员增量：doc_meta +4785 B（39.22 B/ID）、chunks +4786 B（39.23 B/ID）、image_vectors +4786 B（39.23 B/ID），均在 38–41 B/ID 范围内（j2/request-size-user.csv、j2/request-size-admin.csv）
+J2-3 [通过] limit-a 返回 HTTP 503、error.code=SEARCH_UNAVAILABLE；日志 meta=unavailable（含 HTTP 400 search_phase_execution_exception：all shards failed）、text=disabled（j2/limit-a.json、j2/limit-a-log.txt）
+J2-4 [通过] limit-b 返回 HTTP 200、hits 为空、image=unavailable；日志 detail 以“向量索引检索失败”开头，encode_ms=52、vector_ms=5（j2/limit-b.json、j2/limit-b-log.txt）
+J2-5 [通过] limit-c 管理员返回 HTTP 200、三通道全 ok、hits=20（j2/limit-c.json、j2/limit-c-log.txt）
+J2-6 [通过] 恢复后 max_terms_count=65536；limit-d 普通用户 HTTP 200、三通道全 ok、hits=20（j2/limit-restored.json、j2/limit-d.json、j2/limit-d-log.txt）
+J2-7 [通过] consistency check --json 退出码 0，0 个问题（j2/check.json、j2/check-exit.txt）
+J2-8 [测量完成] latency.txt 含 admin 50 次（P50 18 ms、P95 26 ms）和 user 50 次（P50 20.5 ms、P95 29.2 ms）（j2/latency.txt）
+J3-1 [测量完成] subprocess-overhead.csv 共 24 行，ok 全部 True（j3/subprocess-overhead.csv）
+J3-2 [测量完成] runs 2–8 中位数：noop 0.588 s、import_handlers 2.035 s、with_context 2.145 s（j3/subprocess-overhead.txt）
+J4-1 [通过] J0-1 test_search_db.py 21/21 通过（j0/search-db.txt）
+J4-2 [通过] ok-fields.txt 正好为 channel,status,took_ms,detail，接口应答无新增字段（j4/ok-fields.txt、j4/ok-response.json）
+J4-3 [通过] ok-log.txt：status=ok、encode_ms=55、vector_ms=21、took_ms=78（55+21=76 ≤ 79）（j4/ok-log.txt）
+J4-4 [通过] down-log.txt：status=unavailable、detail 含 ConnectError、encode_ms=2030（< 3000）、vector_ms=null（j4/down-log.txt、j4/down-response.json）
+J4-5 [未通过] timeout-log.txt：status=unavailable、detail 含 ReadTimeout、vector_ms=null 均符合，但因 Windows 15.625 ms 时钟粒度在 0.01 s 超时设定下于 4 ms 触发，encode_ms=4（小于字面条件 ≥ 10，属平台定时器精度现象，功能记录正确；见第四节）（j4/timeout-log.txt、j4/timeout-response.json）
+J4-6 [通过] 全量检查全部为 0：docmgr_j1 (0, 0)、docmgr_docvqa (0, 0)、docmgr_j2 (0)（j4/all-rows-docmgr_j1.txt、j4/all-rows-docmgr_docvqa.txt、j4/all-rows-docmgr_j2.txt）
+J4-7 [测量完成] docmgr_docvqa 两次实验均退出码 0、各 500 条、complete=true、git_dirty=false；clip-only image P50=83 ms（encode 59、vector 23、rest 2），B3 image P50=91 ms（encode 64、vector 25、rest 2）（j4/docvqa-runs.txt、j4/docvqa-runs.zip、j4/docvqa-stats.txt）
+J5-1 [通过] immediate.csv 10 行全部 succeeded、found=True，hits 依次 1–10（j5/immediate.csv）
+J5-2 [通过] reocr-after.txt 数据库 ocr=301 / total=311 与索引 source_type:ocr=301 / total=311 完全一致；check-after-reocr.json 退出码 0（j5/reocr-after.txt、j5/check-after-reocr.json）
+J5-3 [通过] reocr-2.txt 退出码 0，放回队列 100 个 OCR 任务；前后 OCR 片段数均为 301（j5/reocr-1.txt、j5/reocr-2.txt、j5/reocr-before.txt、j5/reocr-after.txt）
+J5-4 [通过] 5 次 DELETE 均 204；after-delete-hits.txt 正好为剩余 5 个文档，不含被删的 5 个（j5/delete-codes.txt、j5/after-delete-hits.txt）
+J5-5 [通过] 2 分钟内数据库 5 条记录清空（db_remaining=0），delete.txt 每行 doc_meta 与 chunks 均为 count=0（j5/delete.txt）
+J5-6 [测量完成] J1 结束时 refresh total 为 doc_meta 114 / chunks 111 / image_vectors 114；J5 结束时为 doc_meta 133 / chunks 341 / image_vectors 114（j1/refresh-stats.json、j5/refresh-stats-end.json）
+J6-1 [通过] head-1.txt 三个索引均为 404（j6/head-1.txt）
+J6-2 [通过] 本机 OpenSearch 启动参数已配置 -Eaction.auto_create_index=false（与 scripts/windows/start_all.ps1 一致）；探针写入返回 HTTP 404 index_not_found_exception，之后仍为 404（j6/auto-create.txt）
+J6-3 [通过] search-fresh.json HTTP 200、hits=[]、三通道 ok；head-2.txt 三个索引全 200；check-1.json 退出码 0（j6/search-fresh.json、j6/head-2.txt、j6/check-1.json）
+J6-4 [通过] search-2.json 命中 j6-0001.pdf；check-2.json 退出码 0（j6/search-2.json、j6/check-2.json）
+J6-5 [通过] 删除后 j6_chunks 为 404；check-3.json 退出码 2，报告 index_missing（j6/delete-chunks.txt、j6/check-3.json）
+J6-6 [通过] 上传 j6-0002.pdf 经 parse 后 j6_chunks 回到 200；search-4.json 只命中 j6-0002.pdf；check-4.json 退出码 2，仅含前 2 份文档的 chunks_missing_in_index，无 index_missing / index_structure_mismatch（j6/head-after-parse.txt、j6/search-4.json、j6/check-4.json）
+J6-7 [通过] repair-1.txt 演练退出码 2 列出 2 份文档；repair-2.txt --yes 退出码 0；check-5.json 退出码 0；search-5.json 命中 j6-0001.pdf 与 j6-0002.pdf（j6/repair-1.txt、j6/repair-2.txt、j6/check-5.json、j6/search-5.json）
+
+三、执行方对计划书各项的初步判断（按各节“怎么判定”的表）
+第 1 项（CLIP 排队）：维持不改。理由：1 个通用 Worker + 2 个 OCR Worker 并发下，embed+ocr 阶段 n=403，unavailable=0，encode_p95=177.7 ms（< 1000 ms），encode_max=519 ms（远低于 3000 ms 超时）。
+第 2 项（可访问 ID 过滤）：维持不改（论文档案有实测依据）。理由：每 ID 约 39.2 字节（与计划书推算一致），122 文档下普通用户仅比管理员 P50 多约 2.5 ms；超过 index.max_terms_count 时文本通道明确返回 503 SEARCH_UNAVAILABLE 而非空结果，图像通道正确降级，符合 GLOBAL §12。
+第 3 项（子进程固定开销）：列给 Barry 决定。理由：Windows 上 with_context 中位数为 2.145 s（≥ 1 s 阈值，Mac M4 为 0.365 s）；按 W3 约 1000 个通用任务估算固定开销约 35.8 分钟，占 W3 OCR 关键路径（约 1 小时 52 分）的约 32%，由 Barry 决定是否考虑计划书第 3 项的做法 B 或 C（或保持简单写进论文局限）。
+第 4 项（T24al 分阶段计时 & 文本通道并行）：分阶段计时除 Windows 10 ms 时钟粒度偏差（J4-5）外全部通过；文本通道并行维持不改。理由：W3 DocVQA 上图像通道仍是最慢一路（clip-only image P50=83 ms：encode 59 ms + vector 23 ms + rest 2 ms；B3 total P50=100 ms、image P50=91 ms），并行 meta/text 省不下总耗时。
+第 5 项（refresh=true 立即刷新）：维持不改。理由：写完立即可检出（10/10）、reocr 先删后写不叠加（301 → 301）、删除立即不可见且 cleanup 后索引全清空（0），刷新次数可接受且正确性已证实。
+第 6 项（按需建索引）：维持不改。理由：自动建索引关闭且生效，检索与任务均按项目 mapping 建索引，删除 j6_chunks 后新 parse 任务可自动恢复正确结构。
+
+四、偏离、问题与未完成
+1. 基线调整（按 docs/交接指南.md §3.2 第 4–5 项）：计划书 §2.1 原写切克隆库 feat/search-motion 分支，现已全部合并进主仓库 main，本轮直接在 main（220b413）执行，未添加 clone 远程。因主仓库含 T24ah（make_engine 新增必填关键字参数 connect_timeout_seconds），外部脚本 j2_request_size.py（位于仓库外 j-data/）适配补传 connect_timeout_seconds=settings.database_connect_timeout_seconds；仓库内任何业务代码与配置文件均未修改。
+2. 环境路径与端口：本机 PostgreSQL 运行在 127.0.0.1:55432（见 .env），测试库使用新建空库 docmgr_j_test（避免覆盖已有 13 张表的 docmgr_test）；因 .venv-main 的 editable .pth 指向旧目录，所有命令按 W10 惯例通过 PYTHONPATH 指向当前仓库 _gh_upload。
+3. J0-2 符号链接 6 项：普通权限终端缺少 SeCreateSymbolicLinkPrivilege 报 WinError 1314（J0-2 允许；W10 已在管理员终端 6/6 验证通过）。
+4. J1-5 内存采样间隔：memory.csv 共 2119 个采样点（2118 个间隔），2116 个间隔 ≤ 3 秒，有 2 次在负载高峰期间因 CIM 查询拥塞超过 3 秒（最大 8.168 s）；全程 2150.6 s 完整覆盖，继续完成后续步骤。
+5. J1-B：可选的双通用 Worker 测试未执行（标记未测试）。
+6. J2-4 limit-b.json 中文编码显示：Windows PowerShell 5.1 的 Invoke-RestMethod 对响应头未带 charset=utf-8 的 200 JSON 默认按 Latin-1 解码，导致 j2/limit-b.json 的 detail 字段呈 Latin-1 误解码文本；同次检索 PostgreSQL 写入的 j2/limit-b-log.txt 为完整 UTF-8 原文（“向量索引检索失败：……”），后续 J1/J4/J5 脚本已改为显式 UTF-8 解码响应流，均无此问题。
+7. J4-5 超时计时（4 ms < 10 ms）：按计划设置 SEARCH_IMAGE_TIMEOUT_SECONDS=0.01，确实触发了 ReadTimeout、status=unavailable、vector_ms=null，但因 Windows 约 15.625 ms 系统时钟粒度导致 10 ms socket 超时于 4 ms 提前返回，未满足字面 ≥ 10 条件，照实记录并标未通过，未改参数凑预期，留给 Claude 核对判断。
+8. J6-2 OpenSearch flat_settings 过滤：OpenSearch 2.19.1 中 _cluster/settings?include_defaults=true&flat_settings=true&filter_path=*.action.auto_create_index 因 flat 键名含点号返回 {}，在同一文件 j6/auto-create.txt 末尾附了去掉 flat_settings=true 的同接口查询输出 {"defaults":{"action":{"auto_create_index":"false"}}} 以便核对。

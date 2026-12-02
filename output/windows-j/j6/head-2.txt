@@ -1,0 +1,1 @@
+doc_meta=200 chunks=200 image_vectors=200

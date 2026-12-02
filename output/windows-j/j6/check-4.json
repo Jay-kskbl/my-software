@@ -1,0 +1,20 @@
+{
+  "index_available": true,
+  "index_error": null,
+  "issues": [
+    {
+      "kind": "chunks_missing_in_index",
+      "document_id": "9331e5b2-9ba4-4a8f-9b1a-7847aee1b04b",
+      "detail": "数据库里有 3 个片段不在 chunks 索引里，这部分内容搜不到",
+      "repair": "index",
+      "target": null
+    },
+    {
+      "kind": "chunks_missing_in_index",
+      "document_id": "a8b584e4-08b1-4863-8010-be230b2538ef",
+      "detail": "数据库里有 1 个片段不在 chunks 索引里，这部分内容搜不到",
+      "repair": "index",
+      "target": null
+    }
+  ]
+}

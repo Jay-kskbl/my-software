@@ -1,0 +1,29 @@
+{
+    "http":  200,
+    "body":  {
+                 "hits":  [
+
+                          ],
+                 "channels":  [
+                                  {
+                                      "channel":  "meta",
+                                      "status":  "ok",
+                                      "took_ms":  552,
+                                      "detail":  null
+                                  },
+                                  {
+                                      "channel":  "text",
+                                      "status":  "ok",
+                                      "took_ms":  20,
+                                      "detail":  null
+                                  },
+                                  {
+                                      "channel":  "image",
+                                      "status":  "ok",
+                                      "took_ms":  425,
+                                      "detail":  null
+                                  }
+                              ],
+                 "took_ms":  573
+             }
+}

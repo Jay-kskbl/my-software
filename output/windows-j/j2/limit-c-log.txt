@@ -1,0 +1,1 @@
+{"meta": {"hits": 0, "detail": null, "status": "ok", "took_ms": 4}, "text": {"hits": 100, "detail": null, "status": "ok", "took_ms": 17}, "image": {"hits": 2, "detail": null, "status": "ok", "took_ms": 58, "encode_ms": 51, "vector_ms": 7}}

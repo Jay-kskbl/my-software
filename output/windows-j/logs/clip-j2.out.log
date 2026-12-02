@@ -1,0 +1,15 @@
+Loading vision model config from C:\Users\lenovo\Desktop\my-software-main\_gh_upload\env_check\.venv-clip\Lib\site-packages\cn_clip\clip\model_configs\ViT-B-16.json
+Loading text model config from C:\Users\lenovo\Desktop\my-software-main\_gh_upload\env_check\.venv-clip\Lib\site-packages\cn_clip\clip\model_configs\RoBERTa-wwm-ext-base-chinese.json
+Model info {'embed_dim': 512, 'image_resolution': 224, 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'vocab_size': 21128, 'text_attention_probs_dropout_prob': 0.1, 'text_hidden_act': 'gelu', 'text_hidden_dropout_prob': 0.1, 'text_hidden_size': 768, 'text_initializer_range': 0.02, 'text_intermediate_size': 3072, 'text_max_position_embeddings': 512, 'text_num_attention_heads': 12, 'text_num_hidden_layers': 12, 'text_type_vocab_size': 2}
+INFO:     127.0.0.1:54452 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54470 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54474 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55485 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55485 - "POST /encode/image HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55518 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55518 - "POST /encode/image HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55656 - "POST /encode/text HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55662 - "POST /encode/text HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55735 - "POST /encode/text HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55735 - "POST /encode/text HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55735 - "POST /encode/text HTTP/1.1" 200 OK

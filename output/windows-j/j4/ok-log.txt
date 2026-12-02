@@ -1,0 +1,1 @@
+{"hits": 100, "detail": null, "status": "ok", "took_ms": 78, "encode_ms": 55, "vector_ms": 21}

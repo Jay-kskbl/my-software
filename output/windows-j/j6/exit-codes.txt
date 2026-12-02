@@ -1,0 +1,8 @@
+
+check-1 exit=0
+check-2 exit=0
+check-3 exit=2
+check-4 exit=2
+repair-1 exit=2
+repair-2 exit=0
+check-5 exit=0
