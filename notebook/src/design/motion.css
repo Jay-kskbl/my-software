@@ -1,0 +1,34 @@
+/* 动效（plan §5.5）：只动 transform / opacity；不跑 requestAnimationFrame 循环，大面积不用 backdrop-filter。
+   三个有意义的瞬间：写一条长一株草、解锁时夜幕升起星点点亮、子夜封存草化星。 */
+
+@keyframes grow { from { transform: scale(.55, .02); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes rise { 0% { transform: translateY(0); opacity: 1 } 60% { opacity: .9 } 100% { transform: translateY(-120px) scale(.4, 1); opacity: 0 } }
+@keyframes enter { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes lift { to { opacity: 0; transform: translateY(-30px) scale(1.02) } }
+@keyframes shake { 0%, 100% { transform: none } 20% { transform: translateX(-7px) } 40% { transform: translateX(6px) } 60% { transform: translateX(-4px) } 80% { transform: translateX(3px) } }
+@keyframes ignite { from { opacity: 0; transform: scale(.3) } to { opacity: 1; transform: none } }
+@keyframes pulse { 0% { transform: scale(1) } 40% { transform: scale(1.35) } 100% { transform: scale(1) } }
+@keyframes drain { from { width: 100% } to { width: 0 } }
+@keyframes twinkle { 0%, 100% { opacity: .2 } 50% { opacity: 1 } }
+
+.anim-grow { transform-origin: bottom center; animation: grow 600ms var(--ease) both; }
+.anim-enter { animation: enter 220ms var(--ease) both; }
+.anim-lift { animation: lift 750ms var(--ease) forwards; }
+.anim-shake { animation: shake 360ms ease-in-out; }
+.anim-ignite { animation: ignite 260ms var(--ease) both; }
+.anim-pulse { animation: pulse 180ms var(--ease); }
+.anim-drain { animation: drain 6s linear forwards; }
+.anim-twinkle { animation: twinkle 4s ease-in-out infinite; }
+
+/* 设置里「动效：关」与系统「减弱动态效果」都直接切换，不播放过程 */
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
+  animation-duration: .001s !important; animation-iteration-count: 1 !important;
+  animation-delay: 0s !important; transition-duration: .001s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001s !important; animation-iteration-count: 1 !important;
+    animation-delay: 0s !important; transition-duration: .001s !important;
+  }
+  .anim-twinkle { animation: none !important; }
+}

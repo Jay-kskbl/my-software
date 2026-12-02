@@ -1,0 +1,53 @@
+/* =====================================================================
+   星野 · 设计 token（plan §5.3，取自 docs/design/xingye-prototype.html 的 .t-night / .t-day）
+   草原 = 今日（免密）   星空 = 往日（口令）   地平线 = 日界线
+   切换方式：<html data-theme="night|day">；往日区夜空（D4）用 .night-scope 作用域。
+   ===================================================================== */
+
+:root {
+  --font-ui: "Segoe UI Variable", "Microsoft YaHei UI", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --font-body: "LXGW WenKai", "LXGW WenKai TC", "Kaiti SC", "STKaiti", "KaiTi", serif;
+  --font-disp: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* 夜野（默认） */
+:root,
+[data-theme="night"],
+.night-scope {
+  --bg-0: #070C18; --bg-1: #0C1426; --bg-2: #101A30;
+  --card: #121D36; --card-2: #17233F; --card-3: #1E2D52;
+  --line: rgba(176, 196, 235, .10); --line-2: rgba(176, 196, 235, .19);
+  --ink-1: #EDE8DB; --ink-2: #B6BDCE; --ink-3: #8190A9;
+  --accent: #F3D68B; --accent-ink: #241B07; --accent-soft: rgba(243, 214, 139, .13);
+  --grass: #8DC38A; --grass-soft: rgba(141, 195, 138, .16);
+  --moon: #DDE6FF; --rose: #E7A08F; --rose-soft: rgba(231, 160, 143, .14);
+  --star-0: #3F5078; --star-1: #A8955F; --star-2: #CDB574; --star-3: #EBD18A; --star-4: #FFE9AE;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 14px 36px rgba(0, 0, 0, .42);
+  --sky-0: #0A1124; --sky-1: #17254A; --sky-2: #3A3A6E; --sky-3: #8A5C86; --sky-4: #D58F73; --sky-5: #F0B988;
+  --hill-1: #2A315C; --hill-2: #1B2648;
+  --g-back: #12302B; --g-mid: #0F2723; --g-front: #0C1D1B; --g-ground: #0C1D1B; --g-rim: rgba(141, 195, 138, .45);
+  --logo-moon: #F3E9C6; --logo-grass: #8DC38A;
+  color-scheme: dark;
+}
+
+/* 昼野：同一套语义；夜里用星金做主操作，白天换成草青 */
+[data-theme="day"] {
+  --bg-0: #E7E2D0; --bg-1: #F4F0E3; --bg-2: #EEE9D9;
+  --card: #FFFDF6; --card-2: #F7F2E4; --card-3: #EFE9D6;
+  --line: rgba(40, 60, 45, .12); --line-2: rgba(40, 60, 45, .22);
+  --ink-1: #243026; --ink-2: #51604F; --ink-3: #64746A;
+  --accent: #3F7A44; --accent-ink: #FFFFFF; --accent-soft: rgba(63, 122, 68, .12);
+  --grass: #3F7A44; --grass-soft: rgba(63, 122, 68, .14);
+  --moon: #6B7FA8; --rose: #B5503E; --rose-soft: rgba(181, 80, 62, .10);
+  --star-0: #C9C3A8; --star-1: #B59A4E; --star-2: #A98127; --star-3: #8A6410; --star-4: #6E4F08;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 12px 30px rgba(70, 80, 45, .16);
+  --sky-0: #9EC4E2; --sky-1: #BCD8EA; --sky-2: #DCE9E4; --sky-3: #F1EBCB; --sky-4: #F4DDA4; --sky-5: #F0C98A;
+  --hill-1: #BBD7A6; --hill-2: #A5CA90;
+  --g-back: #A5C98A; --g-mid: #8DB872; --g-front: #74A35D; --g-ground: #5F8F4C; --g-rim: rgba(255, 255, 255, .6);
+  --logo-moon: #E3AE45; --logo-grass: #3F7A44;
+  color-scheme: light;
+}
+
+/* 往日区夜空（D4）：在昼野下仍可用 .night-scope 让往日 / 归档内容区入夜 */
+.night-scope { color: var(--ink-1); }

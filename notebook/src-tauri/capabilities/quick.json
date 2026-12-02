@@ -1,0 +1,28 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "quick-cap",
+  "description": "悬浮输入条：今日、草稿、一条待办（plan §4.2）；窗口尺寸由 quick_resize 在 Rust 侧调整",
+  "windows": [
+    "quick"
+  ],
+  "permissions": [
+    "core:event:default",
+    "core:window:allow-start-dragging",
+    "allow-app-status",
+    "allow-open-day-info",
+    "allow-today-list",
+    "allow-today-create",
+    "allow-today-update",
+    "allow-today-delete",
+    "allow-today-restore",
+    "allow-draft-save",
+    "allow-draft-load",
+    "allow-draft-clear",
+    "allow-todo-focus",
+    "allow-todo-toggle",
+    "allow-todo-undo-complete",
+    "allow-quick-hide",
+    "allow-quick-resize",
+    "allow-open-main"
+  ]
+}

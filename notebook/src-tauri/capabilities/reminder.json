@@ -1,0 +1,27 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "reminder-cap",
+  "description": "补记提醒卡 / 待办到点卡：不含任何读取历史的命令（plan §4.2）",
+  "windows": [
+    "reminder"
+  ],
+  "permissions": [
+    "core:event:default",
+    "allow-open-day-info",
+    "allow-makeup-submit",
+    "allow-makeup-update",
+    "allow-makeup-undo",
+    "allow-mark-rest",
+    "allow-mute-today-reminder",
+    "allow-reminder-later",
+    "allow-reminder-pending",
+    "allow-reminder-close",
+    "allow-draft-save",
+    "allow-draft-load",
+    "allow-draft-clear",
+    "allow-todo-remind-items",
+    "allow-todo-snooze",
+    "allow-todo-toggle",
+    "allow-open-main"
+  ]
+}

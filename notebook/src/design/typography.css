@@ -1,0 +1,33 @@
+/* 字体（plan §5.3.3）。
+   正文用霞鹜文楷，界面用 Segoe UI Variable / 微软雅黑 UI。中文字体必须按 unicode-range 切片，
+   整包 CJK 字体会整个读入渲染进程、吃掉内存预算。切片包尚未放入（M0：字体切片流水线，
+   见 docs/design/plan-v1.3.md §5.7），在此之前回退到系统楷体 / 宋体。
+   放入切片后在这里追加：
+   @font-face { font-family: "LXGW WenKai"; src: url("../fonts/lxgw/0.woff2") format("woff2");
+                unicode-range: U+4E00-4FFF; font-display: swap; } …… */
+
+html {
+  font: 14px/1.6 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.95;
+  letter-spacing: .025em;
+  line-break: strict;
+  text-wrap: pretty;
+}
+
+.text-date {
+  font: 300 54px/1 var(--font-disp);
+  letter-spacing: .04em;
+}
+
+.text-label {
+  font-size: 11px;
+  letter-spacing: .14em;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }

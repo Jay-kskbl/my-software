@@ -1,0 +1,14 @@
+# Rust 构建产物
+/target/
+/src-tauri/target/
+/src-tauri/gen/
+
+# 前端
+/node_modules/
+/dist/
+
+# 本地数据（开发时若把数据目录指到这里）
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.mydiarybak

@@ -1,0 +1,20 @@
+[package]
+name = "diary-core"
+description = "My Diary 平台无关核心：时间引擎（open_day / reconcile）、密钥信封与 AES-256-GCM、SQLite 存储、待办"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono.workspace = true
+rusqlite.workspace = true
+aes-gcm.workspace = true
+argon2.workspace = true
+rand.workspace = true
+uuid.workspace = true
+zeroize.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# unicode-normalization（全文搜索的 NFKC 归一化）在 M4 接入搜索时再加入
