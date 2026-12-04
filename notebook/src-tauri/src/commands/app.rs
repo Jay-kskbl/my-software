@@ -127,7 +127,18 @@ pub async fn force_advance(
     window: WebviewWindow,
     state: State<'_, AppState>,
 ) -> CmdResult<Vec<Effect>> {
-    channel(&window)?;
+    // 【审查修改 2026-12-04】原为 `channel(&window)?;`，任何已知窗口都能调用。
+    // 原因：核心层 `Core::force_advance` 不带 Channel 参数、自己不做通道校验，
+    // 而本次更新又把 `allow-force-advance` 开给了悬浮条。提醒窗口是受限通道（guard.rs：
+    // 不含任何改变日记状态的入口），不应能「提前封存今天」。这里在命令层只放行
+    // 主窗口（今日页按钮）和悬浮条（SL-04「改记到次日」），即使将来权限文件误配也拦得住。
+    let ch = channel(&window)?;
+    if !matches!(
+        ch,
+        diary_core::guard::Channel::Main | diary_core::guard::Channel::Quick
+    ) {
+        return Err(CmdError::forbidden());
+    }
     let fx = state.call(&app, |c| c.force_advance()).await?;
     engine::dispatch(&app, fx.clone());
     Ok(fx)
@@ -143,8 +154,18 @@ pub async fn resume_reminders(
     state.call(&app, move |c| c.resume_reminders(ch)).await
 }
 
+/// 【审查修改 2026-12-04】原来不接收 `window`、不做任何通道校验。
+/// 原因：本次更新把 `allow-settings-get` 开给了提醒窗口（待办卡「明早」时间要跟随设置），
+/// 命令本身却对调用方毫无约束。现在至少要求调用方是已知的三个窗口之一（与其他命令一致），
+/// 未知 label 的窗口一律拒绝。返回内容只有时间、开关等引擎设置，不含日记正文或密钥，
+/// 所以三个通道都放行；若以后 `EngineConfig` 加入敏感字段，应改为给提醒窗口单独返回所需字段。
 #[tauri::command]
-pub async fn settings_get(app: AppHandle, state: State<'_, AppState>) -> CmdResult<EngineConfig> {
+pub async fn settings_get(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+) -> CmdResult<EngineConfig> {
+    channel(&window)?;
     state.call(&app, |c| Ok(c.settings())).await
 }
 

@@ -1326,4 +1326,28 @@ mod tests {
         assert!(!info.rollover_waiting);
         assert_eq!(info.clock_behind_days, 1);
     }
+
+    /// 【审查新增 2026-12-04，未运行】日界线过渡期内，同一天里把系统时钟往回拨也要报回拨。
+    #[test]
+    fn clock_rollback_during_rollover_hold_is_still_reported() {
+        let clock = Arc::new(FixedClock::at(dt("2026-12-03 03:00")));
+        let mut c = Core::with_store(
+            Store::open_in_memory().unwrap(),
+            clock.clone(),
+            Some(Arc::new(FakeProtector { machine: 1 })),
+            fast_kdf(),
+        )
+        .unwrap();
+        c.setup("password-1", None).unwrap();
+        let mut cfg = c.settings();
+        cfg.day_rollover_hour = 4;
+        c.update_settings(Channel::Main, cfg).unwrap();
+        let _ = c.take_effects();
+        assert!(c.open_day_info().unwrap().rollover_waiting);
+        // 过渡期内把时钟从 03:00 拨回 02:30（同一自然日）：不再被当成过渡
+        clock.set_local(dt("2026-12-03 02:30"));
+        let fx = c.reconcile(Trigger::Heartbeat).unwrap();
+        assert!(fx.iter().any(|f| matches!(f, Effect::ClockBehind { .. })));
+        assert!(!c.open_day_info().unwrap().rollover_waiting);
+    }
 }

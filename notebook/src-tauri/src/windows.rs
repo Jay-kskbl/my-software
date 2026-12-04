@@ -13,6 +13,14 @@ use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder};
 
 /// 串行化提醒窗口的创建与关闭，防止心跳线程与效果分发线程并发创建重复的 `reminder` 窗口
 /// 导致旧窗口被覆盖为孤儿窗口并触发 `failed to acquire webview reference`（BUG-008）。
+///
+/// 【审查补注 2026-12-04】持有这把锁期间会 `build()` / `close()` 窗口，而这些操作要
+/// 派发到主（事件循环）线程完成。因此：
+/// - **禁止在主线程上调用 `pump_reminders` / `reminder_done`**（包括同步 `#[tauri::command]`、
+///   `on_window_event`、`setup` 回调里直接调用），否则主线程等锁、持锁线程等主线程，会死锁；
+/// - 目前的调用点都在后台线程或 async 命令里（engine 心跳线程、`diary-reminder` /
+///   `diary-sysevent` 线程、async 的 `reminder_close`、`repump_if_pending` 另起线程），是安全的；
+/// - 以后新增调用点时，若在主线程上，请像 `repump_if_pending` 那样另起线程。
 static REMINDER_LOCK: Mutex<()> = Mutex::new(());
 
 pub const MAIN: &str = "main";

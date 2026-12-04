@@ -193,7 +193,15 @@ fn focus_assist_active() -> bool {
             (&mut profile as *mut u32).cast::<c_void>(),
             &mut size,
         );
-        status >= 0 && size == std::mem::size_of::<u32>() as u32 && profile != 0
+        // 【审查修改 2026-12-04】原为 `profile != 0`。
+        // 原因：NtQueryWnfStateData 与该 WNF 状态名都不是公开文档接口，不同 Windows 版本
+        // 可能改动数据布局；若读到 0/1/2 以外的值，说明布局已不是我们认识的样子，
+        // 此时按「不忙」处理（照常弹提醒），而不是把未知值当成勿扰而一直压住提醒。
+        // 风险取舍：最坏情况是勿扰时仍弹提醒（可见、可关），优于提醒被永久静默。
+        // 待 Windows 10 / 11 实机核对（to-test.md SY-06），未测试（Not Tested）。
+        status >= 0
+            && size == std::mem::size_of::<u32>() as u32
+            && matches!(profile, 1 | 2)
     }
 }
 

@@ -34,6 +34,9 @@ pub const DEFER_IDLE_MS: i64 = 10 * MS_PER_MINUTE;
 pub const DEFER_MAX_MS: i64 = 2 * MS_PER_HOUR;
 /// 回收站清理的最小间隔。
 pub const PURGE_INTERVAL_MS: i64 = 6 * MS_PER_HOUR;
+/// 日界线过渡期内，墙钟比上一次心跳倒退超过这个量就视为真实的时钟回拨（审查修改 2026-12-04）。
+/// 留 2 分钟余量，容忍 NTP 校时等小幅回调。
+pub const HOLD_BACKWARD_TOLERANCE_MS: i64 = 2 * MS_PER_MINUTE;
 /// 连续被忽略的天数达到这两个阈值时降到级别 1 / 2（§3.4.3）。
 pub const STREAK_LEVEL1: u32 = 3;
 pub const STREAK_LEVEL2: u32 = 6;
@@ -193,6 +196,13 @@ pub fn reconcile(
     if why == Trigger::UserConfirm {
         st.clock_check_pending = None;
     }
+    // 【审查修改 2026-12-04】覆盖 last_tick 之前先判断这次时刻是否比上次倒退了。
+    // 原因：日界线过渡期（rollover_hold_day）内 `logical < open_day` 被当作正常而不报回拨；
+    // 若用户恰在这段时间里把系统时钟往回拨（同一自然日内），原逻辑会把它也当成过渡而漏报。
+    // 过渡期里时间只应往前走，所以「比上一次心跳明显倒退」就足以判定为真实回拨。
+    let ticked_backwards = st
+        .last_tick_ms
+        .is_some_and(|last| now.epoch_ms + HOLD_BACKWARD_TOLERANCE_MS < last);
     st.last_tick_ms = Some(now.epoch_ms);
 
     // 1) 开放日推进
@@ -218,7 +228,8 @@ pub fn reconcile(
             }),
             None => advance(conn, &mut st, logical, &mut fx)?,
         }
-    } else if logical < st.open_day && !st.is_rollover_waiting(now, cfg) {
+    } else if logical < st.open_day && (ticked_backwards || !st.is_rollover_waiting(now, cfg)) {
+        // 过渡期内若检测到时钟倒退（见上方 ticked_backwards），同样清掉过渡标记并报回拨
         st.rollover_hold_day = None;
         fx.push(Effect::ClockBehind {
             open_day: st.open_day,
