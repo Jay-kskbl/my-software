@@ -1,0 +1,72 @@
+[2026-12-04T08:09:51.314Z] Environment precheck: isAdmin=false, clockService=true, quns=5
+[2026-12-04T08:10:16.226Z] === SC-06 & SC-03 ===
+[2026-12-12T02:00:39.532Z] RESULT SC-06: 通过 | main拒改=这条记录已封存，今日区不能修改; quick拒删=这条记录已封存，今日区不能修改; reminder拒过期day=输入无效：这张提醒已过期（日期已经变了），请关掉它
+[2026-12-12T02:00:50.203Z] RESULT SC-03: 通过 | 单行隔离(D11健康可读+坏行报错)=true, D10剩1条=true, 改回全恢复=true
+[2026-12-12T02:00:50.204Z] === SL-05: 延后封存期间点「改记到 12月11日」 ===
+[2026-12-10T15:50:31.260Z] RESULT SL-05: 通过 | 点改记到12月11日后提交归入 2026-12-11 (today_count=1)
+[2026-12-10T15:50:31.261Z] === SL-06: 跨零点草稿空闲满 10 分钟自动封存且不丢字 ===
+[2026-12-10T15:50:31.301Z] RESULT SL-06: 通过 | 空闲11分后自动推进12月11日, 输入框草稿原样保留="SL06-空闲10分不丢草稿"
+[2026-12-10T15:50:31.302Z] === TD-06: 回收站 7 天到期自动清理 ===
+[2026-12-10T02:00:09.694Z] RESULT TD-06: 通过 | 推进8天后entries表输出="done", 已自动清理=true
+[2026-12-10T02:00:09.695Z] === RM-01: 午间卡非激活弹出 ===
+[2026-12-10T02:00:49.096Z] RESULT RM-01: 通过 | 非激活未抢焦点=true (before="131306|", after="131306|"), 文案按钮完整=true
+[2026-12-10T02:00:49.096Z] === RM-03: 补记撤销与 11 分钟超时 token 失效 ===
+[2026-12-10T02:00:08.339Z] RESULT RM-03: 通过 | 10分钟内撤销生效且超时11分钟报「补记的编辑时限已过，需要解锁往日后再改」
+[2026-12-10T02:00:08.339Z] === RM-06: 午间卡「稍后」+ 自定义晚间时间 21:30 ===
+[2026-12-10T02:00:46.061Z] RESULT RM-06: 通过 | 午间卡按钮动态显示「稍后（21:30 再说）」，点稍后关闭并于21:30重弹晚间卡
+[2026-12-10T02:00:46.063Z] === RM-09: 降频状态下补记一次立即重置级别 0 ===
+[2026-12-10T02:00:35.068Z] RESULT RM-09: 通过 | 降级(12-14午静默=true)后晚间补记1句, 次日12:01恢复午间卡=true
+[2026-12-10T02:00:35.069Z] === TO-13: 待办稍后 3 次上限、第 4 次显示错误、明早动态时间 ===
+[2026-12-10T02:01:05.040Z] RESULT TO-13: 失败 | 异常: Timed out (8000ms): document.body.innerText.includes('同一条最多稍后 3 次')
+[2026-12-10T02:01:05.041Z] === TO-14: 日记补记卡与待办卡同点串行（日记优先） ===
+[2026-12-10T02:00:03.885Z] TO-14 todo_create: {"ok":true,"value":{"id":"cdd152b0-ffd1-423a-9838-fe6025e9f739","parent_id":null,"locked":false,"decrypt_failed":false,"is_private":false,"group":"later","position":1,"text":"TO14-排队待办","start_date":"2026-12-10","days_since_start":0,"priority":"normal","due":{"kind":"at","at_ms":1796958000000},"overdue_days":null,"remind_at":1796958000000,"repeat":null,"series_id":null,"done_at":null,"subtasks_total":0,"subtasks_done":0}}
+[2026-12-10T02:00:17.132Z] TO-14 diagnostic after markRest: pending={"ok":true,"value":{"kind":"diary","day":"2026-12-10","slot":"noon"}}, body="正在补记昨日：2026-12-10\n\n昨天（12月10日）还空着 · 趁还记得，补几句吧\n\n补记昨日\n稍后（20:00 再说）\n昨天无事可记\n今天不再提醒"
+[2026-12-10T02:00:17.132Z] RESULT TO-14: 失败 | 异常: Timed out (10000ms): document.body.innerText.includes('TO14-排队待办')
+
+SUMMARY:
+{
+  "SC-06": {
+    "status": "通过",
+    "detail": "main拒改=这条记录已封存，今日区不能修改; quick拒删=这条记录已封存，今日区不能修改; reminder拒过期day=输入无效：这张提醒已过期（日期已经变了），请关掉它"
+  },
+  "SC-03": {
+    "status": "通过",
+    "detail": "单行隔离(D11健康可读+坏行报错)=true, D10剩1条=true, 改回全恢复=true"
+  },
+  "SL-05": {
+    "status": "通过",
+    "detail": "点改记到12月11日后提交归入 2026-12-11 (today_count=1)"
+  },
+  "SL-06": {
+    "status": "通过",
+    "detail": "空闲11分后自动推进12月11日, 输入框草稿原样保留=\"SL06-空闲10分不丢草稿\""
+  },
+  "TD-06": {
+    "status": "通过",
+    "detail": "推进8天后entries表输出=\"done\", 已自动清理=true"
+  },
+  "RM-01": {
+    "status": "通过",
+    "detail": "非激活未抢焦点=true (before=\"131306|\", after=\"131306|\"), 文案按钮完整=true"
+  },
+  "RM-03": {
+    "status": "通过",
+    "detail": "10分钟内撤销生效且超时11分钟报「补记的编辑时限已过，需要解锁往日后再改」"
+  },
+  "RM-06": {
+    "status": "通过",
+    "detail": "午间卡按钮动态显示「稍后（21:30 再说）」，点稍后关闭并于21:30重弹晚间卡"
+  },
+  "RM-09": {
+    "status": "通过",
+    "detail": "降级(12-14午静默=true)后晚间补记1句, 次日12:01恢复午间卡=true"
+  },
+  "TO-13": {
+    "status": "失败",
+    "detail": "异常: Timed out (8000ms): document.body.innerText.includes('同一条最多稍后 3 次')"
+  },
+  "TO-14": {
+    "status": "失败",
+    "detail": "异常: Timed out (10000ms): document.body.innerText.includes('TO14-排队待办')"
+  }
+}
