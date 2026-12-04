@@ -199,9 +199,7 @@ fn focus_assist_active() -> bool {
         // 此时按「不忙」处理（照常弹提醒），而不是把未知值当成勿扰而一直压住提醒。
         // 风险取舍：最坏情况是勿扰时仍弹提醒（可见、可关），优于提醒被永久静默。
         // 待 Windows 10 / 11 实机核对（to-test.md SY-06），未测试（Not Tested）。
-        status >= 0
-            && size == std::mem::size_of::<u32>() as u32
-            && matches!(profile, 1 | 2)
+        status >= 0 && size == std::mem::size_of::<u32>() as u32 && matches!(profile, 1 | 2)
     }
 }
 

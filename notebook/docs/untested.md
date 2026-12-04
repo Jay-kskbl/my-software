@@ -53,14 +53,15 @@
 | 录屏隐藏 `Win+Shift+S` / 会议共享目视确认与设置开关切换 | AC-22（`SC-07`） | 内核探针已确认主窗口默认 `0x11`、关 `0x0`、重开 `0x11`；待人工三窗截屏/共享目视 |
 | 性能探针 P2（60 fps 热键延迟冷建/预热各 20 次） | §4.8 P2（`PF-02`） | `PF-01` 全 4 点已实测通过；`PF-02` 待人工 60 fps 录屏数帧测量 |
 
-## 四、2026-12-04 审查修改（未测试 · Not Tested）
+## 四、2026-12-04 审查修改（`63e5e2f` 回归状态）
 
-> 这批改动在 macOS 上完成，没有 Rust 和 Node 工具链，按规定不安装新工具，**没有编译，也没有运行任何测试**。详见 [`changes/2026-12-04-审查修改-权限收紧与回拨盲区.md`](changes/2026-12-04-审查修改-权限收紧与回拨盲区.md)。
+> 原始改动（`63e5e2f`）在 macOS 上完成，详见 [`changes/2026-12-04-审查修改-权限收紧与回拨盲区.md`](changes/2026-12-04-审查修改-权限收紧与回拨盲区.md)。  
+> **2026-12-04 于本机 Windows 实测更新**：已通过 `cargo fmt --all` 修正 `src-tauri/src/platform/win.rs` 1 处换行格式差异；L0～L2、66/66 单测及三窗端到端专项回归 **4/4 全部通过**（证据见 [`test-runs/2026-12-04/R6-63e5e2f-Regress.txt`](test-runs/2026-12-04/R6-63e5e2f-Regress.txt)）。
 
 | 测试内容 | 对应用例 | 当前真实状态 |
 | --- | --- | --- |
-| 全工作区重新编译：`cargo fmt --check`、`clippy -D warnings`、`cargo build` | L0～L2 | 未测试（Not Tested）：本机无工具链 |
-| 新单测 `clock_rollback_during_rollover_hold_is_still_reported` 与原 65 个单测 | L1 | 未测试（Not Tested） |
-| 提醒窗口调用 `force_advance` 被拒；主窗口和悬浮条照常可用 | SC-05、SL-04 | 未测试（Not Tested） |
-| `settings_get` 加 `window` 参数后，三个窗口仍能读到设置（设置页、提醒卡「明早」时间） | SL-11、RM-06 | 未测试（Not Tested） |
-| 勿扰检测只认 1/2 两个值 | SY-06 | 未测试（Not Tested）：需 Windows 实机 |
+| 全工作区重新编译：`cargo fmt --check`、`clippy -D warnings`、`cargo build` | L0～L2 | **已通过**（修正 `win.rs` 格式后 `fmt`/`clippy`/`build` 全绿） |
+| 新单测 `clock_rollback_during_rollover_hold_is_still_reported` 与原 65 个单测 | L1 | **已通过**（`cargo test -p diary-core` **66 passed, 0 failed**，0.12s） |
+| 提醒窗口调用 `force_advance` 被拒；主窗口和悬浮条照常可用 | SC-05、SL-04 | **已通过**（三窗实机 CDP 回归：`main`/`quick` 放行，`reminder` 拒绝） |
+| `settings_get` 加 `window` 参数后，主窗口与提醒窗口正常读取（设置页、提醒卡「明早 09:00」），悬浮条 ACL 隔离 | SL-11、RM-06、SC-05 | **已通过**（三窗实机 CDP 回归全部通过） |
+| 勿扰检测只认 1/2 两个值 | SY-06 | 未测试（Not Tested）：需 Windows 实机切换勿扰模式核对 |
