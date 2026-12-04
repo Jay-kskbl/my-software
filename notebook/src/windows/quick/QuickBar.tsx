@@ -7,9 +7,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Keyboar
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { api, EV_QUICK_SHOWN, errorText, onEffect, onEvent } from "../../lib/ipc";
 import { isQuickSubmit } from "../../lib/ime";
-import { hhmm, startLabel } from "../../lib/format";
-import { useDebounced, useTauriEvent } from "../../lib/hooks";
-import type { Entry, TodoFocus } from "../../lib/types";
+import { hhmm, monthDay, startLabel } from "../../lib/format";
+import { useDebounced, useTauriEvent, useTicker } from "../../lib/hooks";
+import type { Entry, OpenDayInfo, TodoFocus } from "../../lib/types";
 
 const MAX_INPUT_H = 190; // 约 6 行
 const MARGIN = 8;
@@ -17,7 +17,7 @@ const BAR_MIN_H = 56;
 
 export function QuickBar() {
   const [text, setText] = useState("");
-  const [count, setCount] = useState(0);
+  const [dayInfo, setDayInfo] = useState<OpenDayInfo | null>(null);
   const [focus, setFocus] = useState<TodoFocus | null>(null);
   const [skip, setSkip] = useState(0);
   const [justDone, setJustDone] = useState<{ id: string; text: string } | null>(null);
@@ -26,13 +26,16 @@ export function QuickBar() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const doneTimer = useRef<number | null>(null);
+  const tick = useTicker(15_000);
+
+  const count = dayInfo?.today_count ?? 0;
 
   const [saveDraft, flushDraft, cancelDraft] = useDebounced<string>((v) => {
     api.draftSave(v).catch(() => undefined);
   }, 400);
 
-  const refreshCount = useCallback(() => {
-    api.openDayInfo().then((i) => setCount(i.today_count)).catch(() => undefined);
+  const refreshInfo = useCallback(() => {
+    api.openDayInfo().then(setDayInfo).catch(() => undefined);
   }, []);
 
   const refreshFocus = useCallback((s: number) => {
@@ -48,9 +51,13 @@ export function QuickBar() {
       .draftLoad()
       .then((d) => d && setText(d.text))
       .catch(() => undefined);
-    refreshCount();
+    refreshInfo();
     refreshFocus(0);
-  }, [refreshCount, refreshFocus]);
+  }, [refreshInfo, refreshFocus]);
+
+  useEffect(() => {
+    refreshInfo();
+  }, [tick, refreshInfo]);
 
   // 每次呼出：聚焦输入框，重新取「下一件事」（换一条的游标只在本次呼出期间有效）
   useTauriEvent(
@@ -59,22 +66,24 @@ export function QuickBar() {
         inputRef.current?.focus();
         setSkip(0);
         setDrawer(null);
-        refreshCount();
+        refreshInfo();
         refreshFocus(0);
       }),
-    [],
+    [refreshInfo, refreshFocus],
   );
 
-  // 子夜封存等：今日页刷新为新的一天
+  // 子夜封存与延后封存状态刷新
   useTauriEvent(
     () =>
       onEffect((e) => {
         if (e.type === "day_sealed") {
           setDrawer(null);
-          refreshCount();
+          refreshInfo();
+        } else if (e.type === "seal_deferred" || e.type === "clock_jump" || e.type === "clock_behind") {
+          refreshInfo();
         }
       }),
-    [],
+    [refreshInfo],
   );
 
   // 输入区自动增高（最多 6 行）
@@ -91,7 +100,7 @@ export function QuickBar() {
     if (!el) return;
     const h = Math.ceil(el.getBoundingClientRect().height) + MARGIN * 2;
     api.quickResize(Math.max(h, BAR_MIN_H + MARGIN * 2)).catch(() => undefined);
-  }, [text, focus, justDone, drawer, error]);
+  }, [text, focus, justDone, drawer, error, dayInfo?.deferred]);
 
   const submit = async () => {
     const t = text.trim();
@@ -101,7 +110,7 @@ export function QuickBar() {
       await api.todayCreate(t, true);
       setText("");
       setError(null);
-      setCount((c) => c + 1);
+      refreshInfo();
       if (drawer) setDrawer(await api.todayList().then((l) => l.slice(-5)));
     } catch (e) {
       // 写入失败时文字原样保留（日记不能丢字），草稿重新落盘
@@ -178,9 +187,15 @@ export function QuickBar() {
                 {drawer.map((e) => (
                   <li key={e.id} className="flex gap-3">
                     <span className="fine tabular w-10 shrink-0 pt-0.5">{hhmm(e.created_at)}</span>
-                    <span className="line-clamp-2 text-[15px] leading-[26px]" style={{ fontFamily: "var(--font-body)" }}>
-                      {e.text}
-                    </span>
+                    {e.decrypt_failed ? (
+                      <span className="text-xs text-rose" role="alert">
+                        解密失败（密钥不符或数据被改动）
+                      </span>
+                    ) : (
+                      <span className="line-clamp-2 text-[15px] leading-[26px]" style={{ fontFamily: "var(--font-body)" }}>
+                        {e.text}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -228,6 +243,18 @@ export function QuickBar() {
                 </>
               )
             )}
+          </div>
+        )}
+
+        {dayInfo?.deferred && (
+          <div className="flex items-center gap-2 rounded-[12px] border border-line bg-card px-3 py-1.5 text-xs text-ink-2 shadow-card">
+            <span className="flex-1">子夜已过 · 这条仍记到 {monthDay(dayInfo.open_day)}</span>
+            <button
+              className="btn-ghost shrink-0 text-xs text-accent"
+              onClick={() => void api.forceAdvance().then(refreshInfo).catch((e) => setError(errorText(e)))}
+            >
+              改记到 {monthDay(dayInfo.logical_today)}
+            </button>
           </div>
         )}
 

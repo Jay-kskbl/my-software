@@ -21,7 +21,9 @@ use crate::guard::{require_channel, require_open_day, require_unlocked, Channel}
 use crate::marks::{self, Outcome};
 use crate::reconcile::{self, seal_boundary_ms, Effect, EngineState, Trigger};
 use crate::store::Store;
-use crate::time::{day_start_local, logical_date, midnight, next_day, prev_day, Clock, Moment, Slot, MS_PER_MINUTE};
+use crate::time::{
+    day_start_local, logical_date, midnight, next_day, prev_day, Clock, Moment, Slot, MS_PER_MINUTE,
+};
 use crate::todos::arrange::{arrange, classify, focus_candidates, overdue_days, Group};
 use crate::todos::model::{Due, NewTodo, Priority, RepeatRule, TodoItem, TodoMeta, TodoPatch};
 use crate::todos::repo as todo_repo;
@@ -59,6 +61,8 @@ pub struct OpenDayInfo {
     pub deferred: bool,
     pub clock_check_pending: bool,
     pub clock_behind_days: i64,
+    /// 刚把日界线调晚导致当前时刻暂时早于新日界线，正在等待今日新日界线到来（非时钟回拨）。
+    pub rollover_waiting: bool,
     pub reminder_level: u8,
     pub today_count: i64,
     pub today_chars: i64,
@@ -84,6 +88,9 @@ pub struct TodoDto {
     pub id: String,
     pub parent_id: Option<String>,
     pub locked: bool,
+    /// 单行密文或 AAD 校验失败（只影响本条，AC-34）。
+    #[serde(default)]
+    pub decrypt_failed: bool,
     pub is_private: bool,
     pub group: Option<Group>,
     pub position: i64,
@@ -158,7 +165,11 @@ pub struct Core {
 
 impl Core {
     /// 打开数据库并尝试用本机保护（DPAPI）解开数据密钥。
-    pub fn open(path: &Path, clock: Arc<dyn Clock>, protector: Option<Arc<dyn KeyProtector>>) -> Result<Core> {
+    pub fn open(
+        path: &Path,
+        clock: Arc<dyn Clock>,
+        protector: Option<Arc<dyn KeyProtector>>,
+    ) -> Result<Core> {
         Core::with_store(Store::open(path)?, clock, protector, KdfParams::default())
     }
 
@@ -294,7 +305,10 @@ impl Core {
     pub fn reconcile(&mut self, why: Trigger) -> Result<Vec<Effect>> {
         self.run_reconcile(why)?;
         let now = self.now();
-        if self.access.idle_expired(now.epoch_ms, self.cfg.auto_lock_minutes) {
+        if self
+            .access
+            .idle_expired(now.epoch_ms, self.cfg.auto_lock_minutes)
+        {
             self.lock();
         }
         Ok(self.take_effects())
@@ -321,6 +335,7 @@ impl Core {
         let st = self.state()?;
         let logical = logical_date(now.local, self.cfg.day_rollover_hour);
         let (today_count, today_chars) = entries::day_stats(self.store.conn(), st.open_day)?;
+        let rollover_waiting = st.is_rollover_waiting(now, &self.cfg);
         Ok(OpenDayInfo {
             open_day: st.open_day,
             logical_today: logical,
@@ -328,11 +343,12 @@ impl Core {
             rollover_hour: self.cfg.day_rollover_hour,
             deferred: st.clock_check_pending.is_none() && logical > st.open_day,
             clock_check_pending: st.clock_check_pending.is_some(),
-            clock_behind_days: if logical < st.open_day {
+            clock_behind_days: if logical < st.open_day && !rollover_waiting {
                 (st.open_day - logical).num_days()
             } else {
                 0
             },
+            rollover_waiting,
             reminder_level: st.reminder_level,
             today_count,
             today_chars,
@@ -348,8 +364,13 @@ impl Core {
     /// 修改引擎设置（主窗口）。改日界线后立即 reconcile 一次。
     pub fn update_settings(&mut self, ch: Channel, cfg: EngineConfig) -> Result<()> {
         require_channel(ch, MAIN)?;
+        let rollover_increased = cfg.day_rollover_hour > self.cfg.day_rollover_hour;
         cfg.save(self.store.conn())?;
         self.cfg = cfg;
+        if rollover_increased {
+            let now = self.now();
+            reconcile::mark_rollover_hold(self.store.conn(), now, &self.cfg)?;
+        }
         self.run_reconcile(Trigger::Write)
     }
 
@@ -400,7 +421,8 @@ impl Core {
     }
 
     fn require_open_entry(&self, id: &str, want_deleted: bool) -> Result<()> {
-        let (day, deleted_at) = entries::date_of(self.store.conn(), id)?.ok_or(CoreError::NotFound)?;
+        let (day, deleted_at) =
+            entries::date_of(self.store.conn(), id)?.ok_or(CoreError::NotFound)?;
         require_open_day(day, self.open_day()?)?;
         if deleted_at.is_some() != want_deleted {
             return Err(CoreError::NotFound);
@@ -456,7 +478,13 @@ impl Core {
 
     pub fn draft_save(&mut self, ch: Channel, text: &str) -> Result<()> {
         let now = self.now();
-        drafts::save(self.store.conn(), self.key()?, Core::draft_slot_for(ch), text, now.epoch_ms)
+        drafts::save(
+            self.store.conn(),
+            self.key()?,
+            Core::draft_slot_for(ch),
+            text,
+            now.epoch_ms,
+        )
     }
 
     pub fn draft_load(&self, ch: Channel) -> Result<Option<Draft>> {
@@ -484,10 +512,12 @@ impl Core {
     }
 
     fn check_gate(&self) -> Result<Option<UnlockOutcome>> {
-        Ok(match unlock::gate(self.store.conn(), self.now().epoch_ms)? {
-            Gate::Wait { until_ms } => Some(UnlockOutcome::Wait { until_ms }),
-            Gate::Open { .. } => None,
-        })
+        Ok(
+            match unlock::gate(self.store.conn(), self.now().epoch_ms)? {
+                Gate::Wait { until_ms } => Some(UnlockOutcome::Wait { until_ms }),
+                Gate::Open { .. } => None,
+            },
+        )
     }
 
     /// 口令解锁往日（Argon2 约 200–500 ms，在 actor 线程上执行）。
@@ -511,7 +541,10 @@ impl Core {
         if let Some(wait) = self.check_gate()? {
             return Ok(wait);
         }
-        let p = self.protector.clone().ok_or_else(|| CoreError::Protector("本机不支持 PIN".into()))?;
+        let p = self
+            .protector
+            .clone()
+            .ok_or_else(|| CoreError::Protector("本机不支持 PIN".into()))?;
         let ks = KeyStore::load(self.store.conn())?.ok_or(CoreError::NotInitialized)?;
         let ok = ks.verify_pin(pin, p.as_ref())?;
         self.after_unlock(ok)
@@ -527,7 +560,13 @@ impl Core {
     }
 
     /// 改口令（需解锁）。旧备份仍需旧口令（§3.8）。
-    pub fn change_password(&mut self, ch: Channel, old: &str, new: &str, hint: Option<String>) -> Result<()> {
+    pub fn change_password(
+        &mut self,
+        ch: Channel,
+        old: &str,
+        new: &str,
+        hint: Option<String>,
+    ) -> Result<()> {
         require_channel(ch, MAIN)?;
         require_unlocked(&self.access)?;
         let mut ks = KeyStore::load(self.store.conn())?.ok_or(CoreError::NotInitialized)?;
@@ -553,7 +592,10 @@ impl Core {
         let mut ks = KeyStore::load(self.store.conn())?.ok_or(CoreError::NotInitialized)?;
         match pin {
             Some(pin) => {
-                let p = self.protector.clone().ok_or_else(|| CoreError::Protector("本机不支持 PIN".into()))?;
+                let p = self
+                    .protector
+                    .clone()
+                    .ok_or_else(|| CoreError::Protector("本机不支持 PIN".into()))?;
                 ks.set_pin(pin, p.as_ref())?;
             }
             None => ks.clear_pin(),
@@ -586,20 +628,29 @@ impl Core {
     fn require_card_day(&self, day: NaiveDate) -> Result<NaiveDate> {
         let y = self.yesterday()?;
         if day != y {
-            return Err(CoreError::Invalid("这张提醒已过期（日期已经变了），请关掉它".into()));
+            return Err(CoreError::Invalid(
+                "这张提醒已过期（日期已经变了），请关掉它".into(),
+            ));
         }
         Ok(y)
     }
 
     fn valid_token(&self, token: &str) -> Result<String> {
         match &self.makeup {
-            Some(t) if t.token == token && self.now().epoch_ms < t.expires_ms => Ok(t.entry_id.clone()),
+            Some(t) if t.token == token && self.now().epoch_ms < t.expires_ms => {
+                Ok(t.entry_id.clone())
+            }
             _ => Err(CoreError::TokenExpired),
         }
     }
 
     /// 就地补记昨日：只写 `open_day − 1`（且须与卡片上的 `day` 一致），返回 10 分钟内有效的 token（§3.4.4）。
-    pub fn makeup_submit(&mut self, ch: Channel, day: NaiveDate, text: &str) -> Result<MakeupReceipt> {
+    pub fn makeup_submit(
+        &mut self,
+        ch: Channel,
+        day: NaiveDate,
+        text: &str,
+    ) -> Result<MakeupReceipt> {
         require_channel(ch, REMINDER)?;
         self.run_reconcile(Trigger::Write)?;
         let y = self.require_card_day(day)?;
@@ -613,7 +664,10 @@ impl Core {
         if reconcile::reset_reminder_level(self.store.conn())? {
             self.pending.push(Effect::ReminderLevelChanged { level: 0 });
         }
-        let token = random_bytes(16).iter().map(|b| format!("{b:02x}")).collect::<String>();
+        let token = random_bytes(16)
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect::<String>();
         let receipt = MakeupReceipt {
             token: token.clone(),
             day: y,
@@ -708,11 +762,36 @@ impl Core {
         } else {
             None
         };
+        if it.decrypt_failed {
+            return TodoDto {
+                id: m.id.clone(),
+                parent_id: m.parent_id.clone(),
+                locked: false,
+                decrypt_failed: true,
+                is_private: m.is_private,
+                group,
+                position: m.position,
+                text: None,
+                start_date: Some(m.start_date),
+                days_since_start: None,
+                priority: Some(m.priority),
+                due: m.due,
+                overdue_days: (group == Some(Group::Overdue))
+                    .then(|| overdue_days(m, now, rollover)),
+                remind_at: m.remind_at,
+                repeat: m.repeat.clone(),
+                series_id: m.series_id.clone(),
+                done_at: m.done_at,
+                subtasks_total: it.subtasks_total,
+                subtasks_done: it.subtasks_done,
+            };
+        }
         if it.text.is_none() {
             return TodoDto {
                 id: m.id.clone(),
                 parent_id: m.parent_id.clone(),
                 locked: true,
+                decrypt_failed: false,
                 is_private: true,
                 group,
                 position: m.position,
@@ -735,6 +814,7 @@ impl Core {
             id: m.id.clone(),
             parent_id: m.parent_id.clone(),
             locked: false,
+            decrypt_failed: false,
             is_private: m.is_private,
             group,
             position: m.position,
@@ -896,7 +976,12 @@ impl Core {
         Ok(())
     }
 
-    pub fn todo_add_subtask(&mut self, ch: Channel, parent_id: &str, text: &str) -> Result<TodoDto> {
+    pub fn todo_add_subtask(
+        &mut self,
+        ch: Channel,
+        parent_id: &str,
+        text: &str,
+    ) -> Result<TodoDto> {
         require_channel(ch, MAIN)?;
         self.guard_todo(ch, parent_id)?;
         let (now, cfg) = (self.now(), self.cfg.clone());
@@ -919,12 +1004,19 @@ impl Core {
     pub fn todo_done_month(&mut self, ch: Channel, year: i32, month: u32) -> Result<Vec<TodoDto>> {
         require_channel(ch, MAIN)?;
         let now = self.now();
-        let start = NaiveDate::from_ymd_opt(year, month, 1).ok_or_else(|| CoreError::Invalid("月份不对".into()))?;
-        let (ny, nm) = if month == 12 { (year + 1, 1) } else { (year, month + 1) };
-        let end = NaiveDate::from_ymd_opt(ny, nm, 1).ok_or_else(|| CoreError::Invalid("月份不对".into()))?;
+        let start = NaiveDate::from_ymd_opt(year, month, 1)
+            .ok_or_else(|| CoreError::Invalid("月份不对".into()))?;
+        let (ny, nm) = if month == 12 {
+            (year + 1, 1)
+        } else {
+            (year, month + 1)
+        };
+        let end = NaiveDate::from_ymd_opt(ny, nm, 1)
+            .ok_or_else(|| CoreError::Invalid("月份不对".into()))?;
         let from = now.epoch_of(start.and_time(midnight()));
         let to = now.epoch_of(end.and_time(midnight()));
-        let items = todo_repo::list_done_between(self.store.conn(), self.key()?, from, to, self.reveal())?;
+        let items =
+            todo_repo::list_done_between(self.store.conn(), self.key()?, from, to, self.reveal())?;
         Ok(items.into_iter().map(|t| self.to_dto(t, now)).collect())
     }
 
@@ -957,7 +1049,10 @@ impl Core {
     pub fn todo_focus(&mut self, ch: Channel, skip: usize) -> Result<Option<TodoFocus>> {
         require_channel(ch, MAIN_QUICK)?;
         let now = self.now();
-        let items = todo_repo::list_open(self.store.conn(), self.key()?, false)?;
+        let items: Vec<TodoItem> = todo_repo::list_open(self.store.conn(), self.key()?, false)?
+            .into_iter()
+            .filter(|t| !t.decrypt_failed)
+            .collect();
         let a = arrange(items, now, self.cfg.day_rollover_hour);
         let cands = focus_candidates(&a);
         let total = cands.len();
@@ -978,10 +1073,12 @@ impl Core {
         require_channel(ch, &[Channel::Reminder, Channel::Main])?;
         let now = self.now();
         let items = todo_repo::get_items(self.store.conn(), self.key()?, ids, false)?;
-        let open: Vec<TodoItem> = items.into_iter().filter(|t| t.meta.done_at.is_none()).collect();
+        let open: Vec<TodoItem> = items
+            .into_iter()
+            .filter(|t| t.meta.done_at.is_none())
+            .collect();
         let a = arrange(open, now, self.cfg.day_rollover_hour);
-        Ok(a
-            .overdue
+        Ok(a.overdue
             .into_iter()
             .chain(a.today)
             .chain(a.later)
@@ -1022,7 +1119,13 @@ mod tests {
     fn core_at(s: &str) -> (Core, Arc<FixedClock>) {
         let clock = Arc::new(FixedClock::at(dt(s)));
         let protector: Arc<dyn KeyProtector> = Arc::new(FakeProtector { machine: 1 });
-        let core = Core::with_store(Store::open_in_memory().unwrap(), clock.clone(), Some(protector), fast_kdf()).unwrap();
+        let core = Core::with_store(
+            Store::open_in_memory().unwrap(),
+            clock.clone(),
+            Some(protector),
+            fast_kdf(),
+        )
+        .unwrap();
         (core, clock)
     }
 
@@ -1037,17 +1140,26 @@ mod tests {
         c.today_update(Channel::Main, &e.id, "早上好呀").unwrap();
         assert_eq!(c.today_list(Channel::Main).unwrap()[0].text, "早上好呀");
         // 提醒窗不能读今日
-        assert!(matches!(c.today_list(Channel::Reminder), Err(CoreError::Forbidden)));
+        assert!(matches!(
+            c.today_list(Channel::Reminder),
+            Err(CoreError::Forbidden)
+        ));
 
         clock.set_local(dt("2026-12-02 00:00:30"));
         let fx = c.reconcile(Trigger::Heartbeat).unwrap();
         assert!(fx.iter().any(|f| matches!(f, Effect::DaySealed { .. })));
         assert!(c.today_list(Channel::Main).unwrap().is_empty());
         // 昨天的那条已封存：今日区不能改
-        assert!(matches!(c.today_update(Channel::Main, &e.id, "x"), Err(CoreError::Sealed)));
+        assert!(matches!(
+            c.today_update(Channel::Main, &e.id, "x"),
+            Err(CoreError::Sealed)
+        ));
         // 往日需要解锁
         let d = NaiveDate::from_ymd_opt(2026, 12, 1).unwrap();
-        assert!(matches!(c.history_day(Channel::Main, d), Err(CoreError::Locked)));
+        assert!(matches!(
+            c.history_day(Channel::Main, d),
+            Err(CoreError::Locked)
+        ));
         assert!(matches!(
             c.unlock_password(Channel::Main, "wrong-pass").unwrap(),
             UnlockOutcome::Wrong { remaining: 2 }
@@ -1092,19 +1204,33 @@ mod tests {
         let f = c.todo_focus(Channel::Quick, 0).unwrap().unwrap();
         assert_eq!(f.item.id, plain.id);
         assert_eq!(f.total, 1);
-        assert!(matches!(c.todo_toggle(Channel::Quick, &secret.id, true), Err(CoreError::Forbidden)));
+        assert!(matches!(
+            c.todo_toggle(Channel::Quick, &secret.id, true),
+            Err(CoreError::Forbidden)
+        ));
         // 主窗口未解锁：占位、不可改、不可取消私密
         let ov = c.todo_overview(Channel::Main).unwrap();
         assert_eq!(ov.today.iter().filter(|t| t.locked).count(), 1);
-        assert!(matches!(c.todo_update_text(Channel::Main, &secret.id, "x"), Err(CoreError::Locked)));
-        assert!(matches!(c.todo_set_private(Channel::Main, &secret.id, false), Err(CoreError::Locked)));
+        assert!(matches!(
+            c.todo_update_text(Channel::Main, &secret.id, "x"),
+            Err(CoreError::Locked)
+        ));
+        assert!(matches!(
+            c.todo_set_private(Channel::Main, &secret.id, false),
+            Err(CoreError::Locked)
+        ));
         // 提醒卡永不带私密文字
-        let items = c.todo_remind_items(Channel::Reminder, &[secret.id.clone()]).unwrap();
+        let items = c
+            .todo_remind_items(Channel::Reminder, std::slice::from_ref(&secret.id))
+            .unwrap();
         assert!(items[0].text.is_none());
         // 解锁后可见、可改
         c.unlock_password(Channel::Main, "password-1").unwrap();
         let ov = c.todo_overview(Channel::Main).unwrap();
-        assert!(ov.today.iter().any(|t| t.text.as_deref() == Some("给她准备生日礼物")));
+        assert!(ov
+            .today
+            .iter()
+            .any(|t| t.text.as_deref() == Some("给她准备生日礼物")));
         c.todo_toggle(Channel::Main, &secret.id, true).unwrap();
     }
 
@@ -1119,10 +1245,16 @@ mod tests {
         let y = NaiveDate::from_ymd_opt(2026, 12, 1).unwrap();
         // 过期的卡（日期不是当前的「昨天」）一律拒绝
         let stale = NaiveDate::from_ymd_opt(2026, 11, 30).unwrap();
-        assert!(matches!(c.makeup_submit(Channel::Reminder, stale, "x"), Err(CoreError::Invalid(_))));
-        let r = c.makeup_submit(Channel::Reminder, y, "昨天去了海边").unwrap();
+        assert!(matches!(
+            c.makeup_submit(Channel::Reminder, stale, "x"),
+            Err(CoreError::Invalid(_))
+        ));
+        let r = c
+            .makeup_submit(Channel::Reminder, y, "昨天去了海边")
+            .unwrap();
         assert_eq!(r.day, y);
-        c.makeup_update(Channel::Reminder, &r.token, "昨天去了海边，风很大").unwrap();
+        c.makeup_update(Channel::Reminder, &r.token, "昨天去了海边，风很大")
+            .unwrap();
         clock.advance_ms(11 * MS_PER_MINUTE);
         assert!(matches!(
             c.makeup_update(Channel::Reminder, &r.token, "再改"),
@@ -1138,7 +1270,13 @@ mod tests {
     fn dpapi_failure_needs_recovery() {
         let clock: Arc<FixedClock> = Arc::new(FixedClock::at(dt("2026-12-01 09:00")));
         let here: Arc<dyn KeyProtector> = Arc::new(FakeProtector { machine: 1 });
-        let mut c = Core::with_store(Store::open_in_memory().unwrap(), clock.clone(), Some(here), fast_kdf()).unwrap();
+        let mut c = Core::with_store(
+            Store::open_in_memory().unwrap(),
+            clock.clone(),
+            Some(here),
+            fast_kdf(),
+        )
+        .unwrap();
         c.setup("password-1", None).unwrap();
         c.today_create(Channel::Main, "换机之前", false).unwrap();
         // 模拟「库被拷到新电脑」：把同一个库交给另一台机器的保护器
@@ -1146,8 +1284,46 @@ mod tests {
         let there: Arc<dyn KeyProtector> = Arc::new(FakeProtector { machine: 2 });
         let mut c2 = Core::with_store(store, clock, Some(there), fast_kdf()).unwrap();
         assert_eq!(c2.status(), CoreStatus::NeedsRecovery);
-        assert!(matches!(c2.today_list(Channel::Main), Err(CoreError::NeedsRecovery)));
+        assert!(matches!(
+            c2.today_list(Channel::Main),
+            Err(CoreError::NeedsRecovery)
+        ));
         c2.recover(backup::Secret::Password("password-1")).unwrap();
         assert_eq!(c2.today_list(Channel::Main).unwrap()[0].text, "换机之前");
+    }
+
+    #[test]
+    fn changing_rollover_hour_does_not_claim_clock_behind() {
+        let clock = Arc::new(FixedClock::at(dt("2026-12-03 03:00")));
+        let mut c = Core::with_store(
+            Store::open_in_memory().unwrap(),
+            clock.clone(),
+            Some(Arc::new(FakeProtector { machine: 1 })),
+            fast_kdf(),
+        )
+        .unwrap();
+        c.setup("password-1", None).unwrap();
+        // 03:00 把日界线从 00:00 调到 04:00：逻辑日暂落到前一天，但不应误报时钟回拨
+        let mut cfg = c.settings();
+        cfg.day_rollover_hour = 4;
+        c.update_settings(Channel::Main, cfg).unwrap();
+        let fx = c.take_effects();
+        assert!(!fx.iter().any(|f| matches!(f, Effect::ClockBehind { .. })));
+        let info = c.open_day_info().unwrap();
+        assert!(info.rollover_waiting);
+        assert_eq!(info.clock_behind_days, 0);
+        // 过了 04:00 自动恢复正常
+        clock.set_local(dt("2026-12-03 04:01"));
+        c.reconcile(Trigger::Heartbeat).unwrap();
+        let info = c.open_day_info().unwrap();
+        assert!(!info.rollover_waiting);
+        assert_eq!(info.clock_behind_days, 0);
+        // 若真实把系统时钟拨回昨天，仍正常报时钟回拨
+        clock.set_local(dt("2026-12-02 10:00"));
+        let fx = c.reconcile(Trigger::Heartbeat).unwrap();
+        assert!(fx.iter().any(|f| matches!(f, Effect::ClockBehind { .. })));
+        let info = c.open_day_info().unwrap();
+        assert!(!info.rollover_waiting);
+        assert_eq!(info.clock_behind_days, 1);
     }
 }

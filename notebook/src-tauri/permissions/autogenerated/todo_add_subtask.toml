@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-todo-add-subtask"
+description = "Enables the todo_add_subtask command without any pre-configured scope."
+commands.allow = ["todo_add_subtask"]
+
+[[permission]]
+identifier = "deny-todo-add-subtask"
+description = "Denies the todo_add_subtask command without any pre-configured scope."
+commands.deny = ["todo_add_subtask"]

@@ -1,0 +1,11 @@
+﻿=== PF-01(1) TRAY IDLE (my-diary + msedgewebview2) ===
+WebView2 procs=0 TotalPrivateWS_MB=2.11
+  PID=22552 Name=my-diary.exe PrivateWS_MB=2.11
+
+=== PF-01(2) QUICK BAR SHOWN VIA CTRL+ALT+D ===
+WebView2 procs=0 TotalPrivateWS_MB=2.11
+  PID=22552 Name=my-diary.exe PrivateWS_MB=2.11
+
+=== PF-01(3) QUICK BAR HIDDEN FOR 60s ===
+WebView2 procs=0 TotalPrivateWS_MB=2.08
+  PID=22552 Name=my-diary.exe PrivateWS_MB=2.08

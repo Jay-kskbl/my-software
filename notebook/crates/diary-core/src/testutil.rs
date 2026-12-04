@@ -18,7 +18,11 @@ pub fn day(s: &str) -> NaiveDate {
 
 /// 测试用的极快 KDF 参数（Argon2 最小合法参数），生产代码不得使用。
 pub fn fast_kdf() -> KdfParams {
-    KdfParams { m_kib: 64, t: 1, p: 1 }
+    KdfParams {
+        m_kib: 64,
+        t: 1,
+        p: 1,
+    }
 }
 
 /// 模拟 DPAPI：与「本机」绑定的可逆变换。`machine` 不同即解不开（模拟换机）。
@@ -35,7 +39,9 @@ impl KeyProtector for FakeProtector {
 
     fn unprotect(&self, blob: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
         if blob.len() < 2 || blob[0] != 0xD9 || blob[1] != self.machine {
-            return Err(CoreError::Protector("模拟 DPAPI：不是本机包裹的数据".into()));
+            return Err(CoreError::Protector(
+                "模拟 DPAPI：不是本机包裹的数据".into(),
+            ));
         }
         Ok(Zeroizing::new(
             blob[2..].iter().map(|b| b ^ 0x5A ^ self.machine).collect(),

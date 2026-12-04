@@ -3,18 +3,15 @@
 use chrono::NaiveDate;
 use serde::{Deserialize, Deserializer, Serialize};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize,
+)]
 #[serde(rename_all = "snake_case")]
 pub enum Priority {
     Low,
+    #[default]
     Normal,
     High,
-}
-
-impl Default for Priority {
-    fn default() -> Self {
-        Priority::Normal
-    }
 }
 
 impl Priority {
@@ -124,6 +121,9 @@ where
 pub struct TodoItem {
     pub meta: TodoMeta,
     pub text: Option<String>,
+    /// 单行密文或 AAD 校验失败（只影响本条，不拖垮整个列表，AC-34）。
+    #[serde(default)]
+    pub decrypt_failed: bool,
     pub subtasks_total: i64,
     pub subtasks_done: i64,
 }
@@ -145,6 +145,9 @@ mod tests {
         assert_eq!(p.repeat, None);
         let p: TodoPatch =
             serde_json::from_str(r#"{"repeat": {"kind": "weekly", "days": [1, 3]}}"#).unwrap();
-        assert_eq!(p.repeat, Some(Some(RepeatRule::Weekly { days: vec![1, 3] })));
+        assert_eq!(
+            p.repeat,
+            Some(Some(RepeatRule::Weekly { days: vec![1, 3] }))
+        );
     }
 }

@@ -1,0 +1,13 @@
+{
+  "unlocked": true,
+  "onToday": false,
+  "lockBtnText": "已解锁 12 分",
+  "outerW": 1004,
+  "outerH": 684,
+  "hasQ": true,
+  "hasE": true,
+  "hasT": false,
+  "hasPrivLocked": false,
+  "dueAtIso": "23:00:09",
+  "dueMs": 1796310009082
+}

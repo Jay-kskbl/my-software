@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-todo-restore"
+description = "Enables the todo_restore command without any pre-configured scope."
+commands.allow = ["todo_restore"]
+
+[[permission]]
+identifier = "deny-todo-restore"
+description = "Denies the todo_restore command without any pre-configured scope."
+commands.deny = ["todo_restore"]

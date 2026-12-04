@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-rebase-open-day"
+description = "Enables the rebase_open_day command without any pre-configured scope."
+commands.allow = ["rebase_open_day"]
+
+[[permission]]
+identifier = "deny-rebase-open-day"
+description = "Denies the rebase_open_day command without any pre-configured scope."
+commands.deny = ["rebase_open_day"]

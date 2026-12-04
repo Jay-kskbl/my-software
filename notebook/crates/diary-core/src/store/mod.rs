@@ -47,7 +47,8 @@ impl Store {
     fn init(mut conn: Connection) -> Result<Store> {
         conn.busy_timeout(Duration::from_secs(5))?;
         // journal_mode 会返回一行结果，必须用 pragma_update_and_check 读掉；内存库会返回 "memory"。
-        let _mode: String = conn.pragma_update_and_check(None, "journal_mode", "WAL", |r| r.get(0))?;
+        let _mode: String =
+            conn.pragma_update_and_check(None, "journal_mode", "WAL", |r| r.get(0))?;
         // 2 = FULL
         conn.pragma_update(None, "synchronous", 2)?;
         conn.pragma_update(None, "foreign_keys", 1)?;
@@ -102,7 +103,9 @@ fn migrate(conn: &mut Connection) -> Result<()> {
 
 pub fn state_get(conn: &Connection, key: &str) -> Result<Option<String>> {
     Ok(conn
-        .query_row("SELECT value FROM app_state WHERE key = ?1", [key], |r| r.get(0))
+        .query_row("SELECT value FROM app_state WHERE key = ?1", [key], |r| {
+            r.get(0)
+        })
         .optional()?)
 }
 
@@ -148,8 +151,12 @@ mod tests {
     #[test]
     fn refuses_newer_schema() {
         let mut conn = Connection::open_in_memory().unwrap();
-        conn.pragma_update(None, "user_version", SCHEMA_VERSION + 1).unwrap();
-        assert!(matches!(migrate(&mut conn), Err(CoreError::NewerSchema { .. })));
+        conn.pragma_update(None, "user_version", SCHEMA_VERSION + 1)
+            .unwrap();
+        assert!(matches!(
+            migrate(&mut conn),
+            Err(CoreError::NewerSchema { .. })
+        ));
     }
 
     #[test]
@@ -159,7 +166,10 @@ mod tests {
         assert_eq!(state_get(c, "open_day").unwrap(), None);
         state_set(c, "open_day", "2026-12-01").unwrap();
         state_set(c, "open_day", "2026-12-02").unwrap();
-        assert_eq!(state_get(c, "open_day").unwrap().as_deref(), Some("2026-12-02"));
+        assert_eq!(
+            state_get(c, "open_day").unwrap().as_deref(),
+            Some("2026-12-02")
+        );
         state_set_opt_i64(c, "x", Some(5)).unwrap();
         assert_eq!(state_get_i64(c, "x").unwrap(), Some(5));
         state_set_opt_i64(c, "x", None).unwrap();

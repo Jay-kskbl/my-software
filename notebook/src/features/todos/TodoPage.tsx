@@ -2,9 +2,10 @@
 // 待办页不被夜幕覆盖；私密项未解锁时只显示占位行，点击去解锁（与往日共用一把锁）。
 // 本轮实现：新增（含优先级 / 私密）、勾选 + 6 秒撤销、行内改字、删除 + 撤销、已完成区。
 // 到期 / 提醒 / 重复选择器、子任务、拖动排序在 M2 / M3.5 按原型补齐（后端命令已就绪）。
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api, errorText } from "../../lib/ipc";
 import { dueLabel, priorityMark, startLabel } from "../../lib/format";
+import { isComposing } from "../../lib/ime";
 import { useTicker } from "../../lib/hooks";
 import type { Priority, TodoDto, TodoOverview } from "../../lib/types";
 
@@ -30,6 +31,7 @@ export function TodoPage({ focusId, unlocked, onNeedUnlock }: Props) {
   const [priority, setPriority] = useState<Priority>("normal");
   const [isPrivate, setIsPrivate] = useState(false);
   const [editing, setEditing] = useState<{ id: string; text: string } | null>(null);
+  const skipBlurSave = useRef(false);
   const [toast, setToast] = useState<Toast | null>(null);
   const [error, setError] = useState<string | null>(null);
   const tick = useTicker(30_000);
@@ -158,7 +160,7 @@ export function TodoPage({ focusId, unlocked, onNeedUnlock }: Props) {
               value={text}
               onChange={(e) => setText(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.nativeEvent.isComposing && e.keyCode !== 229) {
+                if (e.key === "Enter" && !isComposing(e)) {
                   e.preventDefault();
                   void add();
                 }
@@ -205,7 +207,11 @@ export function TodoPage({ focusId, unlocked, onNeedUnlock }: Props) {
                 </h2>
                 <ul className="card divide-y divide-[var(--line)]">
                   {items.map((t) =>
-                    t.locked ? (
+                    t.decrypt_failed ? (
+                      <li key={t.id} id={`todo-${t.id}`} className="flex items-center gap-3 px-4 py-3 text-sm text-rose" role="alert">
+                        解密失败（密钥不符或数据被改动）
+                      </li>
+                    ) : t.locked ? (
                       <li key={t.id} id={`todo-${t.id}`}>
                         <button className="flex w-full items-center gap-3 px-4 py-3 text-left text-ink-3" onClick={onNeedUnlock}>
                           <span aria-hidden>☾</span> 一条私密待办 · 解锁后可见
@@ -225,14 +231,33 @@ export function TodoPage({ focusId, unlocked, onNeedUnlock }: Props) {
                             maxLength={200}
                             value={editing.text}
                             onChange={(e) => setEditing({ id: t.id, text: e.target.value })}
-                            onBlur={() => void saveEdit()}
+                            onBlur={() => {
+                              if (skipBlurSave.current) {
+                                skipBlurSave.current = false;
+                                return;
+                              }
+                              void saveEdit();
+                            }}
                             onKeyDown={(e) => {
-                              if (e.key === "Enter" && !e.nativeEvent.isComposing) void saveEdit();
-                              if (e.key === "Escape") setEditing(null);
+                              if (e.key === "Enter" && !isComposing(e)) {
+                                e.preventDefault();
+                                skipBlurSave.current = true;
+                                void saveEdit();
+                              } else if (e.key === "Escape") {
+                                e.preventDefault();
+                                skipBlurSave.current = true;
+                                setEditing(null);
+                              }
                             }}
                           />
                         ) : (
-                          <button className="min-w-0 flex-1 truncate text-left" onClick={() => setEditing({ id: t.id, text: t.text ?? "" })}>
+                          <button
+                            className="min-w-0 flex-1 truncate text-left"
+                            onClick={() => {
+                              skipBlurSave.current = false;
+                              setEditing({ id: t.id, text: t.text ?? "" });
+                            }}
+                          >
                             {t.text}
                           </button>
                         )}
@@ -272,7 +297,11 @@ export function TodoPage({ focusId, unlocked, onNeedUnlock }: Props) {
               {done.length === 0 && <li className="fine px-4 py-3">本月还没有完成的事</li>}
               {done.map((t) => (
                 <li key={t.id} className="flex items-center gap-3 px-4 py-3">
-                  {t.locked ? (
+                  {t.decrypt_failed ? (
+                    <span className="text-sm text-rose" role="alert">
+                      解密失败（密钥不符或数据被改动）
+                    </span>
+                  ) : t.locked ? (
                     <span className="text-ink-3">☾ 一条私密待办 · 解锁后可见</span>
                   ) : (
                     <>

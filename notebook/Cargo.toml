@@ -29,3 +29,11 @@ codegen-units = 1
 lto = true
 opt-level = "s"
 strip = true
+
+# 开发构建（tauri dev / cargo build）下 KDF 依赖默认 opt-level=0，Argon2id（64 MiB, t=3）解锁约 1.7 s，
+# 超出 test-plan PF-03 的 ≤ 1 s。只对密码学依赖开优化，不影响自身代码的调试体验。
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3

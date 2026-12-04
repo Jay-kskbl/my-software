@@ -181,7 +181,10 @@ mod tests {
         let a = arrange(items, now, 0);
         let ids = |v: &Vec<TodoMeta>| v.iter().map(|m| m.id.clone()).collect::<Vec<_>>();
         assert_eq!(ids(&a.overdue), vec!["past-14", "yesterday"]);
-        assert_eq!(ids(&a.today), vec!["high-no-due", "today-17", "today-date", "no-due"]);
+        assert_eq!(
+            ids(&a.today),
+            vec!["high-no-due", "today-17", "today-date", "no-due"]
+        );
         assert_eq!(ids(&a.later), vec!["tomorrow"]);
     }
 
@@ -223,7 +226,11 @@ mod tests {
         assert_eq!(f.len(), 1);
         assert_eq!(f[0].id, "plain");
 
-        let only_later = arrange(vec![meta("later", Priority::High, on("2026-12-09"), 1)], now, 0);
+        let only_later = arrange(
+            vec![meta("later", Priority::High, on("2026-12-09"), 1)],
+            now,
+            0,
+        );
         assert!(focus_candidates(&only_later).is_empty());
     }
 }

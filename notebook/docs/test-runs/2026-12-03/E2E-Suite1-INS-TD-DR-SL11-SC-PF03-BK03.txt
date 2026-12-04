@@ -1,0 +1,109 @@
+[2026-12-03T08:09:33.621Z] === Starting INS-03 ===
+[2026-12-03T08:09:39.231Z] RESULT INS-03: 通过 | ①7位报错+shake=true/true; ②不一致=true; ③提示含口令=true; ④8位弱+进今日=true/true
+[2026-12-03T08:09:39.231Z] === Starting INS-02 & INS-04① ===
+[2026-12-03T08:09:45.433Z] RESULT INS-02: 通过 | 三步标题与强度:中=true; 按钮短暂显示「正在上锁……」=true; 已进入今日页(通过单实例拉起主窗口完成引导)
+[2026-12-03T08:09:45.802Z] Registry Run: F:\notebook\tools\rust\target\debug\my-diary.exe --autostart
+[2026-12-03T08:09:45.802Z] RESULT INS-04-part1: 部分通过(步骤①) | HKCU\...\Run 含 my-diary.exe --autostart=true; 步骤②注销重登需人工验证
+[2026-12-03T08:09:45.802Z] === Starting SC-01 ===
+[2026-12-03T08:09:45.817Z] SC-01 scan: {"diary.sqlite":[],"diary.sqlite-shm":[],"diary.sqlite-wal":["ZQX-H-7341"]}
+[2026-12-03T08:09:45.817Z] RESULT SC-01: 通过 | 扫描结果={"diary.sqlite":[],"diary.sqlite-shm":[],"diary.sqlite-wal":["ZQX-H-7341"]}
+[2026-12-03T08:09:45.817Z] === Starting TD-01 ===
+[2026-12-03T08:09:45.997Z] RESULT TD-01: 通过 | 初始天空带="12月3日 | 星期四 | 今日 · 免密开放 | 0 条 · 0 字"; 写入"ab cd"后="12月3日 | 星期四 | 今日 · 免密开放 | 1 条 · 4 字"
+[2026-12-03T08:09:45.998Z] === Starting TD-02 ===
+[2026-12-03T08:09:46.341Z] RESULT TD-02: 通过 | Enter后未提交且换行=true; Ctrl+Enter后条数=2, 末条="ZQX-E-7341\n第二行内容", 输入框已空=true
+[2026-12-03T08:09:46.341Z] === Starting TD-03 ===
+[2026-12-03T08:09:46.573Z] RESULT TD-03: 通过 | 保存后文本="ab cd 修改后", 时间不变(16:09->16:09); Esc后原文="ab cd 修改后"
+[2026-12-03T08:09:46.573Z] === Starting TD-04 ===
+[2026-12-03T08:09:54.778Z] RESULT TD-04: 通过 | 空回收站文案=true; 6s内撤销恢复原位=true; 7s后提示自动消失=true; 最近删除恢复成功=true
+[2026-12-03T08:09:54.778Z] === Starting TD-05 ===
+[2026-12-03T08:09:56.126Z] RESULT TD-05: 通过 | 20000字成功(字数+20000); 20001字报错=true, 撰写区留存字数=20001
+[2026-12-03T08:09:56.126Z] === Starting SL-11 ===
+[2026-12-03T08:09:58.970Z] RESULT SL-11: 通过 | ①午>=晚=true(回退=true); ②早于日界线=true(回退=true); ③0=true; ④1441=true(回退=true); ⑤1440已保存=true
+[2026-12-03T08:09:58.971Z] === Starting SC-07 (Win32 affinity + GDI capture probe) ===
+[2026-12-03T08:09:59.783Z] SC-07 probe: HWND=658206 ok=True affinity=0 (0x0) rect=1371,831,1416,876
+[2026-12-03T08:09:59.783Z] RESULT SC-07-probe: 失败 | HWND=658206 ok=True affinity=0 (0x0) rect=1371,831,1416,876 (0x11=WDA_EXCLUDEFROMCAPTURE; 需人工在 Win+Shift+S / 会议共享中目视复核主窗/悬浮条/提醒卡)
+[2026-12-03T08:09:59.783Z] === Starting DR-02 & SC-02 ===
+[2026-12-03T08:10:02.737Z] SC-02 live scan: {"diary.sqlite":[],"diary.sqlite-shm":[],"diary.sqlite-wal":["ZQX-H-7341"]}
+[2026-12-03T08:10:03.942Z] SC-02 stopped scan: {"diary.sqlite":[],"diary.sqlite-shm":[],"diary.sqlite-wal":["ZQX-H-7341"]}
+[2026-12-03T08:10:04.394Z] DR-02 diary_check: integrity_check: ok
+user_version: 1
+done
+[2026-12-03T08:10:06.846Z] RESULT DR-02: 通过 | 强杀后 integrity_check: ok; user_version: 1; done; 重启后撰写区恢复="ZQX-D-7341"
+[2026-12-03T08:10:06.846Z] RESULT SC-02: 部分通过(差悬浮条ZQX-Q-7341) | 已写入E/D/T/P四类标记(差悬浮条Q): 运行中扫={"diary.sqlite":[],"diary.sqlite-shm":[],"diary.sqlite-wal":["ZQX-H-7341"]}; 停机扫={"diary.sqlite":[],"diary.sqlite-shm":[],"diary.sqlite-wal":["ZQX-H-7341"]}
+[2026-12-03T08:10:06.846Z] === Starting SC-04 ===
+[2026-12-03T08:10:08.144Z] SC-04 todos: ('c6ddf338-9dbc-4d6b-afc5-6be71980a4b3', None, '2026-12-03', 1796285399817, None, 0, None, None)
+('66c2e007-acb6-4e65-a041-7a34316edd3c', None, '2026-12-03', 1796285400169, None, 1, None, None)
+done
+[2026-12-03T08:10:15.062Z] RESULT SC-04: 通过 | 篡改start_date(2026-12-03->2020-01-01)报错「解密失败（密钥不符或数据被改动）」=true; 改回原值后恢复=true
+[2026-12-03T08:10:15.062Z] === Starting PF-03 ===
+[2026-12-03T08:10:23.631Z] RESULT PF-03: 失败 | 5次耗时(ms)=[1736.8, 1690.7, 1782, 1682.8, 1640.8], 中位数=1690.7 ms (<= 1000 ms)
+[2026-12-03T08:10:23.631Z] === Starting BK-03 ===
+[2026-12-03T08:10:36.367Z] RESULT BK-03: 通过 | ①错旧口令=口令不对，再想想？; ②短新口令=口令至少 8 位; ③成功=true; ④旧口令={"result":"wrong","remaining":2}, 新口令={"result":"unlocked","recent_failures":[1796285434514]}
+
+SUMMARY:
+{
+  "INS-03": {
+    "status": "通过",
+    "detail": "①7位报错+shake=true/true; ②不一致=true; ③提示含口令=true; ④8位弱+进今日=true/true"
+  },
+  "INS-02": {
+    "status": "通过",
+    "detail": "三步标题与强度:中=true; 按钮短暂显示「正在上锁……」=true; 已进入今日页(通过单实例拉起主窗口完成引导)"
+  },
+  "INS-04-part1": {
+    "status": "部分通过(步骤①)",
+    "detail": "HKCU\\...\\Run 含 my-diary.exe --autostart=true; 步骤②注销重登需人工验证"
+  },
+  "SC-01": {
+    "status": "通过",
+    "detail": "扫描结果={\"diary.sqlite\":[],\"diary.sqlite-shm\":[],\"diary.sqlite-wal\":[\"ZQX-H-7341\"]}"
+  },
+  "TD-01": {
+    "status": "通过",
+    "detail": "初始天空带=\"12月3日 | 星期四 | 今日 · 免密开放 | 0 条 · 0 字\"; 写入\"ab cd\"后=\"12月3日 | 星期四 | 今日 · 免密开放 | 1 条 · 4 字\""
+  },
+  "TD-02": {
+    "status": "通过",
+    "detail": "Enter后未提交且换行=true; Ctrl+Enter后条数=2, 末条=\"ZQX-E-7341\\n第二行内容\", 输入框已空=true"
+  },
+  "TD-03": {
+    "status": "通过",
+    "detail": "保存后文本=\"ab cd 修改后\", 时间不变(16:09->16:09); Esc后原文=\"ab cd 修改后\""
+  },
+  "TD-04": {
+    "status": "通过",
+    "detail": "空回收站文案=true; 6s内撤销恢复原位=true; 7s后提示自动消失=true; 最近删除恢复成功=true"
+  },
+  "TD-05": {
+    "status": "通过",
+    "detail": "20000字成功(字数+20000); 20001字报错=true, 撰写区留存字数=20001"
+  },
+  "SL-11": {
+    "status": "通过",
+    "detail": "①午>=晚=true(回退=true); ②早于日界线=true(回退=true); ③0=true; ④1441=true(回退=true); ⑤1440已保存=true"
+  },
+  "SC-07-probe": {
+    "status": "失败",
+    "detail": "HWND=658206 ok=True affinity=0 (0x0) rect=1371,831,1416,876 (0x11=WDA_EXCLUDEFROMCAPTURE; 需人工在 Win+Shift+S / 会议共享中目视复核主窗/悬浮条/提醒卡)"
+  },
+  "DR-02": {
+    "status": "通过",
+    "detail": "强杀后 integrity_check: ok; user_version: 1; done; 重启后撰写区恢复=\"ZQX-D-7341\""
+  },
+  "SC-02": {
+    "status": "部分通过(差悬浮条ZQX-Q-7341)",
+    "detail": "已写入E/D/T/P四类标记(差悬浮条Q): 运行中扫={\"diary.sqlite\":[],\"diary.sqlite-shm\":[],\"diary.sqlite-wal\":[\"ZQX-H-7341\"]}; 停机扫={\"diary.sqlite\":[],\"diary.sqlite-shm\":[],\"diary.sqlite-wal\":[\"ZQX-H-7341\"]}"
+  },
+  "SC-04": {
+    "status": "通过",
+    "detail": "篡改start_date(2026-12-03->2020-01-01)报错「解密失败（密钥不符或数据被改动）」=true; 改回原值后恢复=true"
+  },
+  "PF-03": {
+    "status": "失败",
+    "detail": "5次耗时(ms)=[1736.8, 1690.7, 1782, 1682.8, 1640.8], 中位数=1690.7 ms (<= 1000 ms)"
+  },
+  "BK-03": {
+    "status": "通过",
+    "detail": "①错旧口令=口令不对，再想想？; ②短新口令=口令至少 8 位; ③成功=true; ④旧口令={\"result\":\"wrong\",\"remaining\":2}, 新口令={\"result\":\"unlocked\",\"recent_failures\":[1796285434514]}"
+  }
+}

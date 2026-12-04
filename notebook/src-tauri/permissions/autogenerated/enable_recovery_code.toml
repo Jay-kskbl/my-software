@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-enable-recovery-code"
+description = "Enables the enable_recovery_code command without any pre-configured scope."
+commands.allow = ["enable_recovery_code"]
+
+[[permission]]
+identifier = "deny-enable-recovery-code"
+description = "Denies the enable_recovery_code command without any pre-configured scope."
+commands.deny = ["enable_recovery_code"]

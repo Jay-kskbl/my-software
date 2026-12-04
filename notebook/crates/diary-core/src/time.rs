@@ -124,7 +124,9 @@ pub fn logical_date(local: NaiveDateTime, rollover_hour: u8) -> NaiveDate {
 
 /// 某个逻辑日开始的本地时刻：`day` 的 `rollover_hour:00:00`。
 pub fn day_start_local(day: NaiveDate, rollover_hour: u8) -> NaiveDateTime {
-    day.and_time(NaiveTime::from_hms_opt(u32::from(rollover_hour.min(23)), 0, 0).unwrap_or_else(midnight))
+    day.and_time(
+        NaiveTime::from_hms_opt(u32::from(rollover_hour.min(23)), 0, 0).unwrap_or_else(midnight),
+    )
 }
 
 pub fn next_day(d: NaiveDate) -> NaiveDate {
@@ -191,9 +193,18 @@ mod tests {
 
     #[test]
     fn logical_date_respects_rollover() {
-        assert_eq!(logical_date(dt("2026-12-02 00:30"), 0), parse_day("2026-12-02").unwrap());
-        assert_eq!(logical_date(dt("2026-12-02 03:59"), 4), parse_day("2026-12-01").unwrap());
-        assert_eq!(logical_date(dt("2026-12-02 04:00"), 4), parse_day("2026-12-02").unwrap());
+        assert_eq!(
+            logical_date(dt("2026-12-02 00:30"), 0),
+            parse_day("2026-12-02").unwrap()
+        );
+        assert_eq!(
+            logical_date(dt("2026-12-02 03:59"), 4),
+            parse_day("2026-12-01").unwrap()
+        );
+        assert_eq!(
+            logical_date(dt("2026-12-02 04:00"), 4),
+            parse_day("2026-12-02").unwrap()
+        );
     }
 
     #[test]

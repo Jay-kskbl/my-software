@@ -28,7 +28,12 @@ pub async fn unlock_password(
 }
 
 #[tauri::command]
-pub async fn unlock_pin(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>, pin: String) -> CmdResult<UnlockOutcome> {
+pub async fn unlock_pin(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+    pin: String,
+) -> CmdResult<UnlockOutcome> {
     let ch = channel(&window)?;
     let mut p = pin;
     state
@@ -42,7 +47,11 @@ pub async fn unlock_pin(app: AppHandle, window: WebviewWindow, state: State<'_, 
 
 /// 「锁定往日」。
 #[tauri::command]
-pub async fn lock_history(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>) -> CmdResult<()> {
+pub async fn lock_history(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+) -> CmdResult<()> {
     channel(&window)?;
     state
         .call(&app, |c| {
@@ -53,7 +62,10 @@ pub async fn lock_history(app: AppHandle, window: WebviewWindow, state: State<'_
 }
 
 #[tauri::command]
-pub async fn password_hint(app: AppHandle, state: State<'_, AppState>) -> CmdResult<Option<String>> {
+pub async fn password_hint(
+    app: AppHandle,
+    state: State<'_, AppState>,
+) -> CmdResult<Option<String>> {
     state.call(&app, |c| c.password_hint()).await
 }
 
@@ -80,13 +92,22 @@ pub async fn change_password(
 
 /// 生成恢复码（只显示这一次，§3.3.1）。
 #[tauri::command]
-pub async fn enable_recovery_code(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>) -> CmdResult<String> {
+pub async fn enable_recovery_code(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+) -> CmdResult<String> {
     let ch = channel(&window)?;
     state.call(&app, move |c| c.enable_recovery_code(ch)).await
 }
 
 #[tauri::command]
-pub async fn set_pin(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>, pin: Option<String>) -> CmdResult<()> {
+pub async fn set_pin(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+    pin: Option<String>,
+) -> CmdResult<()> {
     let ch = channel(&window)?;
     let mut p = pin;
     state

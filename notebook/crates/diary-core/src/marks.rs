@@ -65,7 +65,10 @@ pub fn set_rest_mark(conn: &Connection, day: NaiveDate, now_ms: i64) -> Result<(
 }
 
 pub fn clear_rest_mark(conn: &Connection, day: NaiveDate) -> Result<()> {
-    conn.execute("DELETE FROM day_marks WHERE entry_date = ?1", [fmt_day(day)])?;
+    conn.execute(
+        "DELETE FROM day_marks WHERE entry_date = ?1",
+        [fmt_day(day)],
+    )?;
     Ok(())
 }
 
@@ -79,7 +82,13 @@ pub fn fired_slots(conn: &Connection, day: NaiveDate) -> Result<Vec<Slot>> {
 }
 
 /// 写入或覆盖一条提醒日志。
-pub fn log(conn: &Connection, day: NaiveDate, slot: Slot, at_ms: i64, outcome: Outcome) -> Result<()> {
+pub fn log(
+    conn: &Connection,
+    day: NaiveDate,
+    slot: Slot,
+    at_ms: i64,
+    outcome: Outcome,
+) -> Result<()> {
     conn.execute(
         "INSERT INTO reminder_log (day, slot, fired_at, outcome) VALUES (?1, ?2, ?3, ?4)
          ON CONFLICT(day, slot) DO UPDATE SET outcome = excluded.outcome",
@@ -129,13 +138,18 @@ pub fn day_response(conn: &Connection, day: NaiveDate) -> Result<DayResponse> {
     let outcomes = stmt
         .query_map([fmt_day(day)], |r| r.get::<_, String>(0))?
         .collect::<rusqlite::Result<Vec<_>>>()?;
-    let reminded = outcomes
-        .iter()
-        .any(|o| matches!(o.as_str(), "shown" | "dismissed" | "muted" | "made_up" | "rest"));
+    let reminded = outcomes.iter().any(|o| {
+        matches!(
+            o.as_str(),
+            "shown" | "dismissed" | "muted" | "made_up" | "rest"
+        )
+    });
     if !reminded {
         return Ok(DayResponse::NotReminded);
     }
-    let responded = outcomes.iter().any(|o| matches!(o.as_str(), "made_up" | "rest"))
+    let responded = outcomes
+        .iter()
+        .any(|o| matches!(o.as_str(), "made_up" | "rest"))
         || entries::has_entry(conn, day)?
         || has_rest_mark(conn, day)?;
     Ok(if responded {

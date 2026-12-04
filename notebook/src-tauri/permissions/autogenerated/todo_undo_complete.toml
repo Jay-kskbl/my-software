@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-todo-undo-complete"
+description = "Enables the todo_undo_complete command without any pre-configured scope."
+commands.allow = ["todo_undo_complete"]
+
+[[permission]]
+identifier = "deny-todo-undo-complete"
+description = "Denies the todo_undo_complete command without any pre-configured scope."
+commands.deny = ["todo_undo_complete"]

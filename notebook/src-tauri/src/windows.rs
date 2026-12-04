@@ -8,7 +8,12 @@
 
 use crate::platform;
 use crate::state::{AppState, ReminderPayload};
+use std::sync::Mutex;
 use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder};
+
+/// 串行化提醒窗口的创建与关闭，防止心跳线程与效果分发线程并发创建重复的 `reminder` 窗口
+/// 导致旧窗口被覆盖为孤儿窗口并触发 `failed to acquire webview reference`（BUG-008）。
+static REMINDER_LOCK: Mutex<()> = Mutex::new(());
 
 pub const MAIN: &str = "main";
 pub const QUICK: &str = "quick";
@@ -33,12 +38,31 @@ fn bottom_right(app: &AppHandle, w: f64, h: f64) -> Option<(f64, f64)> {
     let m = app.primary_monitor().ok().flatten()?;
     let s = m.scale_factor();
     let (mx, my) = (f64::from(m.position().x) / s, f64::from(m.position().y) / s);
-    let (mw, mh) = (f64::from(m.size().width) / s, f64::from(m.size().height) / s);
+    let (mw, mh) = (
+        f64::from(m.size().width) / s,
+        f64::from(m.size().height) / s,
+    );
     Some((mx + mw - w - EDGE, my + mh - h - EDGE - TASKBAR_ALLOWANCE))
 }
 
+fn core_ready(app: &AppHandle) -> bool {
+    let state = app.state::<AppState>();
+    let Some(db) = state.db() else {
+        return false;
+    };
+    db.call(|c| Ok(c.status() == diary_core::service::CoreStatus::Ready))
+        .unwrap_or(false)
+}
+
 /// 全局快捷键 / 托盘：呼出或隐藏悬浮输入条。
+/// 首次设置完成前或待恢复访问时悬浮窗不可用（plan §3.3.1），转而打开主窗口引导。
 pub fn toggle_quick(app: &AppHandle) -> tauri::Result<()> {
+    if !core_ready(app) {
+        if let Some(w) = app.get_webview_window(QUICK) {
+            let _ = w.close();
+        }
+        return show_main(app, None);
+    }
     if let Some(w) = app.get_webview_window(QUICK) {
         if w.is_visible()? {
             // 只是隐藏，输入框里的字原样保留；草稿另有 400 ms 防抖落盘
@@ -50,15 +74,21 @@ pub fn toggle_quick(app: &AppHandle) -> tauri::Result<()> {
         }
         return Ok(());
     }
-    let mut b = WebviewWindowBuilder::new(app, QUICK, WebviewUrl::App("windows/quick/index.html".into()))
-        .title("My Diary · 记一条")
-        .inner_size(QUICK_W, QUICK_H)
-        .decorations(false)
-        .shadow(false)
-        .always_on_top(true)
-        .skip_taskbar(true)
-        .resizable(false)
-        .focused(true);
+    let protect = content_protection_on(app);
+    let mut b = WebviewWindowBuilder::new(
+        app,
+        QUICK,
+        WebviewUrl::App("windows/quick/index.html".into()),
+    )
+    .title("My Diary · 记一条")
+    .inner_size(QUICK_W, QUICK_H)
+    .decorations(false)
+    .shadow(false)
+    .always_on_top(true)
+    .skip_taskbar(true)
+    .resizable(false)
+    .focused(true)
+    .content_protected(protect);
     if let Some((x, y)) = bottom_right(app, QUICK_W, QUICK_H) {
         b = b.position(x, y);
     }
@@ -69,14 +99,21 @@ pub fn toggle_quick(app: &AppHandle) -> tauri::Result<()> {
 }
 
 fn content_protection_on(app: &AppHandle) -> bool {
-    app.state::<AppState>()
-        .db
-        .call(|c| {
-            Ok(diary_core::config::setting_get(c.store().conn(), "content_protected")?
-                .map(|v| v != "0")
-                .unwrap_or(true))
-        })
+    let state = app.state::<AppState>();
+    let Some(db) = state.db() else {
+        return true;
+    };
+    db.call(|c| Ok(c.config().content_protected))
         .unwrap_or(true)
+}
+
+/// 把「录屏时隐藏」开关实时应用到当前已打开的所有窗口（main / quick / reminder）。
+pub fn apply_content_protection(app: &AppHandle, protect: bool) {
+    for label in [MAIN, QUICK, REMINDER] {
+        if let Some(w) = app.get_webview_window(label) {
+            let _ = w.set_content_protected(protect);
+        }
+    }
 }
 
 /// 打开（或前置）主窗口；`route` 为要跳转的页面（如 `todos`、`todos/<id>`）。
@@ -90,8 +127,7 @@ pub fn show_main(app: &AppHandle, route: Option<String>) -> tauri::Result<()> {
         }
         return Ok(());
     }
-    *app
-        .state::<AppState>()
+    *app.state::<AppState>()
         .main_route
         .lock()
         .unwrap_or_else(|e| e.into_inner()) = route;
@@ -109,6 +145,7 @@ pub fn show_main(app: &AppHandle, route: Option<String>) -> tauri::Result<()> {
 
 /// 有排队的提醒卡时弹出提醒窗口（勿扰 / 全屏时延后到下一次心跳）。
 pub fn pump_reminders(app: &AppHandle) {
+    let _guard = REMINDER_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let empty = app
         .state::<AppState>()
         .reminders
@@ -131,15 +168,21 @@ pub fn pump_reminders(app: &AppHandle) {
         return;
     }
     // 非激活弹出：直接以可见、不获取焦点的方式创建，避免 show() 激活窗口
-    let mut b = WebviewWindowBuilder::new(app, REMINDER, WebviewUrl::App("windows/reminder/index.html".into()))
-        .title("My Diary · 提醒")
-        .inner_size(REMINDER_W, REMINDER_H)
-        .decorations(false)
-        .shadow(false)
-        .always_on_top(true)
-        .skip_taskbar(true)
-        .resizable(false)
-        .focused(false);
+    let protect = content_protection_on(app);
+    let mut b = WebviewWindowBuilder::new(
+        app,
+        REMINDER,
+        WebviewUrl::App("windows/reminder/index.html".into()),
+    )
+    .title("My Diary · 提醒")
+    .inner_size(REMINDER_W, REMINDER_H)
+    .decorations(false)
+    .shadow(false)
+    .always_on_top(true)
+    .skip_taskbar(true)
+    .resizable(false)
+    .focused(false)
+    .content_protected(protect);
     if let Some((x, y)) = bottom_right(app, REMINDER_W, REMINDER_H) {
         b = b.position(x, y);
     }
@@ -162,6 +205,7 @@ pub fn current_reminder(app: &AppHandle) -> Option<ReminderPayload> {
 
 /// 一张卡处理完：出队；没有剩余就关闭提醒窗口，否则让它换下一张。
 pub fn reminder_done(app: &AppHandle, kind: &str) {
+    let _guard = REMINDER_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let remaining = {
         let state = app.state::<AppState>();
         let mut q = state.reminders.lock().unwrap_or_else(|e| e.into_inner());
@@ -179,5 +223,21 @@ pub fn reminder_done(app: &AppHandle, kind: &str) {
         }
     } else {
         let _ = app.emit_to(REMINDER, EV_REMINDER, ());
+    }
+}
+
+/// 提醒窗口彻底销毁后，若期间恰好有新提醒入队，立即在后台线程补弹。
+pub fn repump_if_pending(app: &AppHandle) {
+    let has_pending = app
+        .state::<AppState>()
+        .reminders
+        .lock()
+        .map(|q| !q.is_empty())
+        .unwrap_or(false);
+    if has_pending {
+        let handle = app.clone();
+        let _ = std::thread::Builder::new()
+            .name("diary-reminder".into())
+            .spawn(move || pump_reminders(&handle));
     }
 }

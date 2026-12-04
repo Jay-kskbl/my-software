@@ -1,0 +1,34 @@
+[2026-12-04T01:33:46.536Z] === E-INS-03: 7个emoji口令长度校验 ===
+[2026-12-04T01:33:54.627Z] RESULT E-INS-03: 通过 | 7个emoji强度=太短(true), 拦截口令至少8位(true)
+[2026-12-04T01:33:54.887Z] === E-SL-11: 设置页录屏保护开关 + 实时窗口属性切换 ===
+[2026-12-04T01:33:58.248Z] RESULT E-SL-11: 通过 | 主窗affinity: 默认=0x11, 关=0x0, 重开=0x11
+[2026-12-04T01:33:58.248Z] === E-TO-03: 待办行内编辑 Enter/Esc/失焦 ===
+[2026-12-04T01:33:59.516Z] RESULT E-TO-03: 通过 | Enter保存+Esc放弃+失焦保存=true
+[2026-12-04T01:33:59.516Z] === E-SC-04: 待办单行 AAD 篡改隔离 ===
+[2026-12-04T01:34:07.344Z] RESULT E-SC-04: 通过 | 单行隔离=true, 还原恢复=true
+[2026-12-04T01:34:07.344Z] === E-BK-05: 高版本库界面提示与退出 ===
+[2026-12-04T01:34:09.807Z] RESULT E-BK-05: 通过 | 弹窗提示=true, 点退出进程结束=true, DB=integrity_check: ok,user_version: 2,done
+
+SUMMARY:
+{
+  "E-INS-03": {
+    "status": "通过",
+    "detail": "7个emoji强度=太短(true), 拦截口令至少8位(true)"
+  },
+  "E-SL-11": {
+    "status": "通过",
+    "detail": "主窗affinity: 默认=0x11, 关=0x0, 重开=0x11"
+  },
+  "E-TO-03": {
+    "status": "通过",
+    "detail": "Enter保存+Esc放弃+失焦保存=true"
+  },
+  "E-SC-04": {
+    "status": "通过",
+    "detail": "单行隔离=true, 还原恢复=true"
+  },
+  "E-BK-05": {
+    "status": "通过",
+    "detail": "弹窗提示=true, 点退出进程结束=true, DB=integrity_check: ok,user_version: 2,done"
+  }
+}

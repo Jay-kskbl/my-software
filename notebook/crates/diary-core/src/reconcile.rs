@@ -16,8 +16,11 @@ use crate::drafts::{self, DraftSlot};
 use crate::entries;
 use crate::error::{CoreError, Result};
 use crate::marks::{self, DayResponse};
-use crate::store::{state_get, state_get_i64, state_set, state_set_opt_i64};
-use crate::time::{day_start_local, fmt_day, logical_date, next_day, parse_day, prev_day, Moment, Slot, MS_PER_DAY, MS_PER_HOUR, MS_PER_MINUTE};
+use crate::store::{state_del, state_get, state_get_i64, state_set, state_set_opt_i64};
+use crate::time::{
+    day_start_local, fmt_day, logical_date, next_day, parse_day, prev_day, Moment, Slot,
+    MS_PER_DAY, MS_PER_HOUR, MS_PER_MINUTE,
+};
 use crate::todos::repo as todo_repo;
 use chrono::{NaiveDate, NaiveDateTime};
 use rusqlite::Connection;
@@ -42,6 +45,8 @@ const K_CLOCK_PENDING: &str = "clock_check_pending";
 const K_LEVEL: &str = "reminder_level";
 const K_STREAK: &str = "reminder_streak";
 const K_LAST_PURGE: &str = "last_purge";
+/// 用户把日界线改到晚于当前时刻时记录的开放日：用于区分「刚调了日界线」与「系统时钟回拨」。
+const K_ROLLOVER_HOLD: &str = "rollover_hold_day";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -90,13 +95,16 @@ pub struct EngineState {
     pub reminder_level: u8,
     pub reminder_streak: u32,
     pub last_purge_ms: Option<i64>,
+    pub rollover_hold_day: Option<NaiveDate>,
 }
 
 impl EngineState {
     /// 读取；尚未首次设置时返回 `None`。
     pub fn load(conn: &Connection) -> Result<Option<EngineState>> {
         let open_day = match state_get(conn, K_OPEN_DAY)? {
-            Some(s) => parse_day(&s).ok_or_else(|| CoreError::Format(format!("open_day 格式错误：{s}")))?,
+            Some(s) => {
+                parse_day(&s).ok_or_else(|| CoreError::Format(format!("open_day 格式错误：{s}")))?
+            }
             None => return Ok(None),
         };
         let first_run_date = state_get(conn, K_FIRST_RUN)?
@@ -107,9 +115,14 @@ impl EngineState {
             first_run_date,
             last_tick_ms: state_get_i64(conn, K_LAST_TICK)?,
             clock_check_pending: state_get_i64(conn, K_CLOCK_PENDING)?,
-            reminder_level: state_get_i64(conn, K_LEVEL)?.map(|v| v.clamp(0, 2) as u8).unwrap_or(0),
-            reminder_streak: state_get_i64(conn, K_STREAK)?.map(|v| v.max(0) as u32).unwrap_or(0),
+            reminder_level: state_get_i64(conn, K_LEVEL)?
+                .map(|v| v.clamp(0, 2) as u8)
+                .unwrap_or(0),
+            reminder_streak: state_get_i64(conn, K_STREAK)?
+                .map(|v| v.max(0) as u32)
+                .unwrap_or(0),
             last_purge_ms: state_get_i64(conn, K_LAST_PURGE)?,
+            rollover_hold_day: state_get(conn, K_ROLLOVER_HOLD)?.and_then(|s| parse_day(&s)),
         }))
     }
 
@@ -121,6 +134,10 @@ impl EngineState {
         state_set(conn, K_LEVEL, &self.reminder_level.to_string())?;
         state_set(conn, K_STREAK, &self.reminder_streak.to_string())?;
         state_set_opt_i64(conn, K_LAST_PURGE, self.last_purge_ms)?;
+        match self.rollover_hold_day {
+            Some(d) => state_set(conn, K_ROLLOVER_HOLD, &fmt_day(d))?,
+            None => state_del(conn, K_ROLLOVER_HOLD)?,
+        }
         Ok(())
     }
 
@@ -135,9 +152,18 @@ impl EngineState {
             reminder_level: 0,
             reminder_streak: 0,
             last_purge_ms: Some(now.epoch_ms),
+            rollover_hold_day: None,
         };
         st.save(conn)?;
         Ok(st)
+    }
+
+    /// 当前是否正处于「刚调晚了日界线、等待新日界线到来」的过渡期（而非时钟回拨）。
+    pub fn is_rollover_waiting(&self, now: Moment, cfg: &EngineConfig) -> bool {
+        let logical = logical_date(now.local, cfg.day_rollover_hour);
+        logical < self.open_day
+            && self.rollover_hold_day == Some(self.open_day)
+            && now.local.date() == self.open_day
     }
 }
 
@@ -146,7 +172,12 @@ pub fn seal_boundary_ms(open_day: NaiveDate, now: Moment, cfg: &EngineConfig) ->
     now.epoch_of(day_start_local(next_day(open_day), cfg.day_rollover_hour))
 }
 
-pub fn reconcile(conn: &Connection, now: Moment, why: Trigger, cfg: &EngineConfig) -> Result<Vec<Effect>> {
+pub fn reconcile(
+    conn: &Connection,
+    now: Moment,
+    why: Trigger,
+    cfg: &EngineConfig,
+) -> Result<Vec<Effect>> {
     let mut st = EngineState::load(conn)?.ok_or(CoreError::NotInitialized)?;
     let mut fx = Vec::new();
 
@@ -176,6 +207,9 @@ pub fn reconcile(conn: &Connection, now: Moment, why: Trigger, cfg: &EngineConfi
             return Ok(fx);
         }
     }
+    if logical >= st.open_day {
+        st.rollover_hold_day = None;
+    }
     if logical > st.open_day {
         match deferral_until(conn, &st, now, cfg)? {
             Some(until_ms) => fx.push(Effect::SealDeferred {
@@ -184,7 +218,8 @@ pub fn reconcile(conn: &Connection, now: Moment, why: Trigger, cfg: &EngineConfi
             }),
             None => advance(conn, &mut st, logical, &mut fx)?,
         }
-    } else if logical < st.open_day {
+    } else if logical < st.open_day && !st.is_rollover_waiting(now, cfg) {
+        st.rollover_hold_day = None;
         fx.push(Effect::ClockBehind {
             open_day: st.open_day,
             days: (st.open_day - logical).num_days(),
@@ -197,7 +232,10 @@ pub fn reconcile(conn: &Connection, now: Moment, why: Trigger, cfg: &EngineConfi
         if y >= st.first_run_date {
             if let Some(slot) = latest_due_slot(&st, now.local, cfg) {
                 let fired = marks::fired_slots(conn, y)?;
-                if !fired.contains(&slot) && !entries::has_entry(conn, y)? && !marks::has_rest_mark(conn, y)? {
+                if !fired.contains(&slot)
+                    && !entries::has_entry(conn, y)?
+                    && !marks::has_rest_mark(conn, y)?
+                {
                     marks::record_fired(conn, y, slot, now.epoch_ms)?;
                     fx.push(Effect::Remind { day: y, slot });
                 }
@@ -225,7 +263,10 @@ pub fn reconcile(conn: &Connection, now: Moment, why: Trigger, cfg: &EngineConfi
         let t = todo_repo::purge_deleted_before(conn, cutoff)?;
         st.last_purge_ms = Some(now.epoch_ms);
         if e + t > 0 {
-            fx.push(Effect::TrashPurged { entries: e, todos: t });
+            fx.push(Effect::TrashPurged {
+                entries: e,
+                todos: t,
+            });
         }
     }
 
@@ -246,7 +287,12 @@ pub fn force_advance(conn: &Connection, now: Moment, cfg: &EngineConfig) -> Resu
 }
 
 /// 「重置日期基准」（§3.1.3 第 6 条）：只允许往回调到不晚于当前逻辑日，且不存在晚于新基准的记录。
-pub fn rebase_open_day(conn: &Connection, new_day: NaiveDate, now: Moment, cfg: &EngineConfig) -> Result<()> {
+pub fn rebase_open_day(
+    conn: &Connection,
+    new_day: NaiveDate,
+    now: Moment,
+    cfg: &EngineConfig,
+) -> Result<()> {
     let mut st = EngineState::load(conn)?.ok_or(CoreError::NotInitialized)?;
     let logical = logical_date(now.local, cfg.day_rollover_hour);
     if new_day > logical {
@@ -258,9 +304,24 @@ pub fn rebase_open_day(conn: &Connection, new_day: NaiveDate, now: Moment, cfg: 
     }
     st.open_day = new_day;
     st.clock_check_pending = None;
+    st.rollover_hold_day = None;
     st.last_tick_ms = Some(now.epoch_ms);
     if st.first_run_date > new_day {
         st.first_run_date = new_day;
+    }
+    st.save(conn)
+}
+
+/// 修改日界线后调用：若调晚日界线导致当前时刻暂时落回逻辑前一天，标记过渡状态避免误报时钟回拨。
+pub fn mark_rollover_hold(conn: &Connection, now: Moment, cfg: &EngineConfig) -> Result<()> {
+    let Some(mut st) = EngineState::load(conn)? else {
+        return Ok(());
+    };
+    let logical = logical_date(now.local, cfg.day_rollover_hour);
+    if logical < st.open_day && now.local.date() == st.open_day {
+        st.rollover_hold_day = Some(st.open_day);
+    } else if logical >= st.open_day {
+        st.rollover_hold_day = None;
     }
     st.save(conn)
 }
@@ -275,7 +336,12 @@ pub fn reset_reminder_level(conn: &Connection) -> Result<bool> {
     Ok(changed)
 }
 
-fn advance(conn: &Connection, st: &mut EngineState, to: NaiveDate, fx: &mut Vec<Effect>) -> Result<()> {
+fn advance(
+    conn: &Connection,
+    st: &mut EngineState,
+    to: NaiveDate,
+    fx: &mut Vec<Effect>,
+) -> Result<()> {
     let previous = st.open_day;
     // 被推出提醒窗口的那个「昨天」= previous − 1；据它的结局更新降频（§3.4.3）。
     update_streak(conn, st, prev_day(previous), fx)?;
@@ -299,7 +365,12 @@ fn level_for_streak(streak: u32) -> u8 {
     }
 }
 
-fn update_streak(conn: &Connection, st: &mut EngineState, day: NaiveDate, fx: &mut Vec<Effect>) -> Result<()> {
+fn update_streak(
+    conn: &Connection,
+    st: &mut EngineState,
+    day: NaiveDate,
+    fx: &mut Vec<Effect>,
+) -> Result<()> {
     let before = st.reminder_level;
     match marks::day_response(conn, day)? {
         DayResponse::NotReminded => return Ok(()),
@@ -333,12 +404,16 @@ fn latest_due_slot(st: &EngineState, now_local: NaiveDateTime, cfg: &EngineConfi
     Slot::ALL
         .into_iter()
         .filter(|s| level_allows(st.reminder_level, *s))
-        .filter(|s| now_local >= st.open_day.and_time(cfg.time_of(*s)))
-        .last()
+        .rfind(|s| now_local >= st.open_day.and_time(cfg.time_of(*s)))
 }
 
 /// 若存在「跨越日界线且最近 10 分钟内有输入」的草稿，返回延后到的时刻（§3.1.3 第 3 条）。
-fn deferral_until(conn: &Connection, st: &EngineState, now: Moment, cfg: &EngineConfig) -> Result<Option<i64>> {
+fn deferral_until(
+    conn: &Connection,
+    st: &EngineState,
+    now: Moment,
+    cfg: &EngineConfig,
+) -> Result<Option<i64>> {
     let boundary_ms = seal_boundary_ms(st.open_day, now, cfg);
     let hard_until = boundary_ms + DEFER_MAX_MS;
     if now.epoch_ms >= hard_until {
@@ -417,7 +492,9 @@ mod tests {
         }
         /// 在 `today` 这一天：12:00 弹、20:00 弹（都不理会），然后过到第二天。
         fn ignore_whole_day(&self, today: &str) {
-            assert_eq!(Self::reminds(&self.run(&format!("{today} 12:01"), Trigger::Heartbeat)).len() <= 1, true);
+            assert!(
+                Self::reminds(&self.run(&format!("{today} 12:01"), Trigger::Heartbeat)).len() <= 1
+            );
             self.run(&format!("{today} 20:01"), Trigger::Heartbeat);
             self.run(&format!("{today} 23:59"), Trigger::Heartbeat);
         }
@@ -472,8 +549,22 @@ mod tests {
     fn deferral_ends_after_idle_or_two_hours() {
         let e = env("2026-12-01 09:00");
         let c = e.store.conn();
-        drafts::save(c, &e.key, DraftSlot::Main, "写", Moment::at_local(dt("2026-12-01 23:50")).epoch_ms).unwrap();
-        drafts::save(c, &e.key, DraftSlot::Main, "写写", Moment::at_local(dt("2026-12-02 00:05")).epoch_ms).unwrap();
+        drafts::save(
+            c,
+            &e.key,
+            DraftSlot::Main,
+            "写",
+            Moment::at_local(dt("2026-12-01 23:50")).epoch_ms,
+        )
+        .unwrap();
+        drafts::save(
+            c,
+            &e.key,
+            DraftSlot::Main,
+            "写写",
+            Moment::at_local(dt("2026-12-02 00:05")).epoch_ms,
+        )
+        .unwrap();
         e.run("2026-12-02 00:10", Trigger::Heartbeat);
         assert_eq!(e.st().open_day, day("2026-12-01"));
         // 空闲满 10 分钟
@@ -482,9 +573,23 @@ mod tests {
 
         let e = env("2026-12-01 09:00");
         let c = e.store.conn();
-        drafts::save(c, &e.key, DraftSlot::Main, "写", Moment::at_local(dt("2026-12-01 23:50")).epoch_ms).unwrap();
+        drafts::save(
+            c,
+            &e.key,
+            DraftSlot::Main,
+            "写",
+            Moment::at_local(dt("2026-12-01 23:50")).epoch_ms,
+        )
+        .unwrap();
         // 一直在输入，但距日界线满 2 小时
-        drafts::save(c, &e.key, DraftSlot::Main, "写写", Moment::at_local(dt("2026-12-02 01:59")).epoch_ms).unwrap();
+        drafts::save(
+            c,
+            &e.key,
+            DraftSlot::Main,
+            "写写",
+            Moment::at_local(dt("2026-12-02 01:59")).epoch_ms,
+        )
+        .unwrap();
         e.run("2026-12-02 01:59:30", Trigger::Heartbeat);
         assert_eq!(e.st().open_day, day("2026-12-01"));
         e.run("2026-12-02 02:00", Trigger::Heartbeat);
@@ -555,7 +660,10 @@ mod tests {
         // AC-04（未补写）
         let e = env("2026-11-30 09:00");
         e.run("2026-12-02 11:59", Trigger::Startup);
-        assert_eq!(Env::reminds(&e.run("2026-12-02 12:00", Trigger::Heartbeat)).len(), 1);
+        assert_eq!(
+            Env::reminds(&e.run("2026-12-02 12:00", Trigger::Heartbeat)).len(),
+            1
+        );
         assert!(Env::reminds(&e.run("2026-12-02 15:00", Trigger::Heartbeat)).is_empty());
         assert_eq!(
             Env::reminds(&e.run("2026-12-02 20:00", Trigger::Heartbeat)),
@@ -569,7 +677,12 @@ mod tests {
         let e = env("2026-11-30 09:00");
         let fx = e.run("2026-12-02 20:30", Trigger::Startup);
         assert_eq!(Env::reminds(&fx), vec![(day("2026-12-01"), Slot::Evening)]);
-        assert_eq!(marks::fired_slots(e.store.conn(), day("2026-12-01")).unwrap().len(), 2);
+        assert_eq!(
+            marks::fired_slots(e.store.conn(), day("2026-12-01"))
+                .unwrap()
+                .len(),
+            2
+        );
     }
 
     #[test]
@@ -601,7 +714,10 @@ mod tests {
         e.run("2026-11-30 00:00", Trigger::Heartbeat);
         assert_eq!(e.st().reminder_level, 1);
         assert!(Env::reminds(&e.run("2026-11-30 12:00", Trigger::Heartbeat)).is_empty());
-        assert_eq!(Env::reminds(&e.run("2026-11-30 20:00", Trigger::Heartbeat)).len(), 1);
+        assert_eq!(
+            Env::reminds(&e.run("2026-11-30 20:00", Trigger::Heartbeat)).len(),
+            1
+        );
         e.run("2026-11-30 23:59", Trigger::Heartbeat);
         for d in ["2026-12-01", "2026-12-02"] {
             e.ignore_whole_day(d);
@@ -634,14 +750,19 @@ mod tests {
         let e = env("2026-12-01 09:00");
         let c = e.store.conn();
         let now = Moment::at_local(dt("2026-12-01 09:00"));
-        for (t, at) in [("交水费", "2026-12-01 10:00"), ("取快递", "2026-12-01 11:00")] {
+        for (t, at) in [
+            ("交水费", "2026-12-01 10:00"),
+            ("取快递", "2026-12-01 11:00"),
+        ] {
             repo::create(
                 c,
                 &e.key,
                 NewTodo {
                     text: t.into(),
                     priority: Priority::Normal,
-                    due: Some(Due::At { at_ms: Moment::at_local(dt(at)).epoch_ms }),
+                    due: Some(Due::At {
+                        at_ms: Moment::at_local(dt(at)).epoch_ms,
+                    }),
                     remind_offset: Some(0),
                     repeat: None,
                     is_private: false,

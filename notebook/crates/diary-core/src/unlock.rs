@@ -70,30 +70,35 @@ pub fn record_failure(conn: &Connection, now_ms: i64) -> Result<Gate> {
 
 /// 解锁成功：清零退避，返回自上次成功以来的失败时刻（用于「有人试过解锁」提示）。
 pub fn record_success(conn: &Connection, now_ms: i64) -> Result<Vec<i64>> {
-    let last_ok: Option<i64> = conn.query_row("SELECT MAX(ts) FROM unlock_log WHERE ok = 1", [], |r| r.get(0))?;
-    let mut stmt = conn.prepare("SELECT ts FROM unlock_log WHERE ok = 0 AND ts > ?1 ORDER BY ts")?;
+    let last_ok: Option<i64> =
+        conn.query_row("SELECT MAX(ts) FROM unlock_log WHERE ok = 1", [], |r| {
+            r.get(0)
+        })?;
+    let mut stmt =
+        conn.prepare("SELECT ts FROM unlock_log WHERE ok = 0 AND ts > ?1 ORDER BY ts")?;
     let failures = stmt
         .query_map([last_ok.unwrap_or(i64::MIN)], |r| r.get::<_, i64>(0))?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     conn.execute("INSERT INTO unlock_log (ts, ok) VALUES (?1, 1)", [now_ms])?;
-    conn.execute("DELETE FROM unlock_log WHERE ts < ?1", params![now_ms - LOG_KEEP_MS])?;
+    conn.execute(
+        "DELETE FROM unlock_log WHERE ts < ?1",
+        params![now_ms - LOG_KEEP_MS],
+    )?;
     state_set(conn, K_FAILS, "0")?;
     state_set_opt_i64(conn, K_UNTIL, None)?;
     Ok(failures)
 }
 
 /// 进程级锁状态，所有窗口共享；私密待办与往日共用这一把锁（§3.3.2、D11）。
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]
 #[serde(tag = "state", rename_all = "snake_case")]
 pub enum Access {
+    #[default]
     Locked,
-    Unlocked { since_ms: i64, last_active_ms: i64 },
-}
-
-impl Default for Access {
-    fn default() -> Self {
-        Access::Locked
-    }
+    Unlocked {
+        since_ms: i64,
+        last_active_ms: i64,
+    },
 }
 
 impl Access {
@@ -119,7 +124,9 @@ impl Access {
     pub fn idle_expired(&self, now_ms: i64, minutes: u32) -> bool {
         match self {
             Access::Locked => false,
-            Access::Unlocked { last_active_ms, .. } => now_ms - *last_active_ms >= i64::from(minutes) * MS_PER_MINUTE,
+            Access::Unlocked { last_active_ms, .. } => {
+                now_ms - *last_active_ms >= i64::from(minutes) * MS_PER_MINUTE
+            }
         }
     }
 
@@ -127,7 +134,9 @@ impl Access {
     pub fn lock_at(&self, minutes: u32) -> Option<i64> {
         match self {
             Access::Locked => None,
-            Access::Unlocked { last_active_ms, .. } => Some(*last_active_ms + i64::from(minutes) * MS_PER_MINUTE),
+            Access::Unlocked { last_active_ms, .. } => {
+                Some(*last_active_ms + i64::from(minutes) * MS_PER_MINUTE)
+            }
         }
     }
 }
@@ -154,9 +163,15 @@ mod tests {
         let s = Store::open_in_memory().unwrap();
         let c = s.conn();
         assert_eq!(gate(c, 0).unwrap(), Gate::Open { remaining: 3 });
-        assert_eq!(record_failure(c, 1000).unwrap(), Gate::Open { remaining: 2 });
+        assert_eq!(
+            record_failure(c, 1000).unwrap(),
+            Gate::Open { remaining: 2 }
+        );
         record_failure(c, 2000).unwrap();
-        assert_eq!(record_failure(c, 3000).unwrap(), Gate::Wait { until_ms: 33_000 });
+        assert_eq!(
+            record_failure(c, 3000).unwrap(),
+            Gate::Wait { until_ms: 33_000 }
+        );
         assert_eq!(gate(c, 10_000).unwrap(), Gate::Wait { until_ms: 33_000 });
         assert_eq!(gate(c, 33_000).unwrap(), Gate::Open { remaining: 3 });
         let fails = record_success(c, 40_000).unwrap();

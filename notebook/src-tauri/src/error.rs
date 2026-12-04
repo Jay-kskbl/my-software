@@ -3,7 +3,7 @@
 use diary_core::CoreError;
 use serde::Serialize;
 
-#[derive(Debug, Serialize)]
+#[derive(Clone, Debug, Serialize)]
 pub struct CmdError {
     pub code: String,
     pub message: String,

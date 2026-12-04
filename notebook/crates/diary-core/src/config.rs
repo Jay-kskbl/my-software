@@ -17,6 +17,11 @@ pub const KEY_TODO_REMINDERS_ON: &str = "todo_reminders_on";
 pub const KEY_TODO_DEFAULT_TIME: &str = "todo_default_remind_time";
 pub const KEY_TRASH_DAYS: &str = "trash_retention_days";
 pub const KEY_AUTO_LOCK: &str = "auto_lock_minutes";
+pub const KEY_CONTENT_PROTECTED: &str = "content_protected";
+
+fn default_true() -> bool {
+    true
+}
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EngineConfig {
@@ -34,6 +39,9 @@ pub struct EngineConfig {
     pub trash_retention_days: u32,
     /// 闲置自动落锁分钟数（§3.3.2，默认 15）。
     pub auto_lock_minutes: u32,
+    /// 录屏 / 截屏时隐藏窗口内容（§3.3.5，默认开）。
+    #[serde(default = "default_true")]
+    pub content_protected: bool,
 }
 
 impl Default for EngineConfig {
@@ -47,6 +55,7 @@ impl Default for EngineConfig {
             todo_default_remind_time: NaiveTime::from_hms_opt(9, 0, 0).unwrap_or_else(midnight),
             trash_retention_days: 30,
             auto_lock_minutes: 15,
+            content_protected: true,
         }
     }
 }
@@ -76,7 +85,9 @@ impl EngineConfig {
             return Err(CoreError::Invalid("回收站保留期应在 1–365 天".into()));
         }
         if !(1..=24 * 60).contains(&self.auto_lock_minutes) {
-            return Err(CoreError::Invalid("自动落锁时长应在 1 分钟到 24 小时".into()));
+            return Err(CoreError::Invalid(
+                "自动落锁时长应在 1 分钟到 24 小时".into(),
+            ));
         }
         Ok(())
     }
@@ -90,9 +101,15 @@ impl EngineConfig {
                 .and_then(|v| v.parse::<u8>().ok())
                 .filter(|h| *h <= 6)
                 .unwrap_or(d.day_rollover_hour),
-            reminders_on: get(KEY_REMINDERS_ON)?.map(|v| v == "1").unwrap_or(d.reminders_on),
-            noon_time: get(KEY_NOON)?.and_then(|v| parse_hm(&v)).unwrap_or(d.noon_time),
-            evening_time: get(KEY_EVENING)?.and_then(|v| parse_hm(&v)).unwrap_or(d.evening_time),
+            reminders_on: get(KEY_REMINDERS_ON)?
+                .map(|v| v == "1")
+                .unwrap_or(d.reminders_on),
+            noon_time: get(KEY_NOON)?
+                .and_then(|v| parse_hm(&v))
+                .unwrap_or(d.noon_time),
+            evening_time: get(KEY_EVENING)?
+                .and_then(|v| parse_hm(&v))
+                .unwrap_or(d.evening_time),
             todo_reminders_on: get(KEY_TODO_REMINDERS_ON)?
                 .map(|v| v == "1")
                 .unwrap_or(d.todo_reminders_on),
@@ -105,6 +122,9 @@ impl EngineConfig {
             auto_lock_minutes: get(KEY_AUTO_LOCK)?
                 .and_then(|v| v.parse().ok())
                 .unwrap_or(d.auto_lock_minutes),
+            content_protected: get(KEY_CONTENT_PROTECTED)?
+                .map(|v| v != "0")
+                .unwrap_or(d.content_protected),
         };
         Ok(cfg)
     }
@@ -112,7 +132,7 @@ impl EngineConfig {
     pub fn save(&self, conn: &Connection) -> Result<()> {
         self.validate()?;
         let b = |v: bool| String::from(if v { "1" } else { "0" });
-        let pairs: [(&str, String); 8] = [
+        let pairs: [(&str, String); 9] = [
             (KEY_ROLLOVER, self.day_rollover_hour.to_string()),
             (KEY_REMINDERS_ON, b(self.reminders_on)),
             (KEY_NOON, fmt_hm(self.noon_time)),
@@ -121,6 +141,7 @@ impl EngineConfig {
             (KEY_TODO_DEFAULT_TIME, fmt_hm(self.todo_default_remind_time)),
             (KEY_TRASH_DAYS, self.trash_retention_days.to_string()),
             (KEY_AUTO_LOCK, self.auto_lock_minutes.to_string()),
+            (KEY_CONTENT_PROTECTED, b(self.content_protected)),
         ];
         for (k, v) in pairs.iter() {
             setting_set(conn, k, v)?;
@@ -131,7 +152,9 @@ impl EngineConfig {
 
 pub fn setting_get(conn: &Connection, key: &str) -> Result<Option<String>> {
     Ok(conn
-        .query_row("SELECT value FROM settings WHERE key = ?1", [key], |r| r.get(0))
+        .query_row("SELECT value FROM settings WHERE key = ?1", [key], |r| {
+            r.get(0)
+        })
         .optional()?)
 }
 

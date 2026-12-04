@@ -1,0 +1,9 @@
+﻿my-diary running: False
+--- SC-02(3) post-exit scan ---
+diary.sqlite (114688 bytes): ZQX-H-7341
+diary.sqlite-shm (32768 bytes): 无
+diary.sqlite-wal (494432 bytes): 无
+--- diary_check.py check ---
+integrity_check: ok
+user_version: 1
+done

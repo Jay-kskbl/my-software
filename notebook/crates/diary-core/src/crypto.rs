@@ -78,7 +78,12 @@ pub fn seal(key: &DataKey, plaintext: &[u8], aad: &[u8]) -> Result<Sealed> {
     })
 }
 
-pub fn open(key: &DataKey, nonce: &[u8], ciphertext: &[u8], aad: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
+pub fn open(
+    key: &DataKey,
+    nonce: &[u8],
+    ciphertext: &[u8],
+    aad: &[u8],
+) -> Result<Zeroizing<Vec<u8>>> {
     if nonce.len() != NONCE_LEN {
         return Err(CoreError::Decrypt);
     }
@@ -160,10 +165,16 @@ mod tests {
         let k = DataKey::generate();
         let aad = aad_entry("id-1", "2026-12-01", ENC_VER);
         let s = seal(&k, "今天的草地".as_bytes(), &aad).unwrap();
-        assert_eq!(open_string(&k, &s.nonce, &s.ciphertext, &aad).unwrap(), "今天的草地");
+        assert_eq!(
+            open_string(&k, &s.nonce, &s.ciphertext, &aad).unwrap(),
+            "今天的草地"
+        );
         // 改日期（AAD 变化）即解密失败：AC-20
         let moved = aad_entry("id-1", "2026-11-30", ENC_VER);
-        assert!(matches!(open(&k, &s.nonce, &s.ciphertext, &moved), Err(CoreError::Decrypt)));
+        assert!(matches!(
+            open(&k, &s.nonce, &s.ciphertext, &moved),
+            Err(CoreError::Decrypt)
+        ));
         // 换密钥同样失败
         assert!(open(&DataKey::generate(), &s.nonce, &s.ciphertext, &aad).is_err());
     }

@@ -31,7 +31,9 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
             }
             "lock" => engine::lock_history(app),
             "pause" => {
-                let _ = app.state::<AppState>().call_blocking(app, |c| c.pause_reminders_today());
+                let _ = app
+                    .state::<AppState>()
+                    .call_blocking(app, |c| c.pause_reminders_today());
             }
             "quit" => app.exit(0),
             _ => {}

@@ -1,0 +1,4 @@
+
+thread 'main' (22340) panicked at F:\notebook\tools\rust\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-2.13.0\src\app.rs:1534:11:
+Failed to setup app: error encountered during setup hook: 数据库版本 2 高于本程序支持的 1，请升级程序后再打开
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

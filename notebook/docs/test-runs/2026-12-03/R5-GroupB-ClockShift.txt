@@ -1,0 +1,119 @@
+[2026-12-04T01:22:27.902Z] Environment precheck: isAdmin=true, quns=5
+[2026-12-04T01:22:29.125Z] === SL-01 / HS-02 / SC-06 / SC-03 ===
+[2026-12-04T01:22:52.439Z] RESULT SL-01+HS-02+SC-06+SC-03: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-04T01:22:52.439Z] === SL-02: 关机跨日重启补推进 ===
+[2026-12-04T01:23:16.081Z] RESULT SL-02: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-04T01:23:16.082Z] === SL-03 / SL-05 / SL-06 ===
+[2026-12-10T15:50:10.763Z] RESULT SL-03+SL-05+SL-06: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-10T15:50:10.764Z] === SL-04: 悬浮条跨零点延后封存与归属提示条 ===
+[2026-12-10T15:50:22.039Z] RESULT SL-04: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-10T15:50:22.039Z] === SL-09: 跨零点编辑条目（心跳先封存也不丢字） ===
+[2026-12-10T15:50:22.070Z] RESULT SL-09: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-10T15:50:22.071Z] === SL-07 & SL-08 ===
+[2026-12-10T04:00:22.138Z] RESULT SL-07+SL-08: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-10T04:00:22.139Z] === SL-10: 日界线 04:00 与调晚日界线过渡提示 ===
+[2026-12-09T19:00:22.222Z] RESULT SL-10: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-09T19:00:22.222Z] === TD-06: 回收站 7 天到期自动清理 ===
+[2026-12-09T19:00:45.277Z] RESULT TD-06: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-09T19:00:45.278Z] === RM-01 & RM-02 ===
+[2026-12-10T02:00:15.714Z] RESULT RM-01+RM-02: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-10T02:00:15.716Z] === RM-03: 补记撤销与 11 分钟超时 token 失效 ===
+[2026-12-10T02:00:22.245Z] RESULT RM-03: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-10T02:00:22.245Z] === RM-04: 错过午间、20:30 只弹 1 张晚间卡 ===
+[2026-12-10T02:00:21.982Z] RESULT RM-04: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-10T02:00:21.982Z] === RM-05: 昨天无事可记 & 今天不再提醒（两轮） ===
+[2026-12-10T02:00:45.904Z] RESULT RM-05: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-10T02:00:45.905Z] === RM-06: 午间卡「稍后」+ 自定义晚间时间动态按钮（§5.14 #10） ===
+[2026-12-10T02:01:09.133Z] RESULT RM-06: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-10T02:01:09.135Z] === RM-07: 提醒卡跨过日界线过期作废 ===
+[2026-12-10T02:00:22.156Z] RESULT RM-07: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-10T02:00:22.157Z] === RM-11: 昨日只勾待办未写日记，今日 12:00 漏记提醒照常弹 ===
+[2026-12-10T02:00:22.210Z] RESULT RM-11: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-10T02:00:22.211Z] === RM-08 & RM-09: 三级降频与补记恢复 ===
+[2026-12-10T02:00:22.165Z] RESULT RM-08+RM-09: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-10T02:00:22.166Z] === TO-07 / TO-09 / TO-10 ===
+[2026-12-10T02:00:45.331Z] RESULT TO-07+TO-09+TO-10: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-10T02:00:45.331Z] === TO-13: 待办稍后 3 次上限、第 4 次显示错误、明早动态时间 ===
+[2026-12-10T02:01:08.493Z] RESULT TO-13: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-10T02:01:08.495Z] === TO-14: 日记补记卡与待办卡同点串行（日记优先） ===
+[2026-12-10T02:00:22.052Z] RESULT TO-14: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+
+SUMMARY:
+{
+  "SL-01+HS-02+SC-06+SC-03": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "SL-02": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "SL-03+SL-05+SL-06": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "SL-04": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "SL-09": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "SL-07+SL-08": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "SL-10": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "TD-06": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "RM-01+RM-02": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "RM-03": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "RM-04": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "RM-05": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "RM-06": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "RM-07": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "RM-11": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "RM-08+RM-09": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "TO-07+TO-09+TO-10": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "TO-13": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "TO-14": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  }
+}

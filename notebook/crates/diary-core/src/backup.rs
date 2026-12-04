@@ -58,7 +58,11 @@ fn stats(conn: &Connection, path: &Path) -> Result<BackupInfo> {
         [],
         |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
     )?;
-    let todo_count: i64 = conn.query_row("SELECT COUNT(*) FROM todos WHERE deleted_at IS NULL", [], |r| r.get(0))?;
+    let todo_count: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM todos WHERE deleted_at IS NULL",
+        [],
+        |r| r.get(0),
+    )?;
     let mut stmt = conn.prepare(
         "SELECT DISTINCT CAST(substr(entry_date, 1, 4) AS INTEGER) FROM entries WHERE deleted_at IS NULL ORDER BY 1",
     )?;
@@ -96,7 +100,8 @@ pub fn create_backup(conn: &Connection, dest: &Path) -> Result<BackupInfo> {
 
     let result = (|| -> Result<BackupInfo> {
         let b = Connection::open(&tmp)?;
-        let _mode: String = b.pragma_update_and_check(None, "journal_mode", "DELETE", |r| r.get(0))?;
+        let _mode: String =
+            b.pragma_update_and_check(None, "journal_mode", "DELETE", |r| r.get(0))?;
         if let Some(mut ks) = KeyStore::load(&b)? {
             ks.strip_machine_bound();
             ks.save(&b)?;
@@ -186,7 +191,8 @@ pub fn install_backup(
     fs::rename(&staging, db_path)?;
     let store = Store::open(db_path)?;
     if let Some(p) = protector {
-        let mut ks = KeyStore::load(store.conn())?.ok_or_else(|| CoreError::BadBackup("缺少密钥信封".into()))?;
+        let mut ks = KeyStore::load(store.conn())?
+            .ok_or_else(|| CoreError::BadBackup("缺少密钥信封".into()))?;
         ks.rewrap_protector(&key, p)?;
         ks.save(store.conn())?;
     }
@@ -196,11 +202,11 @@ pub fn install_backup(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::config::EngineConfig;
     use crate::crypto::new_id;
     use crate::entries::Source;
     use crate::testutil::{day, dt, fast_kdf, FakeProtector};
     use crate::todos::model::NewTodo;
-    use crate::config::EngineConfig;
 
     struct TempDir(PathBuf);
     impl TempDir {
@@ -227,7 +233,15 @@ mod tests {
         let (key, mut ks) = KeyStore::create("password-1", None, fast_kdf(), Some(&here)).unwrap();
         ks.set_pin("2468", &here).unwrap();
         ks.save(store.conn()).unwrap();
-        let e = entries::insert(store.conn(), &key, day("2026-11-30"), "往日的一句", Source::Main, 1).unwrap();
+        let e = entries::insert(
+            store.conn(),
+            &key,
+            day("2026-11-30"),
+            "往日的一句",
+            Source::Main,
+            1,
+        )
+        .unwrap();
         let now = Moment::at_local(dt("2026-12-01 10:00"));
         let t = todo_repo::create(
             store.conn(),
@@ -252,16 +266,31 @@ mod tests {
         assert!(bks.wrapped_by_dpapi.is_none() && bks.pin_blob.is_none());
         drop(ro);
         // 口令不对
-        assert!(matches!(inspect_backup(&bak, Secret::Password("nope-nope")), Err(CoreError::BadPassword)));
+        assert!(matches!(
+            inspect_backup(&bak, Secret::Password("nope-nope")),
+            Err(CoreError::BadPassword)
+        ));
 
         // 「新电脑」：仅凭口令恢复
         let db2 = dir.0.join("new-machine.sqlite");
-        let restored = install_backup(&bak, &db2, Secret::Password("password-1"), Some(&there)).unwrap();
+        let restored =
+            install_backup(&bak, &db2, Secret::Password("password-1"), Some(&there)).unwrap();
         let ks2 = KeyStore::load(restored.conn()).unwrap().unwrap();
         let k2 = ks2.unlock_with_protector(&there).unwrap();
-        assert_eq!(entries::get(restored.conn(), &k2, &e.id).unwrap().unwrap().text, "往日的一句");
-        let m = todo_repo::get_meta(restored.conn(), &t.id).unwrap().unwrap();
+        assert_eq!(
+            entries::get(restored.conn(), &k2, &e.id)
+                .unwrap()
+                .unwrap()
+                .text,
+            "往日的一句"
+        );
+        let m = todo_repo::get_meta(restored.conn(), &t.id)
+            .unwrap()
+            .unwrap();
         assert!(m.is_private);
-        assert_eq!(todo_repo::get_text(restored.conn(), &k2, &t.id).unwrap(), "私密计划");
+        assert_eq!(
+            todo_repo::get_text(restored.conn(), &k2, &t.id).unwrap(),
+            "私密计划"
+        );
     }
 }

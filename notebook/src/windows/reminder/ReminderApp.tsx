@@ -6,16 +6,23 @@ import { api, EV_REMINDER, errorText, onEvent } from "../../lib/ipc";
 import { isComposerSubmit } from "../../lib/ime";
 import { hhmm, monthDay } from "../../lib/format";
 import { useDebounced, useTauriEvent } from "../../lib/hooks";
-import type { MakeupReceipt, ReminderPayload, TodoDto } from "../../lib/types";
+import type { EngineConfig, MakeupReceipt, ReminderPayload, TodoDto } from "../../lib/types";
+
+const toHm = (t: string | undefined, fallback: string) => (t && t.length >= 5 ? t.slice(0, 5) : fallback);
 
 export function ReminderApp() {
   const [payload, setPayload] = useState<ReminderPayload | null>(null);
+  const [cfg, setCfg] = useState<EngineConfig | null>(null);
 
   const load = useCallback(() => {
     api
       .reminderPending()
       .then(setPayload)
       .catch(() => setPayload(null));
+    api
+      .settingsGet()
+      .then(setCfg)
+      .catch(() => undefined);
   }, []);
 
   useEffect(load, [load]);
@@ -25,9 +32,18 @@ export function ReminderApp() {
   return (
     <div className="flex h-screen items-end justify-center p-2">
       {payload.kind === "diary" ? (
-        <DiaryCard key={`${payload.day}-${payload.slot}`} day={payload.day} slot={payload.slot} />
+        <DiaryCard
+          key={`${payload.day}-${payload.slot}`}
+          day={payload.day}
+          slot={payload.slot}
+          eveningHm={toHm(cfg?.evening_time, "20:00")}
+        />
       ) : (
-        <TodoCard key={payload.ids.join(",")} ids={payload.ids} />
+        <TodoCard
+          key={payload.ids.join(",")}
+          ids={payload.ids}
+          defaultRemindHm={toHm(cfg?.todo_default_remind_time, "09:00")}
+        />
       )}
     </div>
   );
@@ -47,7 +63,7 @@ function Sky({ evening }: { evening: boolean }) {
   );
 }
 
-function DiaryCard({ day, slot }: { day: string; slot: "noon" | "evening" }) {
+function DiaryCard({ day, slot, eveningHm }: { day: string; slot: "noon" | "evening"; eveningHm: string }) {
   const evening = slot === "evening";
   const [text, setText] = useState("");
   const [receipt, setReceipt] = useState<MakeupReceipt | null>(null);
@@ -145,7 +161,7 @@ function DiaryCard({ day, slot }: { day: string; slot: "noon" | "evening" }) {
             {!editing && (
               <div className="mt-2 flex flex-wrap justify-between gap-1 text-xs">
                 <button className="btn-ghost text-xs" onClick={() => act(api.reminderLater(day, slot))}>
-                  {evening ? "不再提醒" : "稍后（20:00 再说）"}
+                  {evening ? "不再提醒" : `稍后（${eveningHm} 再说）`}
                 </button>
                 <button className="btn-ghost text-xs" onClick={() => act(api.markRest(day))}>
                   昨天无事可记
@@ -163,7 +179,7 @@ function DiaryCard({ day, slot }: { day: string; slot: "noon" | "evening" }) {
   );
 }
 
-function TodoCard({ ids }: { ids: string[] }) {
+function TodoCard({ ids, defaultRemindHm }: { ids: string[]; defaultRemindHm: string }) {
   const [items, setItems] = useState<TodoDto[]>([]);
   const [error, setError] = useState<string | null>(null);
 
@@ -179,18 +195,30 @@ function TodoCard({ ids }: { ids: string[] }) {
   const rest = items.length - shown.length;
 
   const snoozeAll = async (untilMs: number) => {
-    try {
-      await Promise.all(items.map((t) => api.todoSnooze(t.id, untilMs).catch(() => 0)));
+    const settled = await Promise.allSettled(items.map((t) => api.todoSnooze(t.id, untilMs)));
+    const failedItems: TodoDto[] = [];
+    let firstError: unknown = null;
+    settled.forEach((res, i) => {
+      if (res.status === "rejected") {
+        failedItems.push(items[i]);
+        if (firstError === null) firstError = res.reason;
+      }
+    });
+    if (failedItems.length === 0) {
       close();
-    } catch (e) {
-      setError(errorText(e));
+    } else {
+      setItems(failedItems);
+      setError(errorText(firstError));
     }
   };
 
-  const tomorrowNine = () => {
+  const tomorrowDefault = () => {
+    const [hh, mm] = defaultRemindHm.split(":").map((n) => Number(n));
+    const h = Number.isFinite(hh) ? hh : 9;
+    const m = Number.isFinite(mm) ? mm : 0;
     const d = new Date();
     d.setDate(d.getDate() + 1);
-    d.setHours(9, 0, 0, 0);
+    d.setHours(h, m, 0, 0);
     return d.getTime();
   };
 
@@ -213,7 +241,11 @@ function TodoCard({ ids }: { ids: string[] }) {
         <ul className="mt-3 flex flex-col gap-2">
           {shown.map((t) => (
             <li key={t.id} className="flex items-center gap-2 text-sm">
-              {t.locked ? (
+              {t.decrypt_failed ? (
+                <span className="text-xs text-rose" role="alert">
+                  解密失败（密钥不符或数据被改动）
+                </span>
+              ) : t.locked ? (
                 <span className="text-ink-3">☾ 一条私密待办到点了</span>
               ) : (
                 <>
@@ -236,8 +268,8 @@ function TodoCard({ ids }: { ids: string[] }) {
           <button className="btn-ghost text-xs" onClick={() => void snoozeAll(Date.now() + 60 * 60_000)}>
             1 小时后
           </button>
-          <button className="btn-ghost text-xs" onClick={() => void snoozeAll(tomorrowNine())}>
-            明早 09:00
+          <button className="btn-ghost text-xs" onClick={() => void snoozeAll(tomorrowDefault())}>
+            明早 {defaultRemindHm}
           </button>
           <button className="btn-primary ml-auto text-xs" onClick={close}>
             知道了

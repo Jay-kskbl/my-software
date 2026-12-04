@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lock-history"
+description = "Enables the lock_history command without any pre-configured scope."
+commands.allow = ["lock_history"]
+
+[[permission]]
+identifier = "deny-lock-history"
+description = "Denies the lock_history command without any pre-configured scope."
+commands.deny = ["lock_history"]

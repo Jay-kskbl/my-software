@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-force-advance"
+description = "Enables the force_advance command without any pre-configured scope."
+commands.allow = ["force_advance"]
+
+[[permission]]
+identifier = "deny-force-advance"
+description = "Denies the force_advance command without any pre-configured scope."
+commands.deny = ["force_advance"]

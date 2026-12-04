@@ -10,7 +10,11 @@ use diary_core::todos::model::{NewTodo, TodoPatch};
 use tauri::{AppHandle, State, WebviewWindow};
 
 #[tauri::command]
-pub async fn todo_overview(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>) -> CmdResult<TodoOverview> {
+pub async fn todo_overview(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+) -> CmdResult<TodoOverview> {
     let ch = channel(&window)?;
     state.call(&app, move |c| c.todo_overview(ch)).await
 }
@@ -41,7 +45,9 @@ pub async fn todo_update_text(
     text: String,
 ) -> CmdResult<()> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.todo_update_text(ch, &id, &text)).await
+    state
+        .call(&app, move |c| c.todo_update_text(ch, &id, &text))
+        .await
 }
 
 #[tauri::command]
@@ -53,7 +59,9 @@ pub async fn todo_update_fields(
     patch: TodoPatch,
 ) -> CmdResult<()> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.todo_update_fields(ch, &id, &patch)).await
+    state
+        .call(&app, move |c| c.todo_update_fields(ch, &id, &patch))
+        .await
 }
 
 #[tauri::command]
@@ -65,7 +73,9 @@ pub async fn todo_set_private(
     private: bool,
 ) -> CmdResult<()> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.todo_set_private(ch, &id, private)).await
+    state
+        .call(&app, move |c| c.todo_set_private(ch, &id, private))
+        .await
 }
 
 #[tauri::command]
@@ -77,7 +87,9 @@ pub async fn todo_toggle(
     done: bool,
 ) -> CmdResult<ToggleResult> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.todo_toggle(ch, &id, done)).await
+    state
+        .call(&app, move |c| c.todo_toggle(ch, &id, done))
+        .await
 }
 
 /// 6 秒内撤销勾选（连同一并完成的子任务、生成的下一条）。
@@ -89,23 +101,40 @@ pub async fn todo_undo_complete(
     id: String,
 ) -> CmdResult<ToggleResult> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.todo_undo_complete(ch, &id)).await
+    state
+        .call(&app, move |c| c.todo_undo_complete(ch, &id))
+        .await
 }
 
 #[tauri::command]
-pub async fn todo_delete(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>, id: String) -> CmdResult<()> {
+pub async fn todo_delete(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+    id: String,
+) -> CmdResult<()> {
     let ch = channel(&window)?;
     state.call(&app, move |c| c.todo_delete(ch, &id)).await
 }
 
 #[tauri::command]
-pub async fn todo_restore(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>, id: String) -> CmdResult<()> {
+pub async fn todo_restore(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+    id: String,
+) -> CmdResult<()> {
     let ch = channel(&window)?;
     state.call(&app, move |c| c.todo_restore(ch, &id)).await
 }
 
 #[tauri::command]
-pub async fn todo_purge(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>, id: String) -> CmdResult<()> {
+pub async fn todo_purge(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+    id: String,
+) -> CmdResult<()> {
     let ch = channel(&window)?;
     state.call(&app, move |c| c.todo_purge(ch, &id)).await
 }
@@ -130,7 +159,9 @@ pub async fn todo_add_subtask(
     text: String,
 ) -> CmdResult<TodoDto> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.todo_add_subtask(ch, &parent_id, &text)).await
+    state
+        .call(&app, move |c| c.todo_add_subtask(ch, &parent_id, &text))
+        .await
 }
 
 #[tauri::command]
@@ -141,7 +172,9 @@ pub async fn todo_subtasks(
     parent_id: String,
 ) -> CmdResult<Vec<TodoDto>> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.todo_subtasks(ch, &parent_id)).await
+    state
+        .call(&app, move |c| c.todo_subtasks(ch, &parent_id))
+        .await
 }
 
 #[tauri::command]
@@ -153,7 +186,9 @@ pub async fn todo_done_month(
     month: u32,
 ) -> CmdResult<Vec<TodoDto>> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.todo_done_month(ch, year, month)).await
+    state
+        .call(&app, move |c| c.todo_done_month(ch, year, month))
+        .await
 }
 
 /// 往日日页的「当天完成 N 项」（需解锁）。
@@ -169,7 +204,11 @@ pub async fn todo_done_on(
 }
 
 #[tauri::command]
-pub async fn todo_trash(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>) -> CmdResult<Vec<TodoDto>> {
+pub async fn todo_trash(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+) -> CmdResult<Vec<TodoDto>> {
     let ch = channel(&window)?;
     state.call(&app, move |c| c.todo_trash(ch)).await
 }
@@ -183,7 +222,9 @@ pub async fn todo_focus(
     skip: Option<usize>,
 ) -> CmdResult<Option<TodoFocus>> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.todo_focus(ch, skip.unwrap_or(0))).await
+    state
+        .call(&app, move |c| c.todo_focus(ch, skip.unwrap_or(0)))
+        .await
 }
 
 #[tauri::command]
@@ -194,7 +235,9 @@ pub async fn todo_remind_items(
     ids: Vec<String>,
 ) -> CmdResult<Vec<TodoDto>> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.todo_remind_items(ch, &ids)).await
+    state
+        .call(&app, move |c| c.todo_remind_items(ch, &ids))
+        .await
 }
 
 /// 「稍后」：返回这条还能再稍后几次。
@@ -207,5 +250,7 @@ pub async fn todo_snooze(
     until_ms: i64,
 ) -> CmdResult<i64> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.todo_snooze(ch, &id, until_ms)).await
+    state
+        .call(&app, move |c| c.todo_snooze(ch, &id, until_ms))
+        .await
 }

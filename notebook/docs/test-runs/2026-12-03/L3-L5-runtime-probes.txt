@@ -1,0 +1,33 @@
+﻿=== 1. INS-01 & PF-01(1): COLD ZERO-WINDOW STARTUP ===
+my-diary PID=15920 Alive=True MainWindowTitle='com.barry.mydiary-siw' MainWindowHandle=788840
+diary.sqlite created=True; WebView2 child count=0
+PF-01(1) Tray Idle Process TreeCount=2 TotalPrivateWS_MB=29.37
+  PID=15920 Name=my-diary.exe PrivateWS_MB=2.16
+  PID=13376 Name=conhost.exe PrivateWS_MB=27.21
+
+=== 2. INS-05 & PF-01(4): SECOND INSTANCE LAUNCH -> SINGLE INSTANCE + MAIN WINDOW ===
+Second instance exited=True; Active my-diary process count=1
+PF-01(4) Main Window Open TreeCount=8 TotalPrivateWS_MB=121.08
+  PID=15920 Name=my-diary.exe PrivateWS_MB=3.57
+  PID=13376 Name=conhost.exe PrivateWS_MB=27.21
+  PID=3708 Name=msedgewebview2.exe PrivateWS_MB=43.98
+  PID=5728 Name=msedgewebview2.exe PrivateWS_MB=1.55
+  PID=22060 Name=msedgewebview2.exe PrivateWS_MB=24.96
+  PID=16056 Name=msedgewebview2.exe PrivateWS_MB=7.45
+  PID=6068 Name=msedgewebview2.exe PrivateWS_MB=2.65
+  PID=23348 Name=msedgewebview2.exe PrivateWS_MB=9.7
+
+=== 3. DB INTEGRITY CHECK AFTER STOP ===
+integrity_check: ok
+user_version: 1
+done
+
+=== 4. BK-05: NEWER SCHEMA (user_version = 2) REFUSAL ===
+BK-05 process exited immediately=True exitCode=
+BK-05 stderr:  | thread 'main' (22340) panicked at F:\notebook\tools\rust\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-2.13.0\src\app.rs:1534:11: | Failed to setup app: error encountered during setup hook: 鏁版嵁搴撶増鏈?2 楂樹簬鏈▼搴忔敮鎸佺殑 1锛岃鍗囩骇绋嬪簭鍚庡啀鎵撳紑 | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+BK-05 stdout: 
+BK-05 post-check: integrity_check: ok | user_version: 2 | done
+
+=== 5. CLEANUP VERIFICATION ===
+LOCALAPPDATA\MyDiary cleaned=True
+HKCU Run still clean=True

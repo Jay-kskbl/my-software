@@ -1,0 +1,35 @@
+[2026-12-03T15:07:25.694Z] === Starting Round 4E: TO-12 Startup Merge + PF-01(3) + DR-01 Kill #1 ===
+[2026-12-03T15:07:25.729Z] Initial CDP targets: [{"title":"My Diary · 记一条","url":"http://127.0.0.1:5173/windows/quick/index.html"},{"title":"My Diary · 提醒","url":"http://127.0.0.1:5173/windows/reminder/index.html"}]
+[2026-12-03T15:07:25.787Z] TO-12 startup card (winCount=1): {"text":"有件事到点了 · 现在做，还是稍后？\n\nTO12-离线合并-1\nTO12-离线合并-2\n10 分钟后\n1 小时后\n明早 09:00\n知道了","items":["TO12-离线合并-1","TO12-离线合并-2"],"hasErr":false}
+[2026-12-03T15:07:27.332Z] RESULT TO-12-startup-merge: 通过 | 单提醒窗=1, 含TO12-离线合并-1与2=true, 无报错=true, 点知道了关闭后窗数=0
+[2026-12-03T15:07:29.726Z] DR-01(1) draft_load after 2.3s debounce (before hide): {"ok":true,"value":{"slot":"quick","text":"DR-悬浮草稿","started_at":1796309328916,"updated_at":1796310447819}}
+[2026-12-03T15:07:29.726Z] --- PF-01(3): Hiding QuickBar and waiting 61s to measure hidden memory ---
+[2026-12-03T15:07:33.315Z] Mem right before hiding QuickBar: TOTAL_MB=145.39|PROCS=7
+PID=3424 Name=msedgewebview2#6 MB=48.86; PID=21620 Name=msedgewebview2#7 MB=1.89; PID=6608 Name=msedgewebview2#8 MB=56.4; PID=23548 Name=msedgewebview2#9 MB=7.58; PID=17632 Name=msedgewebview2#10 MB=2.73; PID=22208 Name=msedgewebview2#11 MB=22.86; PID=10496 Name=my-diary MB=5.08
+[2026-12-03T15:08:35.982Z] PF-01(3) QuickBar hidden 60s memory: TOTAL_MB=120.32|PROCS=7
+PID=3424 Name=msedgewebview2#6 MB=46.58; PID=21620 Name=msedgewebview2#7 MB=1.71; PID=6608 Name=msedgewebview2#8 MB=36.62; PID=23548 Name=msedgewebview2#9 MB=7; PID=17632 Name=msedgewebview2#10 MB=2.68; PID=22208 Name=msedgewebview2#11 MB=20.67; PID=10496 Name=my-diary MB=5.05
+[2026-12-03T15:08:35.982Z] RESULT PF-01-point3: 通过 | 悬浮条隐藏60s后专用工作集: TOTAL_MB=120.32|PROCS=7
+PID=3424 Name=msedgewebview2#6 MB=46.58; PID=21620 Name=msedgewebview2#7 MB=1.71; PID=6608 Name=msedgewebview2#8 MB=36.62; PID=23548 Name=msedgewebview2#9 MB=7; PID=17632 Name=msedgewebview2#10 MB=2.68; PID=22208 Name=msedgewebview2#11 MB=20.67; PID=10496 Name=my-diary MB=5.05
+[2026-12-03T15:08:35.982Z] --- DR-01(2): Force killing my-diary.exe & running integrity_check ---
+[2026-12-03T15:08:37.294Z] Post-kill diary_check.py check: integrity_check: ok
+user_version: 1
+done
+[2026-12-03T15:08:37.295Z] RESULT DR-01-kill1: 待重启验证恢复 | 防抖落盘="DR-悬浮草稿", 强杀后检查="integrity_check: ok
+user_version: 1
+done"
+
+SUMMARY:
+{
+  "TO-12-startup-merge": {
+    "status": "通过",
+    "detail": "单提醒窗=1, 含TO12-离线合并-1与2=true, 无报错=true, 点知道了关闭后窗数=0"
+  },
+  "PF-01-point3": {
+    "status": "通过",
+    "detail": "悬浮条隐藏60s后专用工作集: TOTAL_MB=120.32|PROCS=7\r\nPID=3424 Name=msedgewebview2#6 MB=46.58; PID=21620 Name=msedgewebview2#7 MB=1.71; PID=6608 Name=msedgewebview2#8 MB=36.62; PID=23548 Name=msedgewebview2#9 MB=7; PID=17632 Name=msedgewebview2#10 MB=2.68; PID=22208 Name=msedgewebview2#11 MB=20.67; PID=10496 Name=my-diary MB=5.05"
+  },
+  "DR-01-kill1": {
+    "status": "待重启验证恢复",
+    "detail": "防抖落盘=\"DR-悬浮草稿\", 强杀后检查=\"integrity_check: ok\r\nuser_version: 1\r\ndone\""
+  }
+}

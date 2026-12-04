@@ -54,7 +54,13 @@ pub struct DraftActivity {
 }
 
 /// 保存草稿。内容为空白即删除草稿；已存在时保留原 `started_at`。
-pub fn save(conn: &Connection, key: &DataKey, slot: DraftSlot, text: &str, now_ms: i64) -> Result<()> {
+pub fn save(
+    conn: &Connection,
+    key: &DataKey,
+    slot: DraftSlot,
+    text: &str,
+    now_ms: i64,
+) -> Result<()> {
     if text.trim().is_empty() {
         return clear(conn, slot);
     }
@@ -97,7 +103,11 @@ pub fn activity(conn: &Connection) -> Result<Vec<DraftActivity>> {
     let mut stmt = conn.prepare("SELECT slot, started_at, updated_at FROM drafts")?;
     let rows = stmt
         .query_map([], |r| {
-            Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?, r.get::<_, i64>(2)?))
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, i64>(1)?,
+                r.get::<_, i64>(2)?,
+            ))
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     Ok(rows

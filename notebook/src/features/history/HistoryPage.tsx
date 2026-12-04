@@ -7,10 +7,22 @@ import { hhmm, isoDay, monthDay, parseDay, weekday } from "../../lib/format";
 import type { Entry } from "../../lib/types";
 
 export function HistoryPage({ unlocked }: { unlocked: boolean }) {
-  return <div className="night-scope min-h-full bg-bg-0">{unlocked ? <DayViewer /> : <Veil />}</div>;
+  // 「有人试过解锁」提示（plan §5.4）：解锁成功后夜幕会立即卸载，所以提示由本层持有，
+  // 解锁后在 DayViewer 顶部显示；用户可关闭，重新上锁时清空。
+  const [notice, setNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!unlocked) setNotice(null);
+  }, [unlocked]);
+
+  return (
+    <div className="night-scope min-h-full bg-bg-0">
+      {unlocked ? <DayViewer notice={notice} onDismissNotice={() => setNotice(null)} /> : <Veil onUnlocked={setNotice} />}
+    </div>
+  );
 }
 
-function Veil() {
+function Veil({ onUnlocked }: { onUnlocked: (notice: string | null) => void }) {
   const [pw, setPw] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
   const [shake, setShake] = useState(0);
@@ -45,7 +57,8 @@ function Veil() {
       const r = await api.unlockPassword(pw);
       setPw("");
       if (r.result === "unlocked") {
-        setMsg(r.recent_failures.length ? `有人在 ${hhmm(r.recent_failures[0])} 试过解锁 ${r.recent_failures.length} 次` : null);
+        setMsg(null);
+        onUnlocked(r.recent_failures.length ? `有人在 ${hhmm(r.recent_failures[0])} 试过解锁 ${r.recent_failures.length} 次` : null);
       } else if (r.result === "wrong") {
         setMsg(`口令不对，再想想？（还可尝试 ${r.remaining} 次）`);
         setShake((s) => s + 1);
@@ -102,7 +115,7 @@ function Veil() {
   );
 }
 
-function DayViewer() {
+function DayViewer({ notice, onDismissNotice }: { notice: string | null; onDismissNotice: () => void }) {
   const [yesterday, setYesterday] = useState<string | null>(null);
   const [day, setDay] = useState<string | null>(null);
   const [entries, setEntries] = useState<Entry[] | null>(null);
@@ -146,6 +159,14 @@ function DayViewer() {
           锁定往日
         </button>
       </div>
+      {notice && (
+        <div role="status" className="mt-3 flex items-center gap-3 rounded-[10px] bg-rose-soft px-3 py-2 text-sm text-rose">
+          <span>{notice}</span>
+          <button className="btn-ghost ml-auto text-xs" aria-label="关闭提示" onClick={onDismissNotice}>
+            知道了
+          </button>
+        </div>
+      )}
       {entries && (
         <p className="fine mt-1 tabular">
           {entries.length} 条 · {chars} 字 · 已封存
@@ -158,7 +179,13 @@ function DayViewer() {
           {entries?.map((e) => (
             <li key={e.id} className="grid grid-cols-[48px_1fr] gap-3">
               <time className="fine tabular pt-1.5 text-right">{hhmm(e.created_at)}</time>
-              <p className="text-body whitespace-pre-wrap break-words">{e.text}</p>
+              {e.decrypt_failed ? (
+                <p className="pt-1 text-sm text-rose" role="alert">
+                  解密失败（密钥不符或数据被改动）
+                </p>
+              ) : (
+                <p className="text-body whitespace-pre-wrap break-words">{e.text}</p>
+              )}
             </li>
           ))}
         </ol>

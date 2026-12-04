@@ -1,0 +1,68 @@
+[2026-12-03T09:33:01.478Z] === Starting Round 4 Foreground CDP Suite 1 ===
+[2026-12-03T09:33:01.507Z] Initial CDP targets: [{"title":"My Diary · 记一条","url":"http://127.0.0.1:5173/windows/quick/index.html"}]
+[2026-12-03T09:33:01.520Z] --- INS-07 ---
+[2026-12-03T09:33:02.309Z] RESULT INS-07: 通过 | 提示含尚未完成首次设置=true, 输入框保留值="abc"
+[2026-12-03T09:33:02.532Z] --- Opening main window and completing [E0] setup ---
+[2026-12-03T09:33:03.222Z] open_main from quick: {"ok":true,"value":null}
+[2026-12-03T09:33:04.441Z] Completed [E0] setup cleanly.
+[2026-12-03T09:33:05.246Z] --- QB-04 (empty drawer) ---
+[2026-12-03T09:33:06.011Z] Empty drawer ok=true, closed by Esc=true
+[2026-12-03T09:33:06.011Z] --- QB-02 ---
+[2026-12-03T09:33:07.273Z] RESULT QB-02: 通过 | ①清空+计数=今日 1 ▾; ②纯空格disabled=true,条数=1; ③主窗今日页含ZQX-Q-7341与17:33=true
+[2026-12-03T09:33:07.273Z] --- QB-04 (6 entries) ---
+[2026-12-03T09:33:10.340Z] RESULT QB-04: 通过 | 空抽屉=true; 6条显示最近5条(#2..#6)含HH:MM与▴=true; Esc仅收抽屉=true; 点打开完整日记跳今日页=true
+[2026-12-03T09:33:10.340Z] --- SC-02 (all 5 markers running scan) ---
+[2026-12-03T09:33:13.220Z] SC-02 running plaintext scan: {"diary.sqlite":[],"diary.sqlite-shm":[],"diary.sqlite-wal":["ZQX-H-7341"]}
+[2026-12-03T09:33:13.221Z] RESULT SC-02-running: 通过 | E/Q/D/T/P 五类标记串均已写入，运行中明文扫描={"diary.sqlite":[],"diary.sqlite-shm":[],"diary.sqlite-wal":["ZQX-H-7341"]}
+[2026-12-03T09:33:13.221Z] --- PV-05(5) & SC-05(1)(2) ---
+[2026-12-03T09:33:13.233Z] PV-05(5) quick todo_toggle(private): {"ok":false,"error":"当前窗口无权执行该操作","raw":{"code":"forbidden","message":"当前窗口无权执行该操作"}}
+[2026-12-03T09:33:13.234Z] RESULT PV-05-step5: 通过 | 悬浮条 todo_toggle 私密项返回: 当前窗口无权执行该操作
+[2026-12-03T09:33:13.248Z] SC-05(1) quick history_day: {"ok":false,"error":"history_day not allowed on window \"quick\", webview \"quick\", URL: local\n\nallowed on: [windows: \"main\", URL: local]\n\nreferenced by: capability: main-cap, permission: allow-history-day","raw":"history_day not allowed on window \"quick\", webview \"quick\", URL: local\n\nallowed on: [windows: \"main\", URL: local]\n\nreferenced by: capability: main-cap, permission: allow-history-day"}
+[2026-12-03T09:33:13.248Z] SC-05(2) quick todo_overview: {"ok":false,"error":"todo_overview not allowed on window \"quick\", webview \"quick\", URL: local\n\nallowed on: [windows: \"main\", URL: local]\n\nreferenced by: capability: main-cap, permission: allow-todo-overview","raw":"todo_overview not allowed on window \"quick\", webview \"quick\", URL: local\n\nallowed on: [windows: \"main\", URL: local]\n\nreferenced by: capability: main-cap, permission: allow-todo-overview"}
+[2026-12-03T09:33:13.248Z] RESULT SC-05-quick: 通过 | ①history_day拒绝="history_day not allowed on window "quick", webview "quick", URL: local
+
+allowed on: [windows: "main", URL: local]
+
+referenced by: capability: main-cap, permission: allow-history-day"; ②todo_overview拒绝="todo_overview not allowed on window "quick", webview "quick", URL: local
+
+allowed on: [windows: "main", URL: local]
+
+referenced by: capability: main-cap, permission: allow-todo-overview"
+[2026-12-03T09:33:13.248Z] --- PV-02 ---
+[2026-12-03T09:33:14.814Z] RESULT PV-02: 通过 | ①仅私密项时不显待办条=true; ②新增1普通项后显示且无›=true
+[2026-12-03T09:33:14.814Z] --- QB-06 & QB-07 ---
+[2026-12-03T09:33:23.840Z] FATAL ERROR: Error: Timed out waiting for predicate: document.body.innerText.includes('QB06-低优待办') && document.body.innerText.includes('进行中')
+    at CDPClient.waitFor (file:///C:/Users/lenovo/.gemini/antigravity/brain/68869aa9-fcae-49f8-ab44-242e9271a18d/scratch/cdp_lib.mjs:179:11)
+    at async main (file:///C:/Users/lenovo/.gemini/antigravity/brain/09ae117b-51e5-4ae7-9be5-9c3da83d9c67/scratch/fg_suite1.mjs:348:3)
+
+SUMMARY:
+{
+  "INS-07": {
+    "status": "通过",
+    "detail": "提示含尚未完成首次设置=true, 输入框保留值=\"abc\""
+  },
+  "QB-02": {
+    "status": "通过",
+    "detail": "①清空+计数=今日 1 ▾; ②纯空格disabled=true,条数=1; ③主窗今日页含ZQX-Q-7341与17:33=true"
+  },
+  "QB-04": {
+    "status": "通过",
+    "detail": "空抽屉=true; 6条显示最近5条(#2..#6)含HH:MM与▴=true; Esc仅收抽屉=true; 点打开完整日记跳今日页=true"
+  },
+  "SC-02-running": {
+    "status": "通过",
+    "detail": "E/Q/D/T/P 五类标记串均已写入，运行中明文扫描={\"diary.sqlite\":[],\"diary.sqlite-shm\":[],\"diary.sqlite-wal\":[\"ZQX-H-7341\"]}"
+  },
+  "PV-05-step5": {
+    "status": "通过",
+    "detail": "悬浮条 todo_toggle 私密项返回: 当前窗口无权执行该操作"
+  },
+  "SC-05-quick": {
+    "status": "通过",
+    "detail": "①history_day拒绝=\"history_day not allowed on window \"quick\", webview \"quick\", URL: local\n\nallowed on: [windows: \"main\", URL: local]\n\nreferenced by: capability: main-cap, permission: allow-history-day\"; ②todo_overview拒绝=\"todo_overview not allowed on window \"quick\", webview \"quick\", URL: local\n\nallowed on: [windows: \"main\", URL: local]\n\nreferenced by: capability: main-cap, permission: allow-todo-overview\""
+  },
+  "PV-02": {
+    "status": "通过",
+    "detail": "①仅私密项时不显待办条=true; ②新增1普通项后显示且无›=true"
+  }
+}

@@ -53,6 +53,9 @@ pub struct Entry {
     pub char_count: i64,
     pub text: String,
     pub deleted_at: Option<i64>,
+    /// 单行密文或 AAD 校验失败（只影响本条，不拖垮整天，AC-20）。
+    #[serde(default)]
+    pub decrypt_failed: bool,
 }
 
 /// 「字数」：不计空白的字符数。
@@ -67,7 +70,9 @@ pub fn normalize_text(text: &str) -> Result<String> {
         return Err(CoreError::Invalid("内容是空的".into()));
     }
     if t.chars().count() > MAX_ENTRY_CHARS {
-        return Err(CoreError::Invalid(format!("单条不能超过 {MAX_ENTRY_CHARS} 字")));
+        return Err(CoreError::Invalid(format!(
+            "单条不能超过 {MAX_ENTRY_CHARS} 字"
+        )));
     }
     Ok(t.to_string())
 }
@@ -118,6 +123,32 @@ impl RawEntry {
             char_count: self.char_count,
             text,
             deleted_at: self.deleted_at,
+            decrypt_failed: false,
+        })
+    }
+
+    /// 列表查询使用：单行 AAD/密文损坏时只标记该行 `decrypt_failed = true`，不影响同日其他记录（AC-20）。
+    fn decrypt_lossy(self, key: &DataKey) -> Result<Entry> {
+        let entry_date = parse_day(&self.entry_date)
+            .ok_or_else(|| CoreError::Format(format!("日期格式错误：{}", self.entry_date)))?;
+        let source = Source::parse(&self.source)
+            .ok_or_else(|| CoreError::Format(format!("来源未知：{}", self.source)))?;
+        let aad = aad_entry(&self.id, &self.entry_date, self.enc_ver);
+        let (text, decrypt_failed) = match open_string(key, &self.nonce, &self.ciphertext, &aad) {
+            Ok(t) => (t, false),
+            Err(CoreError::Decrypt) => (String::new(), true),
+            Err(e) => return Err(e),
+        };
+        Ok(Entry {
+            id: self.id,
+            entry_date,
+            created_at: self.created_at,
+            updated_at: self.updated_at,
+            source,
+            char_count: self.char_count,
+            text,
+            deleted_at: self.deleted_at,
+            decrypt_failed,
         })
     }
 }
@@ -132,7 +163,7 @@ fn query_entries(
     let raws = stmt
         .query_map(params, map_raw)?
         .collect::<rusqlite::Result<Vec<RawEntry>>>()?;
-    raws.into_iter().map(|r| r.decrypt(key)).collect()
+    raws.into_iter().map(|r| r.decrypt_lossy(key)).collect()
 }
 
 pub fn insert(
@@ -162,13 +193,18 @@ pub fn insert(
         char_count,
         text,
         deleted_at: None,
+        decrypt_failed: false,
     })
 }
 
 /// 读取单条（含已删除）。
 pub fn get(conn: &Connection, key: &DataKey, id: &str) -> Result<Option<Entry>> {
     let raw = conn
-        .query_row(&format!("SELECT {COLS} FROM entries WHERE id = ?1"), [id], map_raw)
+        .query_row(
+            &format!("SELECT {COLS} FROM entries WHERE id = ?1"),
+            [id],
+            map_raw,
+        )
         .optional()?;
     raw.map(|r| r.decrypt(key)).transpose()
 }
@@ -218,13 +254,23 @@ pub fn list_trash_day(conn: &Connection, key: &DataKey, day: NaiveDate) -> Resul
 }
 
 /// 改正文：同一 AAD（id、日期不变），新 nonce 重新加密；不改原始创建时间（§3.7.1）。
-pub fn update_text(conn: &Connection, key: &DataKey, id: &str, text: &str, now_ms: i64) -> Result<Entry> {
+pub fn update_text(
+    conn: &Connection,
+    key: &DataKey,
+    id: &str,
+    text: &str,
+    now_ms: i64,
+) -> Result<Entry> {
     let mut e = get(conn, key, id)?.ok_or(CoreError::NotFound)?;
     if e.deleted_at.is_some() {
         return Err(CoreError::NotFound);
     }
     let text = normalize_text(text)?;
-    let sealed = seal(key, text.as_bytes(), &aad_entry(&e.id, &fmt_day(e.entry_date), ENC_VER))?;
+    let sealed = seal(
+        key,
+        text.as_bytes(),
+        &aad_entry(&e.id, &fmt_day(e.entry_date), ENC_VER),
+    )?;
     let char_count = count_chars(&text);
     conn.execute(
         "UPDATE entries SET nonce = ?1, ciphertext = ?2, char_count = ?3, enc_ver = ?4, updated_at = ?5
@@ -238,7 +284,13 @@ pub fn update_text(conn: &Connection, key: &DataKey, id: &str, text: &str, now_m
 }
 
 /// 改日期：AAD 随日期变化，必须重新加密（§3.3.3）。
-pub fn move_to_date(conn: &Connection, key: &DataKey, id: &str, day: NaiveDate, now_ms: i64) -> Result<Entry> {
+pub fn move_to_date(
+    conn: &Connection,
+    key: &DataKey,
+    id: &str,
+    day: NaiveDate,
+    now_ms: i64,
+) -> Result<Entry> {
     let mut e = get(conn, key, id)?.ok_or(CoreError::NotFound)?;
     let ds = fmt_day(day);
     let sealed = seal(key, e.text.as_bytes(), &aad_entry(&e.id, &ds, ENC_VER))?;
@@ -314,7 +366,11 @@ pub fn day_stats(conn: &Connection, day: NaiveDate) -> Result<(i64, i64)> {
 }
 
 /// 区间内每天的条数与字数（月历 / 星图用，免解密，§3.1.4）。
-pub fn range_stats(conn: &Connection, from: NaiveDate, to: NaiveDate) -> Result<Vec<(NaiveDate, i64, i64)>> {
+pub fn range_stats(
+    conn: &Connection,
+    from: NaiveDate,
+    to: NaiveDate,
+) -> Result<Vec<(NaiveDate, i64, i64)>> {
     let mut stmt = conn.prepare(
         "SELECT entry_date, COUNT(*), COALESCE(SUM(char_count), 0) FROM entries
          WHERE entry_date BETWEEN ?1 AND ?2 AND deleted_at IS NULL
@@ -322,7 +378,11 @@ pub fn range_stats(conn: &Connection, from: NaiveDate, to: NaiveDate) -> Result<
     )?;
     let rows = stmt
         .query_map(params![fmt_day(from), fmt_day(to)], |r| {
-            Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?, r.get::<_, i64>(2)?))
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, i64>(1)?,
+                r.get::<_, i64>(2)?,
+            ))
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     rows.into_iter()
@@ -385,8 +445,35 @@ mod tests {
         let c = s.conn();
         let k = DataKey::generate();
         let e = insert(c, &k, day("2026-12-01"), "秘密", Source::Main, 1).unwrap();
-        c.execute("UPDATE entries SET entry_date = '2026-11-30' WHERE id = ?1", [&e.id]).unwrap();
+        c.execute(
+            "UPDATE entries SET entry_date = '2026-11-30' WHERE id = ?1",
+            [&e.id],
+        )
+        .unwrap();
         assert!(matches!(get(c, &k, &e.id), Err(CoreError::Decrypt)));
+    }
+
+    #[test]
+    fn list_day_isolates_tampered_row() {
+        // AC-20：同日两条里篡改一条的 entry_date，另一条仍正常可读，损坏行单独标记 decrypt_failed
+        let s = Store::open_in_memory().unwrap();
+        let c = s.conn();
+        let k = DataKey::generate();
+        let good = insert(c, &k, day("2026-11-30"), "正常条目", Source::Main, 1).unwrap();
+        let moved = insert(c, &k, day("2026-12-01"), "被挪动日期", Source::Main, 2).unwrap();
+        c.execute(
+            "UPDATE entries SET entry_date = '2026-11-30' WHERE id = ?1",
+            [&moved.id],
+        )
+        .unwrap();
+        let list = list_day(c, &k, day("2026-11-30")).unwrap();
+        assert_eq!(list.len(), 2);
+        assert_eq!(list[0].id, good.id);
+        assert!(!list[0].decrypt_failed);
+        assert_eq!(list[0].text, "正常条目");
+        assert_eq!(list[1].id, moved.id);
+        assert!(list[1].decrypt_failed);
+        assert!(list[1].text.is_empty());
     }
 
     #[test]
@@ -395,8 +482,18 @@ mod tests {
         let s = Store::open_in_memory().unwrap();
         let c = s.conn();
         let k = DataKey::generate();
-        insert(c, &k, day("2026-12-01"), "天似穹庐笼盖四野", Source::Main, 1).unwrap();
-        let ct: Vec<u8> = c.query_row("SELECT ciphertext FROM entries", [], |r| r.get(0)).unwrap();
+        insert(
+            c,
+            &k,
+            day("2026-12-01"),
+            "天似穹庐笼盖四野",
+            Source::Main,
+            1,
+        )
+        .unwrap();
+        let ct: Vec<u8> = c
+            .query_row("SELECT ciphertext FROM entries", [], |r| r.get(0))
+            .unwrap();
         let needle = "穹庐".as_bytes();
         assert!(!ct.windows(needle.len()).any(|w| w == needle));
     }

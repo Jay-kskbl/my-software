@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-todo-overview"
+description = "Enables the todo_overview command without any pre-configured scope."
+commands.allow = ["todo_overview"]
+
+[[permission]]
+identifier = "deny-todo-overview"
+description = "Denies the todo_overview command without any pre-configured scope."
+commands.deny = ["todo_overview"]

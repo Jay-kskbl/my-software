@@ -162,7 +162,15 @@ export function TodayPage() {
             </button>
           </Banner>
         )}
-        {info.clock_behind_days > 0 && <Banner>系统时间早于上次记录（{monthDay(info.open_day)}），今日区已按上次日期保护。</Banner>}
+        {info.rollover_waiting && (
+          <Banner>
+            日界线已调整为 {String(info.rollover_hour).padStart(2, "0")}:00，今日区暂保持 {monthDay(info.open_day)}，
+            {String(info.rollover_hour).padStart(2, "0")}:00 后自动恢复正常。
+          </Banner>
+        )}
+        {!info.rollover_waiting && info.clock_behind_days > 0 && (
+          <Banner>系统时间早于上次记录（{monthDay(info.open_day)}），今日区已按上次日期保护。</Banner>
+        )}
         {info.reminder_level === 2 && (
           <Banner>
             提醒已暂停（连续 6 天未响应）
@@ -177,6 +185,51 @@ export function TodayPage() {
       <div className="flex flex-1 gap-6 px-10 py-6">
         {/* 纸面：时间线 */}
         <section className="card min-w-0 flex-1 p-6" aria-label="今天的记录">
+          {/* 跨零点编辑保护（§5.14 #11）：若心跳先完成了封存，仍保留未保存的编辑内容，绝不丢字 */}
+          {editing && !entries.some((x) => x.id === editing.id) && (
+            <div className="mb-5 flex flex-col gap-2 rounded-[10px] border border-line bg-bg-0 p-4">
+              <p className="text-xs text-ink-2">这条记录已随日界线封存，未保存的修改已保留在下方：</p>
+              <textarea
+                className="field text-body min-h-[96px]"
+                lang="zh-CN"
+                spellCheck={false}
+                value={editing.text}
+                onChange={(ev) => setEditing({ id: editing.id, text: ev.target.value })}
+                onKeyDown={(ev) => {
+                  if (isComposerSubmit(ev)) {
+                    ev.preventDefault();
+                    void saveEdit();
+                  } else if (ev.key === "Escape") setEditing(null);
+                }}
+              />
+              <div className="flex flex-wrap gap-2">
+                <button className="btn-primary" onClick={() => void saveEdit()}>
+                  保存
+                </button>
+                <button
+                  className="btn"
+                  disabled={!editing.text.trim()}
+                  onClick={() => {
+                    const t = editing.text.trim();
+                    if (!t) return;
+                    void api
+                      .todayCreate(t, false)
+                      .then(() => {
+                        setEditing(null);
+                        setError(null);
+                        void refresh();
+                      })
+                      .catch((err) => setError(errorText(err)));
+                  }}
+                >
+                  改记到今日
+                </button>
+                <button className="btn-ghost" onClick={() => setEditing(null)}>
+                  放弃
+                </button>
+              </div>
+            </div>
+          )}
           {entries.length === 0 ? (
             <p className="py-10 text-center text-ink-3">天苍苍，野茫茫 · 今天的草地还空着</p>
           ) : (
@@ -188,7 +241,13 @@ export function TodayPage() {
                     <span className="h-2 w-2 rounded-full bg-accent" />
                     <span className="absolute top-5 h-[calc(100%+4px)] w-px bg-line-2" />
                   </span>
-                  {editing?.id === e.id ? (
+                  {e.decrypt_failed ? (
+                    <div className="min-w-0">
+                      <p className="pt-1 text-sm text-rose" role="alert">
+                        解密失败（密钥不符或数据被改动）
+                      </p>
+                    </div>
+                  ) : editing?.id === e.id ? (
                     <div className="flex flex-col gap-2">
                       <textarea
                         className="field text-body min-h-[96px]"
@@ -255,7 +314,9 @@ export function TodayPage() {
                 {trash.length === 0 && <li className="fine">今天没有删除过</li>}
                 {trash.map((t) => (
                   <li key={t.id} className="flex items-center gap-2 text-sm">
-                    <span className="min-w-0 flex-1 truncate text-ink-2">{t.text}</span>
+                    <span className={`min-w-0 flex-1 truncate ${t.decrypt_failed ? "text-rose" : "text-ink-2"}`}>
+                      {t.decrypt_failed ? "解密失败（密钥不符或数据被改动）" : t.text}
+                    </span>
                     <button className="btn-ghost text-xs" onClick={() => void restore(t.id)}>
                       恢复
                     </button>

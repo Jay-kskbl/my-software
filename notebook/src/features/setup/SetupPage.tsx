@@ -18,10 +18,12 @@ export function SetupPage({ onDone }: { onDone: () => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const strength = pw.length >= 14 ? "强" : pw.length >= 10 ? "中" : pw.length >= 8 ? "弱" : "太短";
+  // 按 Unicode 标量值计数，与后端 Rust `pw.chars().count()` 保持一致（避免代理对 emoji 长度不一致）。
+  const pwLen = Array.from(pw).length;
+  const strength = pwLen >= 14 ? "强" : pwLen >= 10 ? "中" : pwLen >= 8 ? "弱" : "太短";
 
   const finish = async () => {
-    if (pw.length < 8) return setError("口令至少 8 位");
+    if (pwLen < 8) return setError("口令至少 8 位");
     if (pw !== pw2) return setError("两次输入的口令不一致");
     if (hint && pw && hint.includes(pw)) return setError("提示语里不要写口令本身");
     setBusy(true);

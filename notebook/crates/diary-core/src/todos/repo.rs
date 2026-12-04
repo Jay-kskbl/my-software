@@ -78,15 +78,21 @@ impl RawTodo {
             .ok_or_else(|| CoreError::Format(format!("开始日期格式错误：{}", self.start_date)))?;
         let due = match (&self.due_date, self.due_at) {
             (Some(d), None) => Some(Due::Date {
-                date: parse_day(d).ok_or_else(|| CoreError::Format(format!("到期日期格式错误：{d}")))?,
+                date: parse_day(d)
+                    .ok_or_else(|| CoreError::Format(format!("到期日期格式错误：{d}")))?,
             }),
             (None, Some(at_ms)) => Some(Due::At { at_ms }),
             (None, None) => None,
-            (Some(_), Some(_)) => return Err(CoreError::Format("到期日期与时刻不应同时存在".into())),
+            (Some(_), Some(_)) => {
+                return Err(CoreError::Format("到期日期与时刻不应同时存在".into()))
+            }
         };
         let repeat = match &self.repeat_rule {
             None => None,
-            Some(s) => Some(RepeatRule::parse(s).ok_or_else(|| CoreError::Format(format!("重复规则无法识别：{s}")))?),
+            Some(s) => Some(
+                RepeatRule::parse(s)
+                    .ok_or_else(|| CoreError::Format(format!("重复规则无法识别：{s}")))?,
+            ),
         };
         Ok(TodoMeta {
             id: self.id.clone(),
@@ -129,7 +135,11 @@ fn query_raw(conn: &Connection, sql: &str, params: impl rusqlite::Params) -> Res
 
 fn load_raw(conn: &Connection, id: &str) -> Result<Option<RawTodo>> {
     Ok(conn
-        .query_row(&format!("SELECT {COLS} FROM todos WHERE id = ?1"), [id], map_raw)
+        .query_row(
+            &format!("SELECT {COLS} FROM todos WHERE id = ?1"),
+            [id],
+            map_raw,
+        )
         .optional()?)
 }
 
@@ -152,26 +162,41 @@ pub fn normalize_todo_text(text: &str) -> Result<String> {
         return Err(CoreError::Invalid("待办内容是空的".into()));
     }
     if t.chars().count() > MAX_TODO_CHARS {
-        return Err(CoreError::Invalid(format!("一条待办不能超过 {MAX_TODO_CHARS} 字")));
+        return Err(CoreError::Invalid(format!(
+            "一条待办不能超过 {MAX_TODO_CHARS} 字"
+        )));
     }
     Ok(t.to_string())
 }
 
 /// 下一次提醒时刻：含时间型 = 到期 − 偏移；仅日期型 = 当天的默认提醒时间（§3.10.6）。
-pub fn compute_remind_at(due: Option<Due>, remind_offset: Option<i64>, now: Moment, cfg: &EngineConfig) -> Option<i64> {
+pub fn compute_remind_at(
+    due: Option<Due>,
+    remind_offset: Option<i64>,
+    now: Moment,
+    cfg: &EngineConfig,
+) -> Option<i64> {
     let off = remind_offset?;
     match due? {
         Due::At { at_ms } => Some(at_ms - off * MS_PER_MINUTE),
-        Due::Date { date } => Some(now.epoch_of(NaiveDateTime::new(date, cfg.todo_default_remind_time))),
+        Due::Date { date } => {
+            Some(now.epoch_of(NaiveDateTime::new(date, cfg.todo_default_remind_time)))
+        }
     }
 }
 
 /// 创建 / 改期时，已经过去 1 分钟以上的提醒视为已提醒，不补弹。
 fn past_reminder_mark(remind_at: Option<i64>, now: Moment) -> Option<i64> {
-    remind_at.filter(|r| *r < now.epoch_ms - MS_PER_MINUTE).map(|_| now.epoch_ms)
+    remind_at
+        .filter(|r| *r < now.epoch_ms - MS_PER_MINUTE)
+        .map(|_| now.epoch_ms)
 }
 
-fn validate_schedule(due: Option<Due>, remind_offset: Option<i64>, repeat: &Option<RepeatRule>) -> Result<()> {
+fn validate_schedule(
+    due: Option<Due>,
+    remind_offset: Option<i64>,
+    repeat: &Option<RepeatRule>,
+) -> Result<()> {
     if let Some(r) = repeat {
         r.validate()?;
         if due.is_none() {
@@ -234,7 +259,13 @@ fn insert_meta(conn: &Connection, key: &DataKey, m: &TodoMeta, text: &str) -> Re
 }
 
 /// 新增顶层待办。设置「重复」却没有到期时，默认今天（§3.10.2）。
-pub fn create(conn: &Connection, key: &DataKey, new: NewTodo, now: Moment, cfg: &EngineConfig) -> Result<TodoMeta> {
+pub fn create(
+    conn: &Connection,
+    key: &DataKey,
+    new: NewTodo,
+    now: Moment,
+    cfg: &EngineConfig,
+) -> Result<TodoMeta> {
     let text = normalize_todo_text(&new.text)?;
     let today = logical_date(now.local, cfg.day_rollover_hour);
     let due = match (new.due, &new.repeat) {
@@ -268,7 +299,14 @@ pub fn create(conn: &Connection, key: &DataKey, new: NewTodo, now: Moment, cfg: 
 }
 
 /// 新增子任务（仅一层，单个父项最多 20 个；私密随父项，§3.10.10）。
-pub fn add_subtask(conn: &Connection, key: &DataKey, parent_id: &str, text: &str, now: Moment, cfg: &EngineConfig) -> Result<TodoMeta> {
+pub fn add_subtask(
+    conn: &Connection,
+    key: &DataKey,
+    parent_id: &str,
+    text: &str,
+    now: Moment,
+    cfg: &EngineConfig,
+) -> Result<TodoMeta> {
     let text = normalize_todo_text(text)?;
     let parent = get_meta(conn, parent_id)?.ok_or(CoreError::NotFound)?;
     if parent.deleted_at.is_some() {
@@ -283,7 +321,9 @@ pub fn add_subtask(conn: &Connection, key: &DataKey, parent_id: &str, text: &str
         |r| r.get(0),
     )?;
     if n >= MAX_SUBTASKS {
-        return Err(CoreError::Invalid(format!("一条待办最多 {MAX_SUBTASKS} 个子任务")));
+        return Err(CoreError::Invalid(format!(
+            "一条待办最多 {MAX_SUBTASKS} 个子任务"
+        )));
     }
     let m = TodoMeta {
         id: new_id(),
@@ -323,24 +363,40 @@ fn subtask_counts(conn: &Connection) -> Result<HashMap<String, (i64, i64)>> {
          WHERE parent_id IS NOT NULL AND deleted_at IS NULL GROUP BY parent_id",
     )?;
     let rows = stmt
-        .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?, r.get::<_, i64>(2)?)))?
+        .query_map([], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, i64>(1)?,
+                r.get::<_, i64>(2)?,
+            ))
+        })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     Ok(rows.into_iter().map(|(p, t, d)| (p, (t, d))).collect())
 }
 
-fn to_items(raws: Vec<RawTodo>, key: &DataKey, reveal_private: bool, counts: &HashMap<String, (i64, i64)>) -> Result<Vec<TodoItem>> {
+fn to_items(
+    raws: Vec<RawTodo>,
+    key: &DataKey,
+    reveal_private: bool,
+    counts: &HashMap<String, (i64, i64)>,
+) -> Result<Vec<TodoItem>> {
     raws.into_iter()
         .map(|r| {
             let meta = r.meta()?;
-            let text = if meta.is_private && !reveal_private {
-                None
+            let (text, decrypt_failed) = if meta.is_private && !reveal_private {
+                (None, false)
             } else {
-                Some(r.text(key)?)
+                match r.text(key) {
+                    Ok(t) => (Some(t), false),
+                    Err(CoreError::Decrypt) => (None, true),
+                    Err(e) => return Err(e),
+                }
             };
             let (subtasks_total, subtasks_done) = counts.get(&meta.id).copied().unwrap_or((0, 0));
             Ok(TodoItem {
                 meta,
                 text,
+                decrypt_failed,
                 subtasks_total,
                 subtasks_done,
             })
@@ -372,7 +428,12 @@ pub fn list_open_meta(conn: &Connection) -> Result<Vec<TodoMeta>> {
     raws.iter().map(|r| r.meta()).collect()
 }
 
-pub fn list_subtasks(conn: &Connection, key: &DataKey, parent_id: &str, reveal_private: bool) -> Result<Vec<TodoItem>> {
+pub fn list_subtasks(
+    conn: &Connection,
+    key: &DataKey,
+    parent_id: &str,
+    reveal_private: bool,
+) -> Result<Vec<TodoItem>> {
     let raws = query_raw(
         conn,
         &format!(
@@ -384,7 +445,13 @@ pub fn list_subtasks(conn: &Connection, key: &DataKey, parent_id: &str, reveal_p
 }
 
 /// 在 `[from_ms, to_ms)` 内完成的顶层待办，按完成时间倒序（已完成区按月分页、往日「当天完成」）。
-pub fn list_done_between(conn: &Connection, key: &DataKey, from_ms: i64, to_ms: i64, reveal_private: bool) -> Result<Vec<TodoItem>> {
+pub fn list_done_between(
+    conn: &Connection,
+    key: &DataKey,
+    from_ms: i64,
+    to_ms: i64,
+    reveal_private: bool,
+) -> Result<Vec<TodoItem>> {
     let raws = query_raw(
         conn,
         &format!(
@@ -411,7 +478,12 @@ pub fn list_trash(conn: &Connection, key: &DataKey, reveal_private: bool) -> Res
 }
 
 /// 按 id 取若干条（提醒卡用）；不存在或已删除的跳过。
-pub fn get_items(conn: &Connection, key: &DataKey, ids: &[String], reveal_private: bool) -> Result<Vec<TodoItem>> {
+pub fn get_items(
+    conn: &Connection,
+    key: &DataKey,
+    ids: &[String],
+    reveal_private: bool,
+) -> Result<Vec<TodoItem>> {
     let mut raws = Vec::with_capacity(ids.len());
     for id in ids {
         if let Some(r) = load_raw(conn, id)? {
@@ -424,13 +496,23 @@ pub fn get_items(conn: &Connection, key: &DataKey, ids: &[String], reveal_privat
 }
 
 /// 改字：同一 AAD（id、开始日期不变），新 nonce 重新加密。
-pub fn update_text(conn: &Connection, key: &DataKey, id: &str, text: &str, now_ms: i64) -> Result<()> {
+pub fn update_text(
+    conn: &Connection,
+    key: &DataKey,
+    id: &str,
+    text: &str,
+    now_ms: i64,
+) -> Result<()> {
     let text = normalize_todo_text(text)?;
     let raw = load_raw(conn, id)?.ok_or(CoreError::NotFound)?;
     if raw.deleted_at.is_some() {
         return Err(CoreError::NotFound);
     }
-    let sealed = seal(key, text.as_bytes(), &aad_todo(&raw.id, &raw.start_date, ENC_VER))?;
+    let sealed = seal(
+        key,
+        text.as_bytes(),
+        &aad_todo(&raw.id, &raw.start_date, ENC_VER),
+    )?;
     conn.execute(
         "UPDATE todos SET nonce = ?1, ciphertext = ?2, enc_ver = ?3, updated_at = ?4 WHERE id = ?5",
         params![sealed.nonce, sealed.ciphertext, ENC_VER, now_ms, raw.id],
@@ -439,12 +521,19 @@ pub fn update_text(conn: &Connection, key: &DataKey, id: &str, text: &str, now_m
 }
 
 /// 改优先级 / 到期 / 提醒 / 重复（只适用于顶层待办）。
-pub fn update_fields(conn: &Connection, id: &str, patch: &TodoPatch, now: Moment, cfg: &EngineConfig) -> Result<TodoMeta> {
+pub fn update_fields(
+    conn: &Connection,
+    id: &str,
+    patch: &TodoPatch,
+    now: Moment,
+    cfg: &EngineConfig,
+) -> Result<TodoMeta> {
     let mut m = get_meta(conn, id)?.ok_or(CoreError::NotFound)?;
     if m.deleted_at.is_some() {
         return Err(CoreError::NotFound);
     }
-    let touches_schedule = patch.due.is_some() || patch.remind_offset.is_some() || patch.repeat.is_some();
+    let touches_schedule =
+        patch.due.is_some() || patch.remind_offset.is_some() || patch.repeat.is_some();
     if m.parent_id.is_some() && (touches_schedule || patch.priority.is_some()) {
         return Err(CoreError::Invalid("子任务只有文字与勾选".into()));
     }
@@ -522,14 +611,23 @@ pub struct CompleteOutcome {
 }
 
 /// 勾选完成（§3.10.5、§3.10.10）：其余未完成子任务一并完成；重复待办同事务生成下一条。
-pub fn complete(conn: &Connection, key: &DataKey, id: &str, now: Moment, cfg: &EngineConfig) -> Result<CompleteOutcome> {
+pub fn complete(
+    conn: &Connection,
+    key: &DataKey,
+    id: &str,
+    now: Moment,
+    cfg: &EngineConfig,
+) -> Result<CompleteOutcome> {
     let raw = load_raw(conn, id)?.ok_or(CoreError::NotFound)?;
     let m = raw.meta()?;
     if m.deleted_at.is_some() {
         return Err(CoreError::NotFound);
     }
     if let Some(done_at) = m.done_at {
-        return Ok(CompleteOutcome { done_at, spawned: None });
+        return Ok(CompleteOutcome {
+            done_at,
+            spawned: None,
+        });
     }
     let done_at = now.epoch_ms;
     conn.execute(
@@ -543,7 +641,9 @@ pub fn complete(conn: &Connection, key: &DataKey, id: &str, now: Moment, cfg: &E
         )?;
     }
     let spawned = match (&m.repeat, m.due, m.parent_id.is_none()) {
-        (Some(rule), Some(due), true) => Some(spawn_next(conn, key, &raw, &m, rule, due, now, cfg)?),
+        (Some(rule), Some(due), true) => {
+            Some(spawn_next(conn, key, &raw, &m, rule, due, now, cfg)?)
+        }
         _ => None,
     };
     Ok(CompleteOutcome { done_at, spawned })
@@ -645,7 +745,13 @@ pub struct UncompleteOutcome {
 ///
 /// - `cascade_subtasks = false`：普通的取消勾选，不影响子任务（§3.10.10）；
 /// - `cascade_subtasks = true`：6 秒内「撤销」勾选，连同这次一并完成的子任务一起恢复。
-pub fn uncomplete(conn: &Connection, id: &str, now: Moment, cfg: &EngineConfig, cascade_subtasks: bool) -> Result<UncompleteOutcome> {
+pub fn uncomplete(
+    conn: &Connection,
+    id: &str,
+    now: Moment,
+    cfg: &EngineConfig,
+    cascade_subtasks: bool,
+) -> Result<UncompleteOutcome> {
     let m = get_meta(conn, id)?.ok_or(CoreError::NotFound)?;
     if m.deleted_at.is_some() {
         return Err(CoreError::NotFound);
@@ -762,7 +868,11 @@ pub fn reorder(conn: &Connection, ids: &[String], now_ms: i64) -> Result<()> {
     let mut positions = Vec::with_capacity(ids.len());
     for id in ids {
         let p: Option<i64> = conn
-            .query_row("SELECT position FROM todos WHERE id = ?1 AND deleted_at IS NULL", [id], |r| r.get(0))
+            .query_row(
+                "SELECT position FROM todos WHERE id = ?1 AND deleted_at IS NULL",
+                [id],
+                |r| r.get(0),
+            )
             .optional()?;
         positions.push(p.ok_or(CoreError::NotFound)?);
     }
@@ -799,7 +909,10 @@ pub fn reminders_due(conn: &Connection, now_ms: i64) -> Result<Vec<String>> {
 /// 写 `reminded_at`（不改 `updated_at`：它用来判断「下一条」是否被改动过）。
 pub fn mark_reminded(conn: &Connection, ids: &[String], now_ms: i64) -> Result<()> {
     for id in ids {
-        conn.execute("UPDATE todos SET reminded_at = ?1 WHERE id = ?2", params![now_ms, id])?;
+        conn.execute(
+            "UPDATE todos SET reminded_at = ?1 WHERE id = ?2",
+            params![now_ms, id],
+        )?;
     }
     Ok(())
 }
@@ -811,7 +924,9 @@ pub fn snooze(conn: &Connection, id: &str, until_ms: i64) -> Result<i64> {
         return Err(CoreError::NotFound);
     }
     if m.snooze_count >= MAX_SNOOZE {
-        return Err(CoreError::Invalid(format!("同一条最多稍后 {MAX_SNOOZE} 次")));
+        return Err(CoreError::Invalid(format!(
+            "同一条最多稍后 {MAX_SNOOZE} 次"
+        )));
     }
     conn.execute(
         "UPDATE todos SET remind_at = ?1, snooze_count = snooze_count + 1 WHERE id = ?2",
@@ -827,7 +942,11 @@ mod tests {
     use crate::testutil::{day, dt};
 
     fn setup() -> (Store, DataKey, EngineConfig) {
-        (Store::open_in_memory().unwrap(), DataKey::generate(), EngineConfig::default())
+        (
+            Store::open_in_memory().unwrap(),
+            DataKey::generate(),
+            EngineConfig::default(),
+        )
     }
 
     fn new(text: &str) -> NewTodo {
@@ -882,7 +1001,13 @@ mod tests {
         let m = create(c, &k, new("写周报"), mo("2026-11-28 10:00"), &cfg).unwrap();
         let before = get_meta(c, &m.id).unwrap().unwrap();
         crate::reconcile::EngineState::init(c, mo("2026-11-28 10:00"), &cfg).unwrap();
-        crate::reconcile::reconcile(c, mo("2026-12-02 09:00"), crate::reconcile::Trigger::Resume, &cfg).unwrap();
+        crate::reconcile::reconcile(
+            c,
+            mo("2026-12-02 09:00"),
+            crate::reconcile::Trigger::Resume,
+            &cfg,
+        )
+        .unwrap();
         assert_eq!(get_meta(c, &m.id).unwrap().unwrap(), before);
         assert_eq!(list_open(c, &k, false).unwrap().len(), 1);
     }
@@ -896,7 +1021,9 @@ mod tests {
             c,
             &k,
             NewTodo {
-                due: Some(Due::Date { date: day("2026-11-30") }),
+                due: Some(Due::Date {
+                    date: day("2026-11-30"),
+                }),
                 repeat: Some(RepeatRule::Weekly { days: vec![1, 3] }),
                 ..new("倒垃圾")
             },
@@ -907,12 +1034,22 @@ mod tests {
         let out = complete(c, &k, &m.id, mo("2026-12-03 19:00"), &cfg).unwrap();
         let next_id = out.spawned.unwrap();
         let next = get_meta(c, &next_id).unwrap().unwrap();
-        assert_eq!(next.due, Some(Due::Date { date: day("2026-12-07") }));
+        assert_eq!(
+            next.due,
+            Some(Due::Date {
+                date: day("2026-12-07")
+            })
+        );
         assert_eq!(next.series_id.as_deref(), Some(m.id.as_str()));
         assert_eq!(get_text(c, &k, &next_id).unwrap(), "倒垃圾");
         assert_eq!(list_open(c, &k, false).unwrap().len(), 1);
         // 再勾一次同一条不会重复生成
-        assert_eq!(complete(c, &k, &m.id, mo("2026-12-03 19:01"), &cfg).unwrap().spawned, None);
+        assert_eq!(
+            complete(c, &k, &m.id, mo("2026-12-03 19:01"), &cfg)
+                .unwrap()
+                .spawned,
+            None
+        );
     }
 
     #[test]
@@ -923,7 +1060,9 @@ mod tests {
             c,
             &k,
             NewTodo {
-                due: Some(Due::Date { date: day("2026-11-30") }),
+                due: Some(Due::Date {
+                    date: day("2026-11-30"),
+                }),
                 repeat: Some(RepeatRule::Weekly { days: vec![1, 3] }),
                 ..new("浇花")
             },
@@ -934,7 +1073,12 @@ mod tests {
         // 周日提前勾选 → 周三
         let out = complete(c, &k, &m.id, mo("2026-11-29 20:00"), &cfg).unwrap();
         let next = get_meta(c, &out.spawned.unwrap()).unwrap().unwrap();
-        assert_eq!(next.due, Some(Due::Date { date: day("2026-12-02") }));
+        assert_eq!(
+            next.due,
+            Some(Due::Date {
+                date: day("2026-12-02")
+            })
+        );
     }
 
     #[test]
@@ -1007,7 +1151,9 @@ mod tests {
             c,
             &k,
             NewTodo {
-                due: Some(Due::At { at_ms: mo("2026-12-01 10:00").epoch_ms }),
+                due: Some(Due::At {
+                    at_ms: mo("2026-12-01 10:00").epoch_ms,
+                }),
                 remind_offset: Some(0),
                 ..new("开会")
             },
@@ -1015,14 +1161,32 @@ mod tests {
             &cfg,
         )
         .unwrap();
-        assert_eq!(reminders_due(c, mo("2026-12-01 10:00").epoch_ms).unwrap(), vec![m.id.clone()]);
-        mark_reminded(c, &[m.id.clone()], mo("2026-12-01 10:00").epoch_ms).unwrap();
-        assert!(reminders_due(c, mo("2026-12-01 10:01").epoch_ms).unwrap().is_empty());
+        assert_eq!(
+            reminders_due(c, mo("2026-12-01 10:00").epoch_ms).unwrap(),
+            vec![m.id.clone()]
+        );
+        mark_reminded(
+            c,
+            std::slice::from_ref(&m.id),
+            mo("2026-12-01 10:00").epoch_ms,
+        )
+        .unwrap();
+        assert!(reminders_due(c, mo("2026-12-01 10:01").epoch_ms)
+            .unwrap()
+            .is_empty());
         for i in 0..3 {
-            assert_eq!(snooze(c, &m.id, mo("2026-12-01 10:10").epoch_ms).unwrap(), 2 - i);
+            assert_eq!(
+                snooze(c, &m.id, mo("2026-12-01 10:10").epoch_ms).unwrap(),
+                2 - i
+            );
         }
         assert!(snooze(c, &m.id, mo("2026-12-01 10:10").epoch_ms).is_err());
-        assert_eq!(reminders_due(c, mo("2026-12-01 10:10").epoch_ms).unwrap().len(), 1);
+        assert_eq!(
+            reminders_due(c, mo("2026-12-01 10:10").epoch_ms)
+                .unwrap()
+                .len(),
+            1
+        );
     }
 
     #[test]
@@ -1031,8 +1195,35 @@ mod tests {
         let (s, k, cfg) = setup();
         let c = s.conn();
         let m = create(c, &k, new("秘密计划"), mo("2026-12-01 10:00"), &cfg).unwrap();
-        c.execute("UPDATE todos SET start_date = '2026-11-01' WHERE id = ?1", [&m.id]).unwrap();
+        c.execute(
+            "UPDATE todos SET start_date = '2026-11-01' WHERE id = ?1",
+            [&m.id],
+        )
+        .unwrap();
         assert!(matches!(get_text(c, &k, &m.id), Err(CoreError::Decrypt)));
+    }
+
+    #[test]
+    fn list_open_isolates_tampered_row() {
+        // AC-34：两条待办里篡改一条的 start_date，正常项仍可读，损坏行单独标记 decrypt_failed
+        let (s, k, cfg) = setup();
+        let c = s.conn();
+        let now = mo("2026-12-01 10:00");
+        let good = create(c, &k, new("买菜"), now, &cfg).unwrap();
+        let bad = create(c, &k, new("秘密计划"), now, &cfg).unwrap();
+        c.execute(
+            "UPDATE todos SET start_date = '2026-11-01' WHERE id = ?1",
+            [&bad.id],
+        )
+        .unwrap();
+        let items = list_open(c, &k, false).unwrap();
+        assert_eq!(items.len(), 2);
+        let g = items.iter().find(|i| i.meta.id == good.id).unwrap();
+        assert!(!g.decrypt_failed);
+        assert_eq!(g.text.as_deref(), Some("买菜"));
+        let b = items.iter().find(|i| i.meta.id == bad.id).unwrap();
+        assert!(b.decrypt_failed);
+        assert!(b.text.is_none());
     }
 
     #[test]

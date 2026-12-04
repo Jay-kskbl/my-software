@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-todo-update-fields"
+description = "Enables the todo_update_fields command without any pre-configured scope."
+commands.allow = ["todo_update_fields"]
+
+[[permission]]
+identifier = "deny-todo-update-fields"
+description = "Denies the todo_update_fields command without any pre-configured scope."
+commands.deny = ["todo_update_fields"]

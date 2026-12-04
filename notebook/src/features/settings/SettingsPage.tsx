@@ -103,6 +103,14 @@ export function SettingsPage() {
             onChange={(e) => set("auto_lock_minutes", Number(e.target.value))}
           />
         </label>
+        <label className="flex items-center justify-between gap-4">
+          录屏 / 截屏时隐藏窗口内容
+          <input
+            type="checkbox"
+            checked={cfg.content_protected}
+            onChange={(e) => set("content_protected", e.target.checked)}
+          />
+        </label>
         <p className="fine">时区变化：向西出差导致本地日期回退时，今日区保持原日期，直到本地日期追上；向东则正常推进。</p>
       </section>
 

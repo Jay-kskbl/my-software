@@ -44,7 +44,9 @@ impl RepeatRule {
     pub fn validate(&self) -> Result<()> {
         if let RepeatRule::Weekly { days } = self {
             if days.is_empty() || days.iter().any(|d| !(1..=7).contains(d)) {
-                return Err(CoreError::Invalid("每周重复至少选一天（周一到周日）".into()));
+                return Err(CoreError::Invalid(
+                    "每周重复至少选一天（周一到周日）".into(),
+                ));
             }
         }
         Ok(())
@@ -100,17 +102,32 @@ mod tests {
         let r = RepeatRule::Weekly { days: vec![1, 3] };
         let due_mon = day("2026-11-30");
         // 周四补做 → 下周一
-        assert_eq!(next_due_day(&r, day("2026-12-03"), due_mon), day("2026-12-07"));
+        assert_eq!(
+            next_due_day(&r, day("2026-12-03"), due_mon),
+            day("2026-12-07")
+        );
         // 周日提前勾选 → 周三
-        assert_eq!(next_due_day(&r, day("2026-11-29"), due_mon), day("2026-12-02"));
+        assert_eq!(
+            next_due_day(&r, day("2026-11-29"), due_mon),
+            day("2026-12-02")
+        );
         // 拖了好几个周期才做：只生成一次，从完成日往后找
-        assert_eq!(next_due_day(&r, day("2026-12-20"), due_mon), day("2026-12-21"));
+        assert_eq!(
+            next_due_day(&r, day("2026-12-20"), due_mon),
+            day("2026-12-21")
+        );
     }
 
     #[test]
     fn daily_and_weekdays() {
-        assert_eq!(next_due_day(&RepeatRule::Daily, day("2026-12-05"), day("2026-12-01")), day("2026-12-06"));
+        assert_eq!(
+            next_due_day(&RepeatRule::Daily, day("2026-12-05"), day("2026-12-01")),
+            day("2026-12-06")
+        );
         // 2026-12-04 是周五
-        assert_eq!(next_due_day(&RepeatRule::Weekdays, day("2026-12-04"), day("2026-12-04")), day("2026-12-07"));
+        assert_eq!(
+            next_due_day(&RepeatRule::Weekdays, day("2026-12-04"), day("2026-12-04")),
+            day("2026-12-07")
+        );
     }
 }

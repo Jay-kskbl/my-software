@@ -17,6 +17,7 @@ export interface OpenDayInfo {
   deferred: boolean;
   clock_check_pending: boolean;
   clock_behind_days: number;
+  rollover_waiting: boolean;
   reminder_level: number;
   today_count: number;
   today_chars: number;
@@ -35,6 +36,7 @@ export interface Entry {
   char_count: number;
   text: string;
   deleted_at: number | null;
+  decrypt_failed?: boolean;
 }
 
 export interface Draft {
@@ -59,6 +61,8 @@ export interface TodoDto {
   parent_id: string | null;
   /** 私密且未解锁：除 id / 分组 / 位置外一律为空 */
   locked: boolean;
+  /** 单行密文或 AAD 校验失败（只影响本条，AC-34） */
+  decrypt_failed?: boolean;
   is_private: boolean;
   group: Group | null;
   position: number;
@@ -129,6 +133,7 @@ export interface EngineConfig {
   todo_default_remind_time: string;
   trash_retention_days: number;
   auto_lock_minutes: number;
+  content_protected: boolean;
 }
 
 export type Effect =

@@ -1,0 +1,17 @@
+[2026-12-03T15:33:36.874Z] DR-01(3) after empty-draft kill: textarea.value="" -> PASS
+[2026-12-03T15:33:37.016Z] DR-03 round 1: typed "DR03-竞态-1", Enter at +84ms (<400ms), cleared at +124ms -> killed immediately
+[2026-12-03T15:33:37.905Z] DR-03 round 1 post-kill integrity: integrity_check: ok | user_version: 1 | done
+[2026-12-03T15:33:42.708Z] DR-03 verify round 1: textarea="", "DR03-竞态-1" count=1 -> PASS
+[2026-12-03T15:33:42.837Z] DR-03 round 2: typed "DR03-竞态-2", Enter at +71ms (<400ms), cleared at +117ms -> killed immediately
+[2026-12-03T15:33:43.628Z] DR-03 round 2 post-kill integrity: integrity_check: ok | user_version: 1 | done
+[2026-12-03T15:39:52.901Z] DR-03 verify round 2: textarea="", "DR03-竞态-2" count=1 -> PASS
+[2026-12-03T15:39:53.017Z] DR-03 round 3: typed "DR03-竞态-3", Enter at +78ms (<400ms), cleared at +111ms -> killed immediately
+[2026-12-03T15:39:53.686Z] DR-03 round 3 post-kill integrity: integrity_check: ok | user_version: 1 | done
+[2026-12-03T15:44:13.000Z] NOTE: Concurrent R5 test (INS-07) reset %LOCALAPPDATA%\MyDiary (diary.sqlite CreationTime = 2026/12/3 23:44:13), invalidating round 3 count check
+[2026-12-03T15:44:22.188Z] DR-03 round 4 (on fresh DB): typed "DR03-竞态-4", Enter at +69ms (<400ms), cleared at +102ms -> killed immediately
+[2026-12-03T15:44:22.825Z] DR-03 round 4 post-kill integrity: integrity_check: ok | user_version: 1 | done
+[2026-12-04T01:18:54.000Z] DB inspection after round 4: entries=1 (created_at=1796312662160 = 2026-12-03T15:44:22.160Z), drafts=[] (empty), integrity_check=ok
+
+SUMMARY:
+- DR-01: 通过（强杀恢复 "DR-悬浮草稿" + 清空强杀恢复为空，两次强杀 integrity_check: ok）
+- DR-03: 未测（已完成 3 轮有效竞态：第 1、2、4 轮均 <100ms 提交并强杀，重启输入框为空且该句精确 1 条、库完整；第 3 轮因并行测试 23:44:13 重置库被打断，需无干扰补跑满 5 轮）

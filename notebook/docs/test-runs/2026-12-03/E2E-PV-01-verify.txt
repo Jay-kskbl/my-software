@@ -1,0 +1,3 @@
+PV-01 LOCKED LI: {"innerText":"☾\n一条私密待办 · 解锁后可见","textContent":"☾ 一条私密待办 · 解锁后可见"}
+PV-01 DONE LOCKED: {"innerText":"☾ 一条私密待办 · 解锁后可见","textContent":"☾ 一条私密待办 · 解锁后可见"}
+RESULT PV-01: 通过 | ①未完成占位=true; ②已完成锁后占位=true

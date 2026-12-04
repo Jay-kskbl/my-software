@@ -1,73 +1,54 @@
 # 未执行的测试（未测试 · Not Tested）
 
-> 登记于 2026-12-02（工程骨架与 M1 底座）。实际运行通过后，从本文件中删除对应条目。
+> 初始登记于 2026-12-02（工程骨架与 M1 底座）；**2026-12-03 于 Windows 11 实机更新（两轮测试后）**：
+> - **已实跑通过并从本清单移出的项目**：
+>   1. `diary-core` 全部 **62 个单元测试**：`cargo test -p diary-core` 实跑 **62 passed, 0 failed**（0.13s）；
+>   2. 前端类型检查与构建：`npm run typecheck` **0 错误**、`npm run build` **通过**，悬浮窗 `quick` 产物 gzip 合计 **58.1 KB**（≤ 120 KB 预算）；
+>   3. Rust 全工作区编译：`cargo build -p my-diary` **通过**，生成 `my-diary.exe`；
+>   4. 端到端主窗口核心链路（30 项通过，证据见 [`test-runs/2026-12-03/`](test-runs/2026-12-03/)）：
+>      - 首次三步引导与口令/提示语校验（`INS-02`、`INS-03`）、单实例防重开（`INS-05`）；
+>      - 今日区写入/换行/编辑/Esc 放弃/删除 6 秒撤销/最近删除恢复/20000 字边界（`TD-01`～`TD-05`）、撰写区强杀草稿恢复与库完整性校验（`DR-02`）；
+>      - 往日夜幕与提示语、3/6/9 次退避与重启保持、1 分钟闲置自动落锁与查看日期续期（`HS-01`、`HS-03`、`HS-04`、`HS-05`、`HS-08`）；
+>      - 设置页校验与回退（`SL-11`）；
+>      - 待办增删改/优先级排序/200 字截断/行内编辑 Enter·Esc·失焦/勾选撤销/强杀持久化/本月已完成免口令与重开/逾期分组与角标 `1`·`9+`/子任务联级与 20 上限（`TO-01`～`TO-06`、`TO-08`、`TO-11`）；
+>      - 私密待办未完成与已完成占位、点击占位跳转解锁、解锁后编辑删除（`PV-01`、`PV-04`）；
+>      - 改口令命令、备份恢复单测、高版本 schema 拒启（`BK-03`～`BK-05`）、明文扫描阳性对照（`SC-01`）、篡改待办 `start_date` 触发 AAD 解密失败与恢复（`SC-04`）。
+> - **第 3 轮（2026-12-03，经 Barry 同意改码）已修复并回归通过、从本清单移出**：
+>   - `HS-06`（`BUG-006`）：提示改由往日页持有，解锁后在日期查看页顶部显示「有人在 HH:MM 试过解锁 2 次」，可关闭；
+>   - `PF-03`（`BUG-007`）：dev 构建给 `argon2`/`blake2` 开 `opt-level = 3`，5 次中位数 `520.1 ms`（≤ 1000 ms）；
+>   - `BUG-001`～`BUG-005`：`cargo fmt --all -- --check` exit 0，`cargo clippy --workspace --all-targets -- -D warnings` 0 警告。
 >
-> 两类原因：
-> - **〔工具〕**：本机没有 Rust 工具链和 npm 依赖，Barry 决定本轮不安装，代码未编译、测试未运行；
-> - **〔实机〕**：需要 Windows 10 / 11 实机（DPAPI、系统事件、WebView2、输入法、多屏等），在 Mac 上无法执行。
+> - **第 4 轮（2026-12-03，经 Barry 同意）完成 §5.14 全部 12 处代码对齐修复、`npm run tauri build` 发布打包与 release 版 KDF 耗时测量**：
+>   - `diary-core` 单元测试增至 **65/65 通过**（新增单行 AAD 隔离与改日界线过渡态 3 个回归单测）；`cargo fmt --check`、`clippy -D warnings`、`typecheck`、`npm run build`、`cargo build` 全绿；
+>   - release 安装包构建成功（`My Diary_0.1.0_x64-setup.exe`，`2.64 MB`）；release 模式 `KdfParams::default()`（64 MiB / t=3 / p=1）5 次解密中位数 **`137.0 ms`**（远低于 1000 ms）。
+> - **第 5 轮（2026-12-03，方案 A 真实前台桌面 + WebView2 CDP `9222` 联调，经 Barry 同意修复 `BUG-008`）新增 18 项端到端通过并从本清单移出**：
+>   - 托盘与安装交互：`INS-01`（零窗口启动 + 月牙图标与悬停「My Diary」）、`INS-06`（右键 5 项菜单、左键两次切换、退出进程）、`HS-07③`（托盘「锁定往日」，`HS-07` 全 4 步通过）；
+>   - 悬浮输入条全链路：`QB-01`～`QB-07`（热键呼出自动聚焦隐藏、`ZQX-Q-7341` 提交与纯空格拦截、8 行滚动与底边 0px 向上增高、抽屉空态/最近 5 条/Esc/跳今日页、徽标拖动与双击不最大化、待办条优先级/`›` 切换/隐藏复位/跳待办高亮、勾选 1.2s 切换与撤销）；
+>   - 私密待办、权限与安全：`PV-02`（悬浮条隐私密项）、`PV-03`（私密待办到点占位卡）、`PV-05⑤`（悬浮条调 `todo_toggle` 私密项被拒，全 6 步通过）、`SC-02`（全 5 类 `E/Q/D/T/P` 运行中+停机双扫仅命中 `ZQX-H-7341`）、`SC-05`（悬浮条/提醒窗越权全被 Tauri ACL 拒绝）；
+>   - 前台到点提醒与草稿、内存：`TO-12`（在线 5 条合并单窗不抢焦点 + 离线到点重启合并）、`DR-01`（悬浮条草稿强杀恢复与清空强杀为空）、`PF-01`（全 4 点完成：托盘 `2.11–2.16 MB`、悬浮条显示 `112.83 MB`、隐藏 60s `120.32 MB`、主窗 `93.86 MB`）；
+>   - 同步检出并经授权修复关闭 1 个严重并发缺陷 **`BUG-008`**（提醒窗并发双建导致孤儿窗报 `failed to acquire webview reference`；L0/L1 65/65/L2 全绿，详见 [`changes/2026-12-03-修复BUG-008提醒窗并发竞态.md`](changes/2026-12-03-修复BUG-008提醒窗并发竞态.md)）；
+>   - 当前 §5 累计：**50 通过 / 0 失败 / 3 阻塞 / 41 未测**，剩余 44 项详见 **[`docs/to-test.md`](to-test.md)**。
 >
-> 本轮做过的代替检查（下文用编号引用）：
-> - **〔A〕** 子代理按所列依赖版本的真实 API 逐文件静态复核；单测断言逐条推导，结论为可以通过；
-> - **〔B〕** JSON 解析检查：`package.json`、`tsconfig.json`、`tauri.conf.json`、3 个 capability 文件全部通过；
-> - **〔C〕** 脚本交叉核对：`build.rs` 60 条命令 = `lib.rs` 的 `generate_handler!`；`ipc.ts` 用到的命令名全部在清单中；capability 的 `allow-*` 全部有效；
-> - **〔D〕** `scripts/gen_icons.py` 实际运行成功，生成的 PNG / ICO 可被识别，并目视检查过。
+> 以下为当前**仍未完成全量实测或受限于前台桌面/管理员时钟/第二账户**的项目（详细分批计划与清单见 [`docs/to-test.md`](to-test.md)）。
 
-## 一、`diary-core` 单元测试（共 62 个）〔工具〕
+## 一、编译与静态检查遗留项
 
-运行方式：`cargo test -p diary-core`。代替检查：〔A〕。
+- 无（L0～L2、65/65 单测、release 模式 KDF 耗时均已通过；注：发布前需重新 `npm run tauri build` 将 `BUG-008` 修复打入 NSIS 安装包）。
 
-| 模块 | 测试函数 | 对应验收 / 规则 |
+## 二、端到端与实机交互未完项（需真实前台桌面或管理员改时钟）
+
+| 测试内容 | 对应验收 / 用例 | 当前真实状态 |
 | --- | --- | --- |
-| `time.rs` | `logical_date_respects_rollover`、`moment_offset_roundtrip` | §3.1.1 日界线 |
-| `crypto.rs` | `roundtrip_and_aad_binding`、`ciphertext_has_no_plaintext`、`packed_roundtrip` | AC-06、AC-20 |
-| `envelope.rs` | `password_unlock_and_change`、`short_password_rejected`、`protector_and_machine_change`、`recovery_code_unlocks`、`pin_is_machine_bound`、`save_and_load_roundtrip` | AC-16（换机）、AC-17、AC-18 的信封部分、D1 |
-| `store/mod.rs` | `migrates_to_latest_and_is_idempotent`、`refuses_newer_schema`、`app_state_roundtrip` | §4.7 迁移 |
-| `entries.rs` | `insert_list_update_delete_restore`、`tampered_date_fails_to_decrypt`、`plaintext_not_in_database_bytes`、`move_to_date_reencrypts` | AC-01、AC-06、AC-19（删除 / 恢复）、AC-20 |
-| `drafts.rs` | `save_keeps_started_at_and_clears_on_empty` | AC-15（草稿部分） |
-| `reconcile.rs` | `advances_across_midnight`、`rollover_hour_four`、`writing_across_midnight_defers_seal`、`deferral_ends_after_idle_or_two_hours`、`clock_set_back_keeps_open_day`、`forward_jump_while_running_needs_confirmation`、`resume_after_long_sleep_is_not_a_jump`、`noon_makeup_silences_evening`、`ignored_noon_reminds_again_at_evening`、`boot_in_evening_only_shows_evening_once`、`first_day_has_no_reminder_for_yesterday`、`rest_mark_and_mute_silence`、`three_level_backoff`、`made_up_resets_streak`、`todo_reminders_fire_once_and_merge`、`rebase_rejects_later_entries` | AC-03、AC-04、AC-07、AC-08、AC-09、AC-10、AC-11、AC-31（核心部分）、§3.1.3 第 6 条 |
-| `todos/model.rs` | `patch_distinguishes_missing_and_null` | §3.10.2 |
-| `todos/arrange.rs` | `groups_and_order`、`rollover_four_keeps_late_night_in_yesterday`、`focus_skips_private_and_later` | §3.10.4、AC-29（选取逻辑） |
-| `todos/repeat.rs` | `parse_and_format`、`weekly_mon_wed_examples`、`daily_and_weekdays` | AC-30（计算部分） |
-| `todos/repo.rs` | `create_list_and_private_hiding`、`text_is_single_line_and_bounded`、`crossing_midnight_changes_nothing`、`repeat_completion_spawns_next_once`、`early_completion_moves_to_next_matching_day`、`uncomplete_retracts_untouched_successor`、`subtasks_cascade_on_complete_undo_and_delete`、`snooze_is_capped_at_three`、`tampered_start_date_fails_to_decrypt`、`reorder_reassigns_positions` | AC-26、AC-27、AC-30、AC-31（稍后封顶）、AC-33、AC-34（前半） |
-| `unlock.rs` | `backoff_schedule`、`failures_then_success`、`idle_lock` | AC-25、§3.3.2 闲置落锁 |
-| `guard.rs` | `channels_and_open_day` | §4.6 |
-| `backup.rs` | `backup_restore_on_new_machine` | AC-16、AC-24、AC-34（后半）的最小链路 |
-| `actor.rs` | `serializes_calls_and_survives_panic` | §4.7 单写连接 |
-| `service.rs` | `today_is_open_yesterday_is_sealed`、`private_todo_guard`、`makeup_token_flow`、`dpapi_failure_needs_recovery` | AC-01、AC-02、AC-03、AC-19（补记部分，含过期卡被拒）、AC-28、§6.5 |
+| 开机自启注销重登、改码后未引导热键重定向 | §3.3.1、§3.9（`INS-04②`、`INS-07` 新行为） | `INS-04①` 注册表项已过，剩步骤 ② 注销重登；`INS-07` 改码前旧行为已过，改码后跳主窗引导页新行为待前台复检 |
+| 悬浮条 0.4 秒提交竞态满 5 轮连测 | AC-15（`DR-03`） | 已完成 3 轮有效竞态均通过（`<100ms` 提交强杀后输入框为空且恰好 1 条、`integrity_check: ok`）；第 3 轮因并行测试重置库被打断，待无干扰连跑 5 轮收口 |
+| 跨日封存、延后封存、时钟回拨/前跳 36h、自定义日界线、回收站到期清理、往日真实 D-1/D-2 条目与 `entry_date` 篡改、漏记提醒与三级降频、待办跨日/重复/稍后上限 | AC-03、AC-04、AC-07～11、AC-19、AC-20、AC-27、AC-30～32（`TD-06`、`HS-02` 缺 D-1、`SL-01`～`10`、`RM-01`～`11`、`TO-07/09/10/13/14`、`SC-03`、`SC-06`） | 核心逻辑单测已全绿；真机跨日需关闭自动对时并在管理员 PowerShell 执行 `Set-Date` |
 
-## 二、编译与构建〔工具〕
+## 三、Windows 实机与多账户专项
 
-| 测试内容 | 运行方式 | 代替检查 |
+| 测试内容 | 对应验收 / 探针 | 当前真实状态 |
 | --- | --- | --- |
-| Rust 工作区能否编译（含 `src-tauri`、`tauri-build` 的权限生成） | `cargo build`（先 `npm run build` 生成 `dist/`） | 〔A〕〔C〕 |
-| `clippy` 无警告 | `cargo clippy --all-targets` | 无 |
-| 前端类型检查（strict、`noUnusedLocals`） | `npm run typecheck` | 〔A〕（已改掉报告的未用常量） |
-| 前端生产构建（三入口、Tailwind `@apply`） | `npm run build` | 〔A〕 |
-| 悬浮窗入口 bundle ≤ 120 KB gzip | `npm run build` 后检查 `dist` | 无（M0 / CI 项） |
-
-## 三、端到端（`npm run tauri dev`）〔工具〕〔实机〕
-
-| 测试内容 | 对应验收 | 代替检查 |
-| --- | --- | --- |
-| 零窗口启动、托盘出现，首次打开主窗口进入三步引导，完成后今日页可用 | §3.3.1 | 〔A〕 |
-| 悬浮条记一条 → 今日页出现；编辑、删除、6 秒撤销、最近删除恢复 | AC-01、AC-19 | 〔A〕 |
-| 进入往日出现夜幕，口令错误 3 次进入等待，正确后可按日期查看；关闭主窗口即落锁 | AC-02、AC-25 | 〔A〕 |
-| 待办新增 / 勾选 / 撤销 / 改字 / 删除，私密占位与解锁后可见；悬浮条待办条勾选与「›」 | AC-26、AC-28、AC-29 | 〔A〕 |
-| 补记卡弹出、就地补记、10 分钟内更正 / 撤销、稍后 / 无事可记 / 今天不再提醒；待办到点卡 | AC-04、AC-19、AC-31 | 〔A〕 |
-| 跨过日界线时今日页刷新、过期补记卡被作废 | AC-03 | 〔A〕 |
-| 草稿强杀后恢复；提交后草稿不再被写回 | AC-15 | 〔A〕 |
-
-## 四、Windows 实机项〔实机〕
-
-| 测试内容 | 对应验收 / 探针 | 代替检查 |
-| --- | --- | --- |
-| DPAPI 包裹 / 解包；同库换 Windows 账户或换机后进入「恢复数据访问」并凭口令恢复 | AC-16、§6.5、P5 | 〔A〕（FFI 签名与 SDK 一致）；核心逻辑用模拟保护器写了单测（未运行） |
-| 睡眠 / 休眠唤醒触发 `Resume`，不被误判为时钟前跳；Win+L 落锁、解锁后 reconcile | AC-09、AC-10、§3.3.2 | 〔A〕（常量与 SDK 一致） |
-| 勿扰检测：全屏游戏、PPT 放映、安静时段不弹提醒，退出后补弹 | AC-12 | 〔A〕 |
-| 透明悬浮窗：命中区域、阴影、DPI 100 / 125 / 150 / 200%、多屏拔插、右下角位置是否避开任务栏 | AC-14、P3 | 无 |
-| 输入法组词中按 Enter 不提交（微软拼音 / 搜狗 / 五笔） | AC-13、P4 | 〔A〕 |
-| 悬浮条徽标：单击拖动、双击打开主窗口（复核第 5 条改法需确认） | §3.2.1 | 〔A〕 |
-| 单实例（二次启动打开主窗口）、托盘菜单各项、`Ctrl+Alt+D` 呼出 / 隐藏、开机自启 | §2 进程底座 | 〔A〕 |
-| 「录屏时隐藏日记窗口」（`content_protected`）在屏幕共享 / 截图中生效 | AC-22 | 无 |
-| 提醒窗口不抢焦点地弹出 | §3.4.2 | 无 |
-| 内存与热键延迟预算（托盘空闲 ≤ 50 MB、悬浮窗 ≤ 150 MB、热键 → 可输入） | §4.8、P1、P2、AC-21 | 无（M0 探针） |
+| 换 Windows 账户（「测试 B」）DPAPI 失效后凭口令 / 恢复码恢复 | AC-16、AC-18（`BK-01`、`BK-02`） | **阻塞**：本机无测试账户 B（核心单测已通过） |
+| 睡眠 / 休眠唤醒触发 `Resume`（含虚拟机休眠 3 天） | AC-03、AC-09、AC-10（`SY-03`、`SY-04`、`SY-05`） | `SY-05` **阻塞**（无虚拟机，单测已通过）；`SY-03`/`SY-04` 需真机睡眠 |
+| `Win+L` 锁屏落锁、真实中文输入法（微软拼音/搜狗/五笔）、全屏游戏/PPT/F11/勿扰检测、DPI 100/125/150/200% 与多屏外沿命中 | AC-12、AC-13、AC-14、§3.3.2（`SY-01`、`SY-02`、`SY-06`、`SY-07`） | 待人工在前台桌面实测 |
+| 录屏隐藏 `Win+Shift+S` / 会议共享目视确认与设置开关切换 | AC-22（`SC-07`） | 内核探针已确认主窗口默认 `0x11`、关 `0x0`、重开 `0x11`；待人工三窗截屏/共享目视 |
+| 性能探针 P2（60 fps 热键延迟冷建/预热各 20 次） | §4.8 P2（`PF-02`） | `PF-01` 全 4 点已实测通过；`PF-02` 待人工 60 fps 录屏数帧测量 |

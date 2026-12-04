@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-reminder-pending"
+description = "Enables the reminder_pending command without any pre-configured scope."
+commands.allow = ["reminder_pending"]
+
+[[permission]]
+identifier = "deny-reminder-pending"
+description = "Denies the reminder_pending command without any pre-configured scope."
+commands.deny = ["reminder_pending"]

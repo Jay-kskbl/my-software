@@ -10,6 +10,7 @@
     "core:window:allow-start-dragging",
     "allow-app-status",
     "allow-open-day-info",
+    "allow-force-advance",
     "allow-today-list",
     "allow-today-create",
     "allow-today-update",

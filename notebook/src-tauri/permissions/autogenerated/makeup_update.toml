@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-makeup-update"
+description = "Enables the makeup_update command without any pre-configured scope."
+commands.allow = ["makeup_update"]
+
+[[permission]]
+identifier = "deny-makeup-update"
+description = "Denies the makeup_update command without any pre-configured scope."
+commands.deny = ["makeup_update"]

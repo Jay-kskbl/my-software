@@ -15,9 +15,11 @@ use tauri::{Manager, RunEvent, WindowEvent};
 
 /// 默认全局快捷键 `Ctrl+Alt+D`（自定义与冲突提示在 M5）。
 fn register_hotkey(app: &tauri::AppHandle) -> Result<(), Box<dyn std::error::Error>> {
-    use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
+    use tauri_plugin_global_shortcut::{
+        Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState,
+    };
     let quick = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::ALT), Code::KeyD);
-    let target = quick.clone();
+    let target = quick;
     app.plugin(
         tauri_plugin_global_shortcut::Builder::new()
             .with_handler(move |app, shortcut, event| {
@@ -46,17 +48,25 @@ pub fn run() {
         ))
         .setup(|app| {
             let handle = app.handle().clone();
-            state::init(&handle)?;
-            tray::create(&handle)?;
-            register_hotkey(&handle)?;
-            engine::start(&handle);
+            if state::init(&handle)? {
+                tray::create(&handle)?;
+                register_hotkey(&handle)?;
+                engine::start(&handle);
+            } else {
+                // 打开数据库失败（如版本过高，BK-05）：不驻留托盘、不启动引擎，直接打开主窗口提示用户
+                windows::show_main(&handle, None)?;
+            }
             Ok(())
         })
         .on_window_event(|window, event| {
             // 关闭主窗口即销毁 WebView 并落锁（§3.3.2）
             if let WindowEvent::Destroyed = event {
-                if window.label() == windows::MAIN {
+                if window.label() == windows::MAIN
+                    && window.app_handle().state::<state::AppState>().is_ready()
+                {
                     engine::lock_history(window.app_handle());
+                } else if window.label() == windows::REMINDER {
+                    windows::repump_if_pending(window.app_handle());
                 }
             }
         })
@@ -124,10 +134,10 @@ pub fn run() {
         ])
         .build(tauri::generate_context!())
         .expect("My Diary 启动失败")
-        .run(|_app, event| {
-            // 托盘常驻：关掉最后一个窗口不退出；托盘「退出」走 app.exit(0)（带退出码）
+        .run(|app, event| {
+            // 托盘常驻：关掉最后一个窗口不退出；启动失败仅展示错误页时，关闭窗口直接退出
             if let RunEvent::ExitRequested { api, code, .. } = event {
-                if code.is_none() {
+                if code.is_none() && app.state::<state::AppState>().is_ready() {
                     api.prevent_exit();
                 }
             }

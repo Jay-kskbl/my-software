@@ -1,0 +1,9 @@
+{
+  "recoveredVal": "DR-悬浮草稿",
+  "afterClearVal": "",
+  "draftAfterClear": {
+    "ok": true,
+    "value": null
+  },
+  "chk": "integrity_check: ok\r\nuser_version: 1\r\ndone"
+}

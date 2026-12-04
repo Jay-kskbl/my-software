@@ -70,6 +70,9 @@ mod tests {
             require_open_day(day("2026-11-30"), day("2026-12-01")),
             Err(CoreError::Sealed)
         ));
-        assert!(matches!(require_unlocked(&Access::Locked), Err(CoreError::Locked)));
+        assert!(matches!(
+            require_unlocked(&Access::Locked),
+            Err(CoreError::Locked)
+        ));
     }
 }

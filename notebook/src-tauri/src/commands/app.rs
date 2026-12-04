@@ -4,6 +4,7 @@ use super::channel;
 use crate::engine;
 use crate::error::{CmdError, CmdResult};
 use crate::state::AppState;
+use crate::windows;
 use chrono::NaiveDate;
 use diary_core::backup::Secret;
 use diary_core::config::EngineConfig;
@@ -97,14 +98,22 @@ pub async fn recover_access(
 }
 
 #[tauri::command]
-pub async fn open_day_info(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>) -> CmdResult<OpenDayInfo> {
+pub async fn open_day_info(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+) -> CmdResult<OpenDayInfo> {
     channel(&window)?;
     state.call(&app, |c| c.open_day_info()).await
 }
 
 /// 「时间没问题，继续」（§3.1.3 第 5 条）。
 #[tauri::command]
-pub async fn confirm_clock(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>) -> CmdResult<Vec<Effect>> {
+pub async fn confirm_clock(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+) -> CmdResult<Vec<Effect>> {
     channel(&window)?;
     let fx = state.call(&app, |c| c.confirm_clock()).await?;
     engine::dispatch(&app, fx.clone());
@@ -113,7 +122,11 @@ pub async fn confirm_clock(app: AppHandle, window: WebviewWindow, state: State<'
 
 /// 「改记到新的一天」（§3.1.3 第 3 条）。
 #[tauri::command]
-pub async fn force_advance(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>) -> CmdResult<Vec<Effect>> {
+pub async fn force_advance(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+) -> CmdResult<Vec<Effect>> {
     channel(&window)?;
     let fx = state.call(&app, |c| c.force_advance()).await?;
     engine::dispatch(&app, fx.clone());
@@ -121,7 +134,11 @@ pub async fn force_advance(app: AppHandle, window: WebviewWindow, state: State<'
 }
 
 #[tauri::command]
-pub async fn resume_reminders(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>) -> CmdResult<()> {
+pub async fn resume_reminders(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+) -> CmdResult<()> {
     let ch = channel(&window)?;
     state.call(&app, move |c| c.resume_reminders(ch)).await
 }
@@ -139,7 +156,12 @@ pub async fn settings_set(
     config: EngineConfig,
 ) -> CmdResult<()> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.update_settings(ch, config)).await
+    let protect = config.content_protected;
+    state
+        .call(&app, move |c| c.update_settings(ch, config))
+        .await?;
+    windows::apply_content_protection(&app, protect);
+    Ok(())
 }
 
 /// 「设置 → 高级 → 重置日期基准」（需解锁）。

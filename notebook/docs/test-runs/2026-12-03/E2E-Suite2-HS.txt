@@ -1,0 +1,66 @@
+[2026-12-03T08:12:30.036Z] === Setup [E0] for HS-01 / HS-02 / HS-06 / HS-07 ===
+[2026-12-03T08:12:34.650Z] === Starting HS-01 ===
+[2026-12-03T08:12:35.171Z] RESULT HS-01: 通过 | 夜幕无日期/条数=true; 今日/待办切换=true/true; 提示语=true
+[2026-12-03T08:12:35.171Z] === Starting HS-06 ===
+[2026-12-03T08:12:41.713Z] RESULT HS-06: 失败 | 解锁后页面持续可见提示=false; MutationObserver捕获闪现=[] (验证 §5.14 第2条：access-changed 卸载 Veil 导致失败提示不可见)
+[2026-12-03T08:12:41.713Z] === Starting HS-02 ===
+[2026-12-03T08:12:41.718Z] RESULT HS-02: 部分通过(无D-1真实条目) | 默认日期=2026-12-02(期望2026-12-02), max=2026-12-02, 锁钮=已解锁 15 分, 含已封存与星期=true; 注: 尚未改时钟制造D-1真实条目
+[2026-12-03T08:12:41.718Z] === Starting HS-07 ===
+[2026-12-03T08:12:46.305Z] SC-07 real EnumWindows probe: hwnd=23267774 vis=False aff=0x0 title=Tooltip; hwnd=1902978 vis=True aff=0x0 title=; hwnd=4131702 vis=True aff=0x0 title=; hwnd=1313714 vis=False aff=0x0 title=CiceroUIWndFrame; hwnd=723768 vis=False aff=0x0 title=TF_FloatingLangBar_WndTitle; hwnd=1117050 vis=True aff=0x11 title=My Diary; hwnd=1837910 vis=False aff=0x0 title=MyDiarySystemEvents; hwnd=1837934 vis=False aff=0x0 title=; hwnd=4000330 vis=False aff=0x0 title=; hwnd=6621152 vis=True aff=0x0 title=com.barry.mydiary-siw; hwnd=1313644 vis=True aff=0x0 title=; hwnd=1836588 vis=False aff=0x0 title=; hwnd=527144 vis=False aff=0x0 title=MSCTFIME UI; hwnd=3148526 vis=False aff=0x0 title=Default IME; hwnd=6752136 vis=False aff=0x0 title=Default IME
+[2026-12-03T08:12:47.043Z] HS-07 WM_CLOSE sent: hwnd=23267774 vis=False aff=0x0 title=Tooltip; hwnd=1902978 vis=True aff=0x0 title=; hwnd=4131702 vis=True aff=0x0 title=; hwnd=1313714 vis=False aff=0x0 title=CiceroUIWndFrame; hwnd=723768 vis=False aff=0x0 title=TF_FloatingLangBar_WndTitle; hwnd=1117050 vis=True aff=0x11 title=My Diary; hwnd=1837910 vis=False aff=0x0 title=MyDiarySystemEvents; hwnd=1837934 vis=False aff=0x0 title=; hwnd=4000330 vis=False aff=0x0 title=; hwnd=6621152 vis=True aff=0x0 title=com.barry.mydiary-siw; hwnd=1313644 vis=True aff=0x0 title=; hwnd=1836588 vis=False aff=0x0 title=; hwnd=527144 vis=False aff=0x0 title=MSCTFIME UI; hwnd=3148526 vis=False aff=0x0 title=Default IME; hwnd=6752136 vis=False aff=0x0 title=Default IME
+[2026-12-03T08:12:51.098Z] RESULT HS-07: 部分通过(①②④;差③托盘菜单) | ①侧栏锁钮=true; ②页面锁定往日=true; ④关闭主窗口重开落锁=true; ③托盘「锁定往日」待人工点托盘
+[2026-12-03T08:12:51.098Z] === Starting HS-03 & HS-04 ===
+[2026-12-03T08:13:04.469Z] HS-03 fail 3: 30s -> 28s (waiting for 30s expiry...)
+[2026-12-03T08:13:32.015Z] RESULT HS-03: 通过 | 第1次晃动=true, 第3次禁用并倒数(30s->28s), 30s后恢复输入=true
+[2026-12-03T08:13:37.245Z] HS-04 fail 6: 60s (waiting 60s...)
+[2026-12-03T08:14:42.857Z] HS-04 fail 9: 120s
+[2026-12-03T08:14:42.857Z] RESULT HS-04: 通过 | 第4次还可尝试2次=true; 第6次等待=60s; 第9次等待=120s
+[2026-12-03T08:14:42.857Z] === Starting HS-05 ===
+[2026-12-03T08:14:56.734Z] HS-05 after restart remaining wait: 27s (waiting...)
+[2026-12-03T08:15:25.334Z] RESULT HS-05: 通过 | 重启后正确口令仍被退避阻拦(剩余27s), 失败次数仍为3(未多记), 等待结束后解锁成功=true
+[2026-12-03T08:15:25.335Z] === Starting HS-08 ===
+[2026-12-03T08:15:27.440Z] HS-08 ① waiting for 1-1.5 min idle auto-lock...
+[2026-12-03T08:16:55.862Z] HS-08 ① auto-locked after 88.4s
+[2026-12-03T08:17:37.602Z] HS-08 ② switched date to 2026-12-01 at 40s (still unlocked)
+[2026-12-03T08:18:17.609Z] HS-08 ② switched date to 2026-11-30 at 80s (still unlocked)
+[2026-12-03T08:18:57.622Z] HS-08 ② switched date to 2026-11-29 at 120s (still unlocked)
+[2026-12-03T08:19:37.632Z] HS-08 ② switched date to 2026-11-28 at 160s (still unlocked)
+[2026-12-03T08:19:57.639Z] HS-08 ② at 180s stillUnlocked=true; now waiting for post-activity auto-lock...
+[2026-12-03T08:20:55.907Z] HS-08 ② auto-locked 58.3s after stopping (20s already elapsed since last switch -> total 78.3s)
+[2026-12-03T08:20:55.907Z] RESULT HS-08: 通过 | ①无操作 88.4s 自动落锁; ②每40s换日期持续3分钟保持解锁=true, 停止操作后约 78.3s 落锁
+
+SUMMARY:
+{
+  "HS-01": {
+    "status": "通过",
+    "detail": "夜幕无日期/条数=true; 今日/待办切换=true/true; 提示语=true"
+  },
+  "HS-06": {
+    "status": "失败",
+    "detail": "解锁后页面持续可见提示=false; MutationObserver捕获闪现=[] (验证 §5.14 第2条：access-changed 卸载 Veil 导致失败提示不可见)"
+  },
+  "HS-02": {
+    "status": "部分通过(无D-1真实条目)",
+    "detail": "默认日期=2026-12-02(期望2026-12-02), max=2026-12-02, 锁钮=已解锁 15 分, 含已封存与星期=true; 注: 尚未改时钟制造D-1真实条目"
+  },
+  "HS-07": {
+    "status": "部分通过(①②④;差③托盘菜单)",
+    "detail": "①侧栏锁钮=true; ②页面锁定往日=true; ④关闭主窗口重开落锁=true; ③托盘「锁定往日」待人工点托盘"
+  },
+  "HS-03": {
+    "status": "通过",
+    "detail": "第1次晃动=true, 第3次禁用并倒数(30s->28s), 30s后恢复输入=true"
+  },
+  "HS-04": {
+    "status": "通过",
+    "detail": "第4次还可尝试2次=true; 第6次等待=60s; 第9次等待=120s"
+  },
+  "HS-05": {
+    "status": "通过",
+    "detail": "重启后正确口令仍被退避阻拦(剩余27s), 失败次数仍为3(未多记), 等待结束后解锁成功=true"
+  },
+  "HS-08": {
+    "status": "通过",
+    "detail": "①无操作 88.4s 自动落锁; ②每40s换日期持续3分钟保持解锁=true, 停止操作后约 78.3s 落锁"
+  }
+}

@@ -19,7 +19,9 @@ pub async fn makeup_submit(
     text: String,
 ) -> CmdResult<MakeupReceipt> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.makeup_submit(ch, day, &text)).await
+    state
+        .call(&app, move |c| c.makeup_submit(ch, day, &text))
+        .await
 }
 
 #[tauri::command]
@@ -31,18 +33,30 @@ pub async fn makeup_update(
     text: String,
 ) -> CmdResult<()> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.makeup_update(ch, &token, &text)).await
+    state
+        .call(&app, move |c| c.makeup_update(ch, &token, &text))
+        .await
 }
 
 #[tauri::command]
-pub async fn makeup_undo(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>, token: String) -> CmdResult<()> {
+pub async fn makeup_undo(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+    token: String,
+) -> CmdResult<()> {
     let ch = channel(&window)?;
     state.call(&app, move |c| c.makeup_undo(ch, &token)).await
 }
 
 /// 「昨天无事可记」。
 #[tauri::command]
-pub async fn mark_rest(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>, day: NaiveDate) -> CmdResult<()> {
+pub async fn mark_rest(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+    day: NaiveDate,
+) -> CmdResult<()> {
     let ch = channel(&window)?;
     state.call(&app, move |c| c.mark_rest(ch, day)).await
 }
@@ -56,7 +70,9 @@ pub async fn mute_today_reminder(
     day: NaiveDate,
 ) -> CmdResult<()> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.mute_today_reminder(ch, day)).await
+    state
+        .call(&app, move |c| c.mute_today_reminder(ch, day))
+        .await
 }
 
 /// 「稍后」：午间卡等 20:00；晚间卡改为不再提醒。
@@ -69,7 +85,9 @@ pub async fn reminder_later(
     slot: Slot,
 ) -> CmdResult<()> {
     let ch = channel(&window)?;
-    state.call(&app, move |c| c.reminder_later(ch, day, slot)).await
+    state
+        .call(&app, move |c| c.reminder_later(ch, day, slot))
+        .await
 }
 
 /// 提醒窗口加载后取当前要显示的卡（日记补记卡优先）。

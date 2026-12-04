@@ -42,16 +42,31 @@ fn heartbeat_loop(app: AppHandle) {
         if gap > LONG_GAP {
             thread::sleep(RESUME_GRACE);
         }
-        let resumed = app.state::<AppState>().resume_seen.swap(false, Ordering::SeqCst);
-        run_reconcile(&app, if resumed { Trigger::Resume } else { Trigger::Heartbeat });
+        let resumed = app
+            .state::<AppState>()
+            .resume_seen
+            .swap(false, Ordering::SeqCst);
+        run_reconcile_inner(
+            &app,
+            if resumed {
+                Trigger::Resume
+            } else {
+                Trigger::Heartbeat
+            },
+            false,
+        );
         windows::pump_reminders(&app);
     }
 }
 
 pub fn run_reconcile(app: &AppHandle, why: Trigger) {
+    run_reconcile_inner(app, why, true);
+}
+
+fn run_reconcile_inner(app: &AppHandle, why: Trigger, spawn_pump: bool) {
     let state = app.state::<AppState>();
     match state.call_blocking(app, move |core| core.reconcile(why)) {
-        Ok(fx) => dispatch(app, fx),
+        Ok(fx) => dispatch_inner(app, fx, spawn_pump),
         Err(e) => eprintln!("[engine] reconcile 失败：{}", e.code),
     }
 }
@@ -59,18 +74,22 @@ pub fn run_reconcile(app: &AppHandle, why: Trigger) {
 /// 系统事件回调（在平台事件线程上被调用；耗时操作另起线程，不阻塞消息循环）。
 pub fn on_system_event(app: &AppHandle, ev: SystemEvent) {
     let app = app.clone();
-    let _ = thread::Builder::new().name("diary-sysevent".into()).spawn(move || match ev {
-        SystemEvent::Resume => {
-            app.state::<AppState>().resume_seen.store(true, Ordering::SeqCst);
-            run_reconcile(&app, Trigger::Resume);
-            windows::pump_reminders(&app);
-        }
-        SystemEvent::SessionLock => lock_history(&app),
-        SystemEvent::SessionUnlock => {
-            run_reconcile(&app, Trigger::SessionUnlock);
-            windows::pump_reminders(&app);
-        }
-    });
+    let _ = thread::Builder::new()
+        .name("diary-sysevent".into())
+        .spawn(move || match ev {
+            SystemEvent::Resume => {
+                app.state::<AppState>()
+                    .resume_seen
+                    .store(true, Ordering::SeqCst);
+                run_reconcile_inner(&app, Trigger::Resume, false);
+                windows::pump_reminders(&app);
+            }
+            SystemEvent::SessionLock => lock_history(&app),
+            SystemEvent::SessionUnlock => {
+                run_reconcile_inner(&app, Trigger::SessionUnlock, false);
+                windows::pump_reminders(&app);
+            }
+        });
 }
 
 /// 落锁往日（关闭主窗口、Win+L、托盘「锁定往日」）。
@@ -93,6 +112,10 @@ pub fn after_call(app: &AppHandle, fx: Vec<Effect>, unlocked: bool) {
 
 /// 广播效果；提醒类效果入队，再（在另一个线程里）尝试弹出提醒卡。
 pub fn dispatch(app: &AppHandle, fx: Vec<Effect>) {
+    dispatch_inner(app, fx, true);
+}
+
+fn dispatch_inner(app: &AppHandle, fx: Vec<Effect>, spawn_pump: bool) {
     if fx.is_empty() {
         return;
     }
@@ -119,7 +142,7 @@ pub fn dispatch(app: &AppHandle, fx: Vec<Effect>) {
             _ => {}
         }
     }
-    if queued {
+    if queued && spawn_pump {
         // 不在 DB 调用栈里直接建窗口，避免与正在等待的命令互相阻塞
         let app = app.clone();
         let _ = thread::Builder::new()

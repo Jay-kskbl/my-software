@@ -1,0 +1,78 @@
+[2026-12-04T01:21:19.180Z] Environment precheck: isAdmin=true, quns=5 (5=可接收通知), fg=199096|����Ա: Windows PowerShell
+[2026-12-04T01:21:20.842Z] === INS-07: 首次引导前 Ctrl+Alt+D 不可打开悬浮条 ===
+[2026-12-04T01:21:37.455Z] RESULT INS-07: 失败 | 异常: Timed out waiting for CDP target: /windows/main/index.html
+[2026-12-04T01:21:37.456Z] === QB-01: Ctrl+Alt+D 呼出、自动聚焦、置顶、再按隐藏 ===
+[2026-12-04T01:21:55.400Z] RESULT QB-01: 失败 | 异常: Timed out waiting for CDP target: /windows/quick/index.html
+[2026-12-04T01:21:55.400Z] === QB-02: 悬浮条 Enter 提交、空白拦截、同步今日页 ===
+[2026-12-04T01:21:56.454Z] RESULT QB-02: 失败 | 异常: Cannot read properties of null (reading 'clickButtonText')
+[2026-12-04T01:21:56.455Z] === QB-03: Shift+Enter 8行、自动增高底边不动、Esc 隐藏保字 ===
+[2026-12-04T01:21:57.014Z] RESULT QB-03: 失败 | 异常: Cannot read properties of null (reading 'clickSelector')
+[2026-12-04T01:21:57.015Z] === QB-04: 抽屉最近 5 条、Esc 收起、打开完整日记 ===
+[2026-12-04T01:21:57.015Z] RESULT QB-04: 失败 | 异常: Cannot read properties of null (reading 'tauriInvoke')
+[2026-12-04T01:21:57.016Z] === QB-06: 悬浮条待办条、›换条、隐藏重置、点击跳转高亮 ===
+[2026-12-04T01:21:57.016Z] RESULT QB-06: 失败 | 异常: Cannot read properties of null (reading 'tauriInvoke')
+[2026-12-04T01:21:57.017Z] === QB-07: 悬浮条待办勾选与 1.2s 内撤销 ===
+[2026-12-04T01:21:59.490Z] RESULT QB-07: 失败 | 异常: Cannot read properties of null (reading 'waitFor')
+[2026-12-04T01:21:59.491Z] === PV-02 & PV-05⑤: 仅私密待办时悬浮条无待办条且拒绝 todo_toggle ===
+[2026-12-04T01:21:59.497Z] RESULT PV-02: 失败 | 异常: Cannot read properties of null (reading 'tauriInvoke')
+[2026-12-04T01:21:59.498Z] === TO-12 + SC-05①②③ + SC-07(三窗affinity) ===
+[2026-12-04T01:21:59.500Z] RESULT TO-12: 失败 | 异常: Cannot read properties of null (reading 'tauriInvoke')
+[2026-12-04T01:21:59.505Z] === PV-03: 私密待办到点卡仅显示占位无勾选钮 ===
+[2026-12-04T01:21:59.506Z] RESULT PV-03: 失败 | 异常: Cannot read properties of null (reading 'tauriInvoke')
+[2026-12-04T01:21:59.511Z] === DR-01 & DR-03 & SC-02: 悬浮条+主窗独立草稿强杀恢复 + 含Q全链路明文扫描 ===
+[2026-12-04T01:21:59.511Z] RESULT DR-01+DR-03+SC-02: 失败 | 异常: Cannot read properties of null (reading 'tauriInvoke')
+[2026-12-04T01:21:59.512Z] === PF-01: 内存四点度量（含悬浮条隐藏 65 秒） ===
+[2026-12-04T01:22:09.948Z] PF-01 ① 托盘空闲: {"appMB":1.98,"webviewMB":0,"webviewCount":0,"totalMB":1.98}
+[2026-12-04T01:22:25.691Z] RESULT PF-01: 失败 | 异常: Timed out waiting for CDP target: /windows/quick/index.html
+
+SUMMARY:
+{
+  "INS-07": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/main/index.html"
+  },
+  "QB-01": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/quick/index.html"
+  },
+  "QB-02": {
+    "status": "失败",
+    "detail": "异常: Cannot read properties of null (reading 'clickButtonText')"
+  },
+  "QB-03": {
+    "status": "失败",
+    "detail": "异常: Cannot read properties of null (reading 'clickSelector')"
+  },
+  "QB-04": {
+    "status": "失败",
+    "detail": "异常: Cannot read properties of null (reading 'tauriInvoke')"
+  },
+  "QB-06": {
+    "status": "失败",
+    "detail": "异常: Cannot read properties of null (reading 'tauriInvoke')"
+  },
+  "QB-07": {
+    "status": "失败",
+    "detail": "异常: Cannot read properties of null (reading 'waitFor')"
+  },
+  "PV-02": {
+    "status": "失败",
+    "detail": "异常: Cannot read properties of null (reading 'tauriInvoke')"
+  },
+  "TO-12": {
+    "status": "失败",
+    "detail": "异常: Cannot read properties of null (reading 'tauriInvoke')"
+  },
+  "PV-03": {
+    "status": "失败",
+    "detail": "异常: Cannot read properties of null (reading 'tauriInvoke')"
+  },
+  "DR-01+DR-03+SC-02": {
+    "status": "失败",
+    "detail": "异常: Cannot read properties of null (reading 'tauriInvoke')"
+  },
+  "PF-01": {
+    "status": "失败",
+    "detail": "异常: Timed out waiting for CDP target: /windows/quick/index.html"
+  }
+}

@@ -24,8 +24,14 @@ pub enum ReminderPayload {
     Todo { ids: Vec<String> },
 }
 
+/// 数据库后端：正常就绪，或启动打开失败（如数据库版本过新，供前端展示错误后退出）。
+pub enum Backend {
+    Ready(DbHandle<Core>),
+    Failed(CmdError),
+}
+
 pub struct AppState {
-    pub db: DbHandle<Core>,
+    pub backend: Backend,
     pub data_dir: PathBuf,
     /// 待弹出的提醒卡（日记补记卡优先，§3.10.6）
     pub reminders: Mutex<VecDeque<ReminderPayload>>,
@@ -38,13 +44,27 @@ pub struct AppState {
 }
 
 impl AppState {
+    pub fn is_ready(&self) -> bool {
+        matches!(self.backend, Backend::Ready(_))
+    }
+
+    pub fn db(&self) -> Option<&DbHandle<Core>> {
+        match &self.backend {
+            Backend::Ready(db) => Some(db),
+            Backend::Failed(_) => None,
+        }
+    }
+
     /// 在 DB actor 上执行（不阻塞 Tauri 的异步运行时），并分发产生的效果。
     pub async fn call<R, F>(&self, app: &AppHandle, f: F) -> CmdResult<R>
     where
         R: Send + 'static,
         F: FnOnce(&mut Core) -> diary_core::Result<R> + Send + 'static,
     {
-        let db = self.db.clone();
+        let db = match &self.backend {
+            Backend::Ready(db) => db.clone(),
+            Backend::Failed(err) => return Err(err.clone()),
+        };
         let joined = tauri::async_runtime::spawn_blocking(move || {
             db.call(move |core| {
                 let r = f(core);
@@ -64,7 +84,11 @@ impl AppState {
         R: Send + 'static,
         F: FnOnce(&mut Core) -> diary_core::Result<R> + Send + 'static,
     {
-        let (r, fx, unlocked) = self.db.call(move |core| {
+        let db = match &self.backend {
+            Backend::Ready(db) => db,
+            Backend::Failed(err) => return Err(err.clone()),
+        };
+        let (r, fx, unlocked) = db.call(move |core| {
             let r = f(core);
             Ok((r, core.take_effects(), core.access().is_unlocked()))
         })?;
@@ -74,18 +98,29 @@ impl AppState {
 }
 
 /// 打开数据目录与数据库，启动 DB actor。数据目录：`%LOCALAPPDATA%\MyDiary\`（§4.7）。
-pub fn init(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
+/// 返回 `Ok(true)` 表示数据库正常打开；`Ok(false)` 表示打开失败（如 schema 版本过高），
+/// 错误已存入 `AppState` 供主窗口展示给用户。
+pub fn init(app: &AppHandle) -> Result<bool, Box<dyn std::error::Error>> {
     let data_dir = app.path().local_data_dir()?.join("MyDiary");
     std::fs::create_dir_all(&data_dir)?;
-    let core = Core::open(&data_dir.join("diary.sqlite"), Arc::new(SystemClock), platform::protector())?;
-    let db = DbHandle::spawn("diary-db", core)?;
+    let (backend, ok) = match Core::open(
+        &data_dir.join("diary.sqlite"),
+        Arc::new(SystemClock),
+        platform::protector(),
+    ) {
+        Ok(core) => (Backend::Ready(DbHandle::spawn("diary-db", core)?), true),
+        Err(e) => {
+            eprintln!("[startup] {e}");
+            (Backend::Failed(CmdError::from(e)), false)
+        }
+    };
     app.manage(AppState {
-        db,
+        backend,
         data_dir,
         reminders: Mutex::new(VecDeque::new()),
         main_route: Mutex::new(None),
         last_unlocked: AtomicBool::new(false),
         resume_seen: AtomicBool::new(false),
     });
-    Ok(())
+    Ok(ok)
 }

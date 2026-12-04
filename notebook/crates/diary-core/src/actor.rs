@@ -18,7 +18,9 @@ pub struct DbHandle<S: Send + 'static> {
 
 impl<S: Send + 'static> Clone for DbHandle<S> {
     fn clone(&self) -> Self {
-        DbHandle { tx: self.tx.clone() }
+        DbHandle {
+            tx: self.tx.clone(),
+        }
     }
 }
 

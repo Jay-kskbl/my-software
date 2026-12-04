@@ -2,6 +2,7 @@
 // 锁只在进入往日时出现，且只盖内容区；待办页不被夜幕覆盖。
 // 搜索 / 归档在 M4 实现，届时加入侧栏。
 import { useCallback, useEffect, useState } from "react";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { api, errorText, onAccess, onNavigate } from "../../lib/ipc";
 import { useTauriEvent, useTicker } from "../../lib/hooks";
 import type { AppStatus } from "../../lib/types";
@@ -86,7 +87,21 @@ export function App() {
   );
 
   if (fatal) {
-    return <p className="p-10 text-rose">无法读取日记数据：{fatal}</p>;
+    return (
+      <div className="flex h-screen items-center justify-center bg-bg-0 p-6 text-ink-1">
+        <div className="card w-[440px] p-8">
+          <h1 className="font-disp text-xl font-light">无法打开日记数据</h1>
+          <p className="mt-3 text-sm text-rose" role="alert">
+            {fatal}
+          </p>
+          <div className="mt-6 flex justify-end">
+            <button className="btn-primary" onClick={() => void getCurrentWindow().close()}>
+              退出
+            </button>
+          </div>
+        </div>
+      </div>
+    );
   }
   if (!status) return null;
   if (status.status === "needs_setup") return <SetupPage onDone={loadStatus} />;

@@ -111,7 +111,8 @@ impl KeyStore {
         let key_version = 1;
         let kdf_salt = random_bytes(SALT_LEN);
         let kek = derive_kek(password.as_bytes(), &kdf_salt, &params)?;
-        let wrapped_by_password = seal_packed(&kek, key.as_bytes(), &aad_wrap("password", key_version))?;
+        let wrapped_by_password =
+            seal_packed(&kek, key.as_bytes(), &aad_wrap("password", key_version))?;
         let wrapped_by_dpapi = match protector {
             Some(p) => Some(p.protect(key.as_bytes())?),
             None => None,
@@ -133,14 +134,21 @@ impl KeyStore {
     /// 用口令解开 `K`。口令不对时 GCM 校验失败，返回 [`CoreError::BadPassword`]。
     pub fn unlock_with_password(&self, password: &str) -> Result<DataKey> {
         let kek = derive_kek(password.as_bytes(), &self.kdf_salt, &self.kdf_params)?;
-        let raw = open_packed(&kek, &self.wrapped_by_password, &aad_wrap("password", self.key_version))
-            .map_err(|_| CoreError::BadPassword)?;
+        let raw = open_packed(
+            &kek,
+            &self.wrapped_by_password,
+            &aad_wrap("password", self.key_version),
+        )
+        .map_err(|_| CoreError::BadPassword)?;
         DataKey::from_slice(&raw)
     }
 
     /// 日常启动：用本机保护（DPAPI）解开 `K`。失败即需要走「恢复数据访问」（§6.5）。
     pub fn unlock_with_protector(&self, p: &dyn KeyProtector) -> Result<DataKey> {
-        let blob = self.wrapped_by_dpapi.as_ref().ok_or(CoreError::NeedsRecovery)?;
+        let blob = self
+            .wrapped_by_dpapi
+            .as_ref()
+            .ok_or(CoreError::NeedsRecovery)?;
         let raw = p.unprotect(blob).map_err(|_| CoreError::NeedsRecovery)?;
         DataKey::from_slice(&raw).map_err(|_| CoreError::NeedsRecovery)
     }
@@ -162,7 +170,11 @@ impl KeyStore {
         validate_password(new)?;
         let salt = random_bytes(SALT_LEN);
         let kek = derive_kek(new.as_bytes(), &salt, &self.kdf_params)?;
-        self.wrapped_by_password = seal_packed(&kek, key.as_bytes(), &aad_wrap("password", self.key_version))?;
+        self.wrapped_by_password = seal_packed(
+            &kek,
+            key.as_bytes(),
+            &aad_wrap("password", self.key_version),
+        )?;
         self.kdf_salt = salt;
         self.password_hint = normalize_hint(hint);
         Ok(())
@@ -172,8 +184,16 @@ impl KeyStore {
     pub fn enable_recovery(&mut self, key: &DataKey) -> Result<String> {
         let code = generate_recovery_code();
         let salt = random_bytes(SALT_LEN);
-        let kek = derive_kek(normalize_recovery(&code).as_bytes(), &salt, &self.kdf_params)?;
-        self.wrapped_by_recovery = Some(seal_packed(&kek, key.as_bytes(), &aad_wrap("recovery", self.key_version))?);
+        let kek = derive_kek(
+            normalize_recovery(&code).as_bytes(),
+            &salt,
+            &self.kdf_params,
+        )?;
+        self.wrapped_by_recovery = Some(seal_packed(
+            &kek,
+            key.as_bytes(),
+            &aad_wrap("recovery", self.key_version),
+        )?);
         self.recovery_salt = Some(salt);
         Ok(code)
     }
@@ -333,11 +353,21 @@ mod tests {
     #[test]
     fn password_unlock_and_change() {
         let (k, mut ks) = KeyStore::create("correct horse", None, fast_kdf(), None).unwrap();
-        assert_eq!(ks.unlock_with_password("correct horse").unwrap().as_bytes(), k.as_bytes());
-        assert!(matches!(ks.unlock_with_password("wrong pass!"), Err(CoreError::BadPassword)));
-        ks.change_password("correct horse", "new secret 9", Some("提示".into())).unwrap();
+        assert_eq!(
+            ks.unlock_with_password("correct horse").unwrap().as_bytes(),
+            k.as_bytes()
+        );
+        assert!(matches!(
+            ks.unlock_with_password("wrong pass!"),
+            Err(CoreError::BadPassword)
+        ));
+        ks.change_password("correct horse", "new secret 9", Some("提示".into()))
+            .unwrap();
         assert!(ks.unlock_with_password("correct horse").is_err());
-        assert_eq!(ks.unlock_with_password("new secret 9").unwrap().as_bytes(), k.as_bytes());
+        assert_eq!(
+            ks.unlock_with_password("new secret 9").unwrap().as_bytes(),
+            k.as_bytes()
+        );
     }
 
     #[test]
@@ -353,12 +383,21 @@ mod tests {
         let here = FakeProtector { machine: 1 };
         let there = FakeProtector { machine: 2 };
         let (k, mut ks) = KeyStore::create("password-1", None, fast_kdf(), Some(&here)).unwrap();
-        assert_eq!(ks.unlock_with_protector(&here).unwrap().as_bytes(), k.as_bytes());
+        assert_eq!(
+            ks.unlock_with_protector(&here).unwrap().as_bytes(),
+            k.as_bytes()
+        );
         // 换机：DPAPI 解不开 → 需要恢复
-        assert!(matches!(ks.unlock_with_protector(&there), Err(CoreError::NeedsRecovery)));
+        assert!(matches!(
+            ks.unlock_with_protector(&there),
+            Err(CoreError::NeedsRecovery)
+        ));
         let k2 = ks.unlock_with_password("password-1").unwrap();
         ks.rewrap_protector(&k2, &there).unwrap();
-        assert_eq!(ks.unlock_with_protector(&there).unwrap().as_bytes(), k.as_bytes());
+        assert_eq!(
+            ks.unlock_with_protector(&there).unwrap().as_bytes(),
+            k.as_bytes()
+        );
     }
 
     #[test]
@@ -367,8 +406,14 @@ mod tests {
         let code = ks.enable_recovery(&k).unwrap();
         assert_eq!(code.len(), 29);
         let typed = code.to_lowercase().replace('-', " ");
-        assert_eq!(ks.unlock_with_recovery(&typed).unwrap().as_bytes(), k.as_bytes());
-        assert!(matches!(ks.unlock_with_recovery("AAAAA-AAAAA"), Err(CoreError::BadRecoveryCode)));
+        assert_eq!(
+            ks.unlock_with_recovery(&typed).unwrap().as_bytes(),
+            k.as_bytes()
+        );
+        assert!(matches!(
+            ks.unlock_with_recovery("AAAAA-AAAAA"),
+            Err(CoreError::BadRecoveryCode)
+        ));
     }
 
     #[test]
@@ -387,7 +432,8 @@ mod tests {
     #[test]
     fn save_and_load_roundtrip() {
         let store = Store::open_in_memory().unwrap();
-        let (_k, ks) = KeyStore::create("password-1", Some(" 小时候的猫 ".into()), fast_kdf(), None).unwrap();
+        let (_k, ks) =
+            KeyStore::create("password-1", Some(" 小时候的猫 ".into()), fast_kdf(), None).unwrap();
         ks.save(store.conn()).unwrap();
         let loaded = KeyStore::load(store.conn()).unwrap().unwrap();
         assert_eq!(loaded, ks);

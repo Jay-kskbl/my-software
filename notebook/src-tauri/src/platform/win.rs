@@ -58,6 +58,10 @@ extern "system" {
     fn LocalFree(h_mem: *mut c_void) -> *mut c_void;
     fn GetLastError() -> u32;
     fn GetModuleHandleW(lp_module_name: *const u16) -> *mut c_void;
+    fn GetProcAddress(
+        h_module: *mut c_void,
+        lp_proc_name: *const std::ffi::c_char,
+    ) -> *const c_void;
 }
 
 fn blob(data: &[u8]) -> DataBlob {
@@ -90,7 +94,10 @@ impl KeyProtector for Dpapi {
                 &mut out,
             );
             if ok == 0 || out.pb_data.is_null() {
-                return Err(CoreError::Protector(format!("CryptProtectData 失败（{}）", GetLastError())));
+                return Err(CoreError::Protector(format!(
+                    "CryptProtectData 失败（{}）",
+                    GetLastError()
+                )));
             }
             let bytes = std::slice::from_raw_parts(out.pb_data, out.cb_data as usize).to_vec();
             LocalFree(out.pb_data as *mut c_void);
@@ -117,7 +124,10 @@ impl KeyProtector for Dpapi {
                 &mut out,
             );
             if ok == 0 || out.pb_data.is_null() {
-                return Err(CoreError::Protector(format!("CryptUnprotectData 失败（{}）", GetLastError())));
+                return Err(CoreError::Protector(format!(
+                    "CryptUnprotectData 失败（{}）",
+                    GetLastError()
+                )));
             }
             let len = out.cb_data as usize;
             let plain = Zeroizing::new(std::slice::from_raw_parts(out.pb_data, len).to_vec());
@@ -144,18 +154,64 @@ const QUNS_RUNNING_D3D_FULL_SCREEN: i32 = 3;
 const QUNS_PRESENTATION_MODE: i32 = 4;
 const QUNS_QUIET_TIME: i32 = 6;
 
-/// 全屏应用、D3D 全屏、演示模式、安静时段 → 不弹提醒（§3.4.2）。查询失败按「不忙」处理。
+/// `WNF_SHEL_QUIETHOURS_ACTIVE_PROFILE_CHANGED`：Windows 10 专注助手 / Windows 11 勿扰状态。
+/// 返回值 0 = 关闭，1 = 仅优先通知 / 勿扰，2 = 仅闹钟。
+const WNF_SHEL_QUIETHOURS_ACTIVE_PROFILE_CHANGED: [u32; 2] = [0xA3BF_1C75, 0x0D83_063E];
+
+type NtQueryWnfStateDataFn = unsafe extern "system" fn(
+    state_name: *const [u32; 2],
+    type_id: *const c_void,
+    explicit_scope: *const c_void,
+    change_stamp: *mut u32,
+    buffer: *mut c_void,
+    buffer_size: *mut u32,
+) -> i32;
+
+/// 查询 Windows 10/11「勿扰 / 专注助手」是否开启；接口不可用或失败时保守返回 false。
+fn focus_assist_active() -> bool {
+    let ntdll = wide("ntdll.dll");
+    // SAFETY: GetModuleHandleW / GetProcAddress 参数均以 NUL 结尾；函数签名与 ntdll 导出一致。
+    unsafe {
+        let h = GetModuleHandleW(ntdll.as_ptr());
+        if h.is_null() {
+            return false;
+        }
+        let proc = GetProcAddress(h, c"NtQueryWnfStateData".as_ptr());
+        if proc.is_null() {
+            return false;
+        }
+        let query: NtQueryWnfStateDataFn =
+            std::mem::transmute::<*const c_void, NtQueryWnfStateDataFn>(proc);
+        let mut stamp: u32 = 0;
+        let mut profile: u32 = 0;
+        let mut size: u32 = std::mem::size_of::<u32>() as u32;
+        let status = query(
+            &WNF_SHEL_QUIETHOURS_ACTIVE_PROFILE_CHANGED,
+            ptr::null(),
+            ptr::null(),
+            &mut stamp,
+            (&mut profile as *mut u32).cast::<c_void>(),
+            &mut size,
+        );
+        status >= 0 && size == std::mem::size_of::<u32>() as u32 && profile != 0
+    }
+}
+
+/// 全屏应用、D3D 全屏、演示模式、安静时段、Windows 勿扰 / 专注助手 → 不弹提醒（§3.4.2）。
+/// 查询失败按「不忙」处理。
 pub fn busy() -> bool {
     let mut state: i32 = 0;
     // SAFETY: 传入有效的输出指针。
     let hr = unsafe { SHQueryUserNotificationState(&mut state) };
-    if hr != 0 {
-        return false;
+    if hr == 0
+        && matches!(
+            state,
+            QUNS_BUSY | QUNS_RUNNING_D3D_FULL_SCREEN | QUNS_PRESENTATION_MODE | QUNS_QUIET_TIME
+        )
+    {
+        return true;
     }
-    matches!(
-        state,
-        QUNS_BUSY | QUNS_RUNNING_D3D_FULL_SCREEN | QUNS_PRESENTATION_MODE | QUNS_QUIET_TIME
-    )
+    focus_assist_active()
 }
 
 // ---------------------------------------------------------------- 电源 / 会话事件
@@ -210,7 +266,12 @@ extern "system" {
         lp_param: *mut c_void,
     ) -> Hwnd;
     fn DefWindowProcW(hwnd: Hwnd, msg: u32, w_param: usize, l_param: isize) -> isize;
-    fn GetMessageW(lp_msg: *mut Msg, hwnd: Hwnd, w_msg_filter_min: u32, w_msg_filter_max: u32) -> i32;
+    fn GetMessageW(
+        lp_msg: *mut Msg,
+        hwnd: Hwnd,
+        w_msg_filter_min: u32,
+        w_msg_filter_max: u32,
+    ) -> i32;
     fn TranslateMessage(lp_msg: *const Msg) -> i32;
     fn DispatchMessageW(lp_msg: *const Msg) -> isize;
 }
@@ -310,7 +371,10 @@ unsafe fn run_event_window() {
         return;
     }
     if WTSRegisterSessionNotification(hwnd, NOTIFY_FOR_THIS_SESSION) == 0 {
-        eprintln!("[platform] 会话通知注册失败（{}），Win+L 落锁不可用", GetLastError());
+        eprintln!(
+            "[platform] 会话通知注册失败（{}），Win+L 落锁不可用",
+            GetLastError()
+        );
     }
     let mut msg: Msg = std::mem::zeroed();
     while GetMessageW(&mut msg, ptr::null_mut(), 0, 0) > 0 {

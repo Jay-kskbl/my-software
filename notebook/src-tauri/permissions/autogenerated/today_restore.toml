@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-today-restore"
+description = "Enables the today_restore command without any pre-configured scope."
+commands.allow = ["today_restore"]
+
+[[permission]]
+identifier = "deny-today-restore"
+description = "Denies the today_restore command without any pre-configured scope."
+commands.deny = ["today_restore"]

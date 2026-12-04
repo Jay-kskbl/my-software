@@ -1,0 +1,23 @@
+[2026-12-03T09:36:01.526Z] === Starting Round 4 Foreground CDP Suite 1C ===
+[2026-12-03T09:36:01.581Z] --- Connecting to open TO-12 reminder window ---
+[2026-12-03T09:36:01.697Z] TO-12 card info: {"text":"有件事到点了 · 现在做，还是稍后？\n\nTO-到点-1\nTO-到点-2\nTO-到点-3\n\n还有 2 条\n\n10 分钟后\n1 小时后\n明早 09:00\n知道了\n\nfailed to acquire webview reference","hasFocus":false,"items":["TO-到点-1","TO-到点-2","TO-到点-3"],"checkBtns":3}
+[2026-12-03T09:36:01.705Z] SC-05(3) reminder today_list: {"ok":false,"error":"failed to acquire webview reference","raw":"failed to acquire webview reference"}
+[2026-12-03T09:36:01.705Z] RESULT SC-05-reminder: 失败 | ③提醒窗 today_list 被拒绝="failed to acquire webview reference"
+[2026-12-03T09:36:03.887Z] Waiting 35s (one heartbeat) to confirm TO-12 does not re-fire...
+[2026-12-03T09:36:38.900Z] RESULT TO-12-live: 失败 | 不抢焦点(hasFocus=false)=true; 合并卡3条+还有2条=true; 勾选消失+待办完成=false (TO-到点-1); 知道了关闭+心跳不重弹=false
+[2026-12-03T09:36:38.900Z] --- PV-03: Creating 1 private due todo (due in 20s) ---
+[2026-12-03T09:36:48.930Z] FATAL ERROR: Error: Timed out waiting for predicate: document.body && document.body.innerText.includes('一条私密待办到点了')
+    at CDPClient.waitFor (file:///C:/Users/lenovo/.gemini/antigravity/brain/68869aa9-fcae-49f8-ab44-242e9271a18d/scratch/cdp_lib.mjs:179:11)
+    at async main (file:///C:/Users/lenovo/.gemini/antigravity/brain/09ae117b-51e5-4ae7-9be5-9c3da83d9c67/scratch/fg_suite1c.mjs:110:3)
+
+SUMMARY:
+{
+  "SC-05-reminder": {
+    "status": "失败",
+    "detail": "③提醒窗 today_list 被拒绝=\"failed to acquire webview reference\""
+  },
+  "TO-12-live": {
+    "status": "失败",
+    "detail": "不抢焦点(hasFocus=false)=true; 合并卡3条+还有2条=true; 勾选消失+待办完成=false (TO-到点-1); 知道了关闭+心跳不重弹=false"
+  }
+}

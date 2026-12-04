@@ -8,6 +8,7 @@
   "permissions": [
     "core:event:default",
     "allow-open-day-info",
+    "allow-settings-get",
     "allow-makeup-submit",
     "allow-makeup-update",
     "allow-makeup-undo",
