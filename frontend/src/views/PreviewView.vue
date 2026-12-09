@@ -39,7 +39,10 @@ const terms = computed(() =>
 )
 
 const document = ref<DocumentItem | null>(null)
+// 取文档信息失败：整页没法显示
 const loadError = ref<string | null>(null)
+// 原文件（PDF、图片）下载失败：只在“原文件”标签页里说明。抽取文本来自数据库，不依赖原文件，照常可看
+const fileError = ref<string | null>(null)
 const fileData = ref<ArrayBuffer | null>(null)
 const imageUrl = ref<string | null>(null)
 
@@ -118,7 +121,8 @@ async function load() {
     if (kind.value === 'pdf') fileData.value = await blob.arrayBuffer()
     else imageUrl.value = URL.createObjectURL(blob)
   } catch (error) {
-    loadError.value = errorMessage(error)
+    // 原来写进 loadError，整个标签页区域被换成错误提示，“抽取文本”也看不到了
+    fileError.value = errorMessage(error)
   }
 }
 
@@ -204,6 +208,8 @@ onBeforeUnmount(() => {
         <div v-else-if="kind === 'image' && imageUrl" class="image-box">
           <img :src="imageUrl" :alt="document?.filename" class="image" />
         </div>
+        <!-- 原文件下载失败只在这一页说明（替换加载中的占位），“抽取文本”照常可用 -->
+        <el-alert v-else-if="fileError" type="error" :title="fileError" show-icon :closable="false" />
         <div v-else v-loading="true" class="placeholder" />
       </el-tab-pane>
       <el-tab-pane :label="m().preview.tabText" name="text" lazy>

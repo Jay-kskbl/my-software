@@ -209,6 +209,20 @@ def test_oversized_content_types_part_rejected(tmp_path):
     assert detect_file_type(path) is None
 
 
+def test_office_file_with_corrupt_entry_data_is_rejected_not_a_crash(tmp_path):
+    # 条目数据损坏时 zipfile 原样抛出 zlib.error（不是 OSError）：要按不支持的类型拒绝，
+    # 不能变成 500
+    data = bytearray(ooxml_bytes(DOCX_MAIN))
+    name_len = int.from_bytes(data[26:28], "little")
+    extra_len = int.from_bytes(data[28:30], "little")
+    # 第一个条目就是 [Content_Types].xml；deflate 块类型 11 是保留值，解压时报 invalid block type
+    data[30 + name_len + extra_len] = 0xFF
+    path = tmp_path / "broken.docx"
+    path.write_bytes(bytes(data))
+
+    assert detect_file_type(path) is None
+
+
 # ---- 🧪 路径穿越被拒绝 ----
 
 VALID_SHA = "a" * 64

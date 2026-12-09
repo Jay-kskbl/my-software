@@ -8,6 +8,7 @@ import { nextTick, onMounted, ref } from 'vue'
 import { errorMessage } from '../api/client'
 import { getDocumentText } from '../api/documents'
 import type { TextChunk } from '../api/types'
+import { m } from '../i18n'
 import { SOURCE_TYPE_LABEL, formatLocator } from '../utils/locator'
 import { highlightText } from '../utils/snippet'
 
@@ -56,6 +57,12 @@ async function scrollToTarget() {
   window.document.getElementById(`chunk-${props.targetChunk}`)?.scrollIntoView({ block: 'center' })
 }
 
+/** 片段上方的位置说明；OCR 片段在后面注明来源。括号随界面语言（locator.withSource），原来模板里写死全角括号 */
+function chunkMeta(chunk: TextChunk): string {
+  const where = formatLocator(chunk.locator)
+  return chunk.source_type === 'body' ? where : m().locator.withSource(where, SOURCE_TYPE_LABEL[chunk.source_type])
+}
+
 function onTextPageChange(page: number) {
   void loadText({ page })
 }
@@ -80,10 +87,7 @@ onMounted(async () => {
       class="chunk"
       :class="{ target: chunk.chunk_id === targetChunk }"
     >
-      <div class="chunk-meta">
-        {{ formatLocator(chunk.locator) }}
-        <template v-if="chunk.source_type !== 'body'">（{{ SOURCE_TYPE_LABEL[chunk.source_type] }}）</template>
-      </div>
+      <div class="chunk-meta">{{ chunkMeta(chunk) }}</div>
       <!-- highlightText 先转义全文，再只插入 <em>（utils/snippet.ts） -->
       <div class="chunk-text app-mark" v-html="highlightText(chunk.text, terms)" />
     </div>

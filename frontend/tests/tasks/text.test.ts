@@ -5,6 +5,7 @@ import { ApiError } from '../../src/api/client'
 import type { Task, TaskType } from '../../src/api/types'
 import { summarizeTasks } from '../../src/features/tasks/summary'
 import {
+  dialogHint,
   failureNotices,
   formatDuration,
   hopelessNotice,
@@ -103,6 +104,17 @@ describe('名称与按钮', () => {
     [125_000, '2 分 5 秒'],
   ])('%d 毫秒 → %s', (ms, expected) => {
     expect(formatDuration(ms)).toBe(expected)
+  })
+})
+
+describe('处理详情顶部的说明', () => {
+  it('不能重试时多一句：中文两句直接相连，英文之间空一格', () => {
+    const hint = '文件上传后在后台依次处理。OCR 识别或图像向量失败不影响正文检索，但对应的内容暂时搜不到。'
+    expect(dialogHint(true)).toBe(hint)
+    expect(dialogHint(false)).toBe(`${hint}只有文件的上传者和管理员可以重试。`)
+    locale.value = 'en'
+    // 原来直接拼接，英文成了“yet.Only”
+    expect(dialogHint(false)).toMatch(/cannot be found yet\. Only the uploader and admins can retry\.$/)
   })
 })
 

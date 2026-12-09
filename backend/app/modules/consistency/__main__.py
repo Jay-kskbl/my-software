@@ -27,7 +27,8 @@ check 只读，不修改任何东西。repair 必须用 --fix 显式列出要修
 
 退出码：0 没有发现问题（或修复完成）；2 发现了问题；1 配置、数据库出错，或检索服务不可用
 （检索服务不可用时仍会报告数据库和磁盘的检查结果；repair 要修索引类别而检索服务不可用时，
-其余类别照常修复，索引类别跳过，退出码同样是 1）。
+其余类别照常修复，索引类别跳过，退出码同样是 1；检查时检索服务正常、修复索引的途中出错时也一样：
+索引这一步停下，其余类别照常修复，退出码 1，检索服务恢复后重新运行）。
 """
 
 import argparse
@@ -187,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"已完成：{line}")
             for line in report.skipped:
                 print(f"已跳过：{line}")
-            return 1 if index_skipped else 0
+            return 1 if index_skipped or report.index_failed else 0
     finally:
         client.close()
         engine.dispose()

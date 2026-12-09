@@ -96,6 +96,16 @@ def _rows(path: Path, columns: tuple[str, ...], delimiter: str, problems: list[s
                     f"{path.name} 第 {number} 行：应有 {len(columns)} 列，实际 {len(row)} 列"
                 )
                 continue
+            # 按 CSV 的引号规则读（docvqa_import.py 等用 csv.writer 写出的文件依赖这一点）：
+            # 以半角 " 开头的字段读到下一个 " 为止。引号不成对时，后面几行会被吞进这个字段，
+            # 那几条记录就悄悄消失了。字段里出现换行（TSV 里还有制表符）只可能是这种情况
+            breaks = "\r\n\t" if delimiter == "\t" else "\r\n"
+            if any(ch in cell for cell in row for ch in breaks):
+                problems.append(
+                    f"{path.name} 第 {number} 行：字段里有换行或制表符，多半是半角双引号没有成对"
+                    "（以 \" 开头的字段会一直读到下一个 \" 为止）"
+                )
+                continue
             yield number, {c: cell.strip() for c, cell in zip(columns, row, strict=True)}
 
 
@@ -109,6 +119,9 @@ def load_dataset(root: Path = EXPERIMENTS_DIR, *, check_files: bool = True) -> D
 
     manifest = root / "datasets" / "manifest.csv"
     files_dir = root / "datasets" / "files"
+    # 同一个原文件被两行引用时会上传两次，库里出现两个相同的文档，影响 BM25 统计并占名次。
+    # 比较时不分大小写：Mac 和 Windows 的文件系统默认不区分大小写，两种写法是同一个文件
+    seen_paths: dict[str, str] = {}
     for number, row in _rows(manifest, MANIFEST_COLUMNS, ",", problems):
         where = f"manifest.csv 第 {number} 行"
         if not row["file_id"]:
@@ -122,8 +135,16 @@ def load_dataset(root: Path = EXPERIMENTS_DIR, *, check_files: bool = True) -> D
         relative = Path(row["path"])
         if not row["path"] or relative.is_absolute() or ".." in relative.parts:
             problems.append(f"{where}：path 必须是相对 datasets/files/ 的路径")
-        elif check_files and not (files_dir / relative).is_file():
-            problems.append(f"{where}：原文件不存在：datasets/files/{row['path']}")
+        else:
+            key = relative.as_posix().casefold()
+            if key in seen_paths:
+                problems.append(
+                    f"{where}：path {row['path']} 与 file_id {seen_paths[key]} 指向同一个文件"
+                )
+            else:
+                seen_paths[key] = row["file_id"]
+            if check_files and not (files_dir / relative).is_file():
+                problems.append(f"{where}：原文件不存在：datasets/files/{row['path']}")
         if not row["source"]:
             problems.append(f"{where}：source 为空（GLOBAL §9.2：数据集要能说明来源）")
         dataset.files[row["file_id"]] = DatasetFile(**row)

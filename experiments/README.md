@@ -77,7 +77,7 @@ experiments/
    只读取文件、不连数据库。会列出每个问题出在哪个文件第几行，并输出文件数、查询数、标注数的统计。
 2. **导入**：`python -m app.modules.experiments import`
    把清单里的文件上传到系统，生成 `document_map.csv`。第一次运行时会自动创建实验账号 `experiment`。已导入且内容没变的文件会跳过。
-3. **处理**：启动通用 Worker 和 OCR Worker，等全部文件处理完成（命令见 `CLAUDE.md`）。
+3. **处理**：先启动 CLIP 服务（图片的 embed 任务要用），再启动通用 Worker 和 OCR Worker，等全部文件处理完成（命令见 `CLAUDE.md`）。embed 任务因为 CLIP 服务没开而失败的，CLIP 启动后用 `python -m app.modules.documents requeue-failed --type embed --yes` 放回队列（不加 `--yes` 只列出数量和原因）。
 4. **运行**：`python -m app.modules.experiments run --config ../experiments/configs/B1.json`
    可加 `--repeat 3` 重复运行，用来看结果的波动。
 
@@ -133,7 +133,7 @@ experiments/
 
 | 文件 | 内容 |
 |---|---|
-| `config.json` | 这次运行的完整配置：实验配置、检索参数（含生效的 RRF k）、切分参数、数据集统计、代码与模型版本（三个索引 `doc_meta`、`chunks`、`image_vectors` 的结构 hash；`versions.ocr_params`：数据集里出现过的每种 OCR 参数组合及条数，T24c）、CLIP 模型（`clip_model`：开了图像通道时为模型名、版本、维度，版本里含权重文件 sha256 的前 12 位；没开时为 `null`）、OpenSearch 版本、机器信息、运行前检查发现的问题、是否完整 |
+| `config.json` | 这次运行的完整配置：实验配置、检索参数（含生效的 RRF k）、切分参数、数据集统计、代码与模型版本（三个索引 `doc_meta`、`chunks`、`image_vectors` 的结构 hash；`versions.ocr_params`：数据集里出现过的每种 OCR 参数组合及条数，T24c）、CLIP 模型（`clip_model`：开了图像通道时为模型名、版本、维度，版本里含权重文件 sha256 的前 12 位；没开时为 `null`）、OpenSearch 版本、机器信息、运行前检查发现的问题、是否完整。切分参数 `processing_params` 记的是运行时 `.env` 的值；索引实际用的切分参数以 `versions.parse_versions` 为准（每种解析器一项，形如 `c1-m500-o50-…`，`m`、`o` 后面是切分长度和重叠长度），改了 `.env` 的切分参数要重新处理全部文档、确认它变了再跑 |
 | `results.jsonl` | 每条查询一行：返回的文件排名（含各通道的名次和分数）、耗时、通道状态、各项指标 |
 | `metrics.json` | 汇总指标：先按查询类型分层，再给总体；重复运行时附带波动；查询延迟 P50、P95 |
 
@@ -143,9 +143,12 @@ experiments/
 - 2：运行完了，但结果不完整（有检索失败、通道不可用，或带 `--allow-incomplete` 跳过了运行前检查），不能当正式数据。
 - 1：没有运行，原因会打印出来（例如数据集为空、还没导入、运行前检查没通过、数据库连不上）。
 
+参数用错时（例如漏了 `--config`、选项拼错），argparse 也以 2 退出，并先打印用法（`usage: …`）。看到 2，先看输出里有没有用法提示，再按上面的含义理解。
+
 ## 6. 注意事项
 
 - 实验期间不要在系统里上传或删除别的文件：运行前检查统计的是整个系统里未完成的任务和未清理的文档，不只是数据集里的文件。
+- 重试之后仍然解析失败或 OCR 失败的文件不能留在数据集里：运行前检查会一直拦下（退出码 1）；加 `--allow-incomplete` 的运行退出码 2，不能当正式数据。做法：先重试（OCR 用 `python -m app.modules.documents requeue-failed --type ocr --yes`，embed 换成 `--type embed`；解析失败在任务列表里逐个重试）；仍失败的记下个数和原因（文档解析成功率的原始数据）；用管理员账号在系统里删除这些文档，等通用 Worker 做完 cleanup；再从 `manifest.csv` 删掉这些行，`qrels/` 里引用它们的行一并删掉，`validate` 通过后再运行。`document_map.csv` 里留下的旧行不影响 `import` 和 `run`。细节见 `docs/交接指南.md` §5.4 第 4 步。
 - 合成数据或测试数据跑出来的数字只能用来验证框架，不能当实验结果。
 - 正式结果是否提交进 Git，等 T25 冻结数据集之后再定。
 
@@ -163,9 +166,9 @@ python -m app.modules.experiments pool --runs "20261212*" --check --theme-images
 2. **填等级**：用 WPS 或 Excel 打开 CSV（UTF-8 带 BOM，中文不乱码），在 `grade` 列填 0–3（含义见第 2 节），`note` 列随意记。空着的行算没判。可以调列的顺序、加别的列，程序只读 `query_id`、`file_id`、`grade`。另存时选“CSV UTF-8（逗号分隔）”，存成别的编码会被拒绝。
 3. **收进 qrels**：`collect --name pool-01` 写出 `qrels/pool-01.tsv`。等级不是 0–3 的整数、编号不在数据集里、与已有标注矛盾，都会一次列出，并且一行也不写；空着的行不写入。
 4. **分几晚判**：每晚换一个名字（`pool-02`、`pool-03`……）重新生成，已经收进 qrels 的不会再列出。
-5. **检查判完没有**：`pool --check` 不写文件，报告还有多少对没判（按运行、按查询类型）。退出码 0 表示全部判过，2 表示还有没判的，1 表示没法检查。冻结前要求为 0，T26 跑完正式实验后再查一次。
+5. **检查判完没有**：`pool --check` 不写文件，报告还有多少对没判（按运行、按查询类型）。退出码 0 表示全部判过，2 表示还有没判的，1 表示没法检查（参数用错时 argparse 也以 2 退出，并先打印用法）。冻结前要求为 0，T26 跑完正式实验后再查一次。指标是 `run` 时按当时的 qrels 算好的：qrels 有任何变动（含 T26 之后补的 `qrels/addendum-<日期>.tsv`），全部正式运行都要重跑，重跑后 `--check` 为 0 才算定稿，论文只用重跑后的运行目录。
 
-**`--runs`**：写 `runs/` 下的目录名或通配符，例如 `"20261212*"`；通配符由程序展开（PowerShell 不会替程序展开），用到哪些运行会先列出来。以下情况报错退出：运行目录缺 `config.json` 或 `results.jsonl`；运行不完整（加 `--allow-incomplete` 可放行，会记进说明文件）；运行的 `top_k` 小于深度；运行的查询和现在的 `queries.tsv` 对不上（缺、多或文字改过）；排名里的 `file_id` 不在 `manifest.csv` 里。改过查询或清单之后要重新导入、重新运行。
+**`--runs`**：写 `runs/` 下的目录名或通配符，例如 `"20261212*"`；通配符由程序展开（PowerShell 不会替程序展开），用到哪些运行会先列出来。目录名里的时间是 UTC（结尾的 `Z`），不是本机时间：北京时间 0–8 点（首尔时间 0–9 点）开始的运行，日期是前一天。为 T25 的 10 个配置做候选池或 `--check` 时，列出的“用到 N 次运行”必须是 10 次、10 个配置名齐全（程序不检查这一点，漏了配置 `--check` 也可能报 0），否则直接写出 10 个目录名。以下情况报错退出：运行目录缺 `config.json` 或 `results.jsonl`；运行不完整（加 `--allow-incomplete` 可放行，会记进说明文件）；运行的 `top_k` 小于深度；运行的查询和现在的 `queries.tsv` 对不上（缺、多或文字改过）；排名里的 `file_id` 不在 `manifest.csv` 里。改过查询或清单之后要重新导入、重新运行。
 
 **`--theme-images`**：给视觉型、混合型查询补上所在主题下的全部图片。主题是原文件所在的第一层目录（`datasets/files/动物/IMG_4031.jpg` 的主题是“动物”；目录不影响 B0，上传时只用文件名）。查询的主题写在 `annotation/query_notes.tsv`：
 
@@ -173,6 +176,6 @@ python -m app.modules.experiments pool --runs "20261212*" --check --theme-images
 query_id	ref_files	target	themes	notes
 ```
 
-`themes` 多个用“、”分隔，视觉型、混合型必填，写的主题必须是清单里有文件所在的目录；程序只读 `query_id` 和 `themes`，其余三列给人看。补进来的对在列表里和候选池找到的看不出区别。
+`themes` 多个用“、”分隔，视觉型、混合型必填，写的主题必须是清单里有文件所在的目录；程序只读 `query_id` 和 `themes`，其余三列给人看。补进来的对在列表里和候选池找到的看不出区别。冻结时统计“补判”条数，只取第一份完整候选池（用齐 10 次运行、带 `--theme-images`）的 `annotation/<名字>.meta.json` 里的 `pending_from_theme_images_only`，不要逐份相加：分几晚判时，留空的行会在下一份里再算一次。
 
 已存在的 `annotation/<名字>.csv`、`qrels/<名字>.tsv` 都不会被覆盖。

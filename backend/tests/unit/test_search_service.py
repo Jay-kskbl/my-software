@@ -393,7 +393,15 @@ def test_search_service_failure_is_503_never_an_empty_result(os_server, db, fail
     (log,) = db.logs
     assert log["hits"] == []
     failed = "meta" if failing.startswith("/doc_meta") else "text"
-    assert {r.channel: r.status for r in log["reports"]}[failed] == "unavailable"
+    logged = {r.channel: r.status for r in log["reports"]}
+    assert logged[failed] == "unavailable"
+    # meta 先执行：它失败时 text 没有执行，也要记为 unavailable，不能是 disabled（api.md §7.1）；
+    # text 失败时 meta 已经执行成功
+    if failed == "meta":
+        assert logged["text"] == "unavailable"
+    else:
+        assert logged["meta"] == "ok"
+    assert logged["image"] == "disabled"
 
 
 def test_missing_indices_are_created_and_the_result_is_a_real_empty(os_server, db):

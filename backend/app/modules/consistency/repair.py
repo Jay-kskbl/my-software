@@ -23,6 +23,7 @@ from shared.text_index import (
     IMAGE_VECTORS,
     INDEX_NAMES,
     OpenSearchClient,
+    TextIndexError,
     delete_document,
     ensure_indices,
     index_doc_meta,
@@ -98,6 +99,8 @@ def _busy(session: Session, document_id: uuid.UUID) -> bool:
 class RepairReport:
     done: list[str] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)
+    # 检查时检索服务正常、修复索引的途中出错：索引这一步中止，其余类别照常修复，命令以退出码 1 结束
+    index_failed: bool = False
 
 
 # T24d（D43）：--force 无条件重建时补进计划的那一项
@@ -420,11 +423,23 @@ def apply(
     if REPAIR_INDEX in by_kind or rebuild:
         if client is None:
             report.skipped.append("检索服务不可用，没有修复索引")
-        elif rebuild:
-            # 全部重建已经覆盖了单个文档的索引修复
-            rebuild_indices(session, client, report)
         else:
-            _repair_index(session, client, documents(REPAIR_INDEX), report)
+            try:
+                if rebuild:
+                    # 全部重建已经覆盖了单个文档的索引修复
+                    rebuild_indices(session, client, report)
+                else:
+                    _repair_index(session, client, documents(REPAIR_INDEX), report)
+            except TextIndexError as exc:
+                # 不让异常带着 traceback 中断整个命令：后面的类别照常修复，最后以退出码 1 结束。
+                # 已经修好的部分仍记在 done 里；重建中途出错时索引不完整，要在检索服务恢复后重新运行
+                session.rollback()
+                report.index_failed = True
+                logger.warning("修复索引时检索服务出错：%s", exc.message)
+                report.skipped.append(
+                    f"修复索引时检索服务出错（{exc.message}），索引这一步没有做完；"
+                    "检索服务恢复后请重新运行 check 和 repair"
+                )
 
     _repair_embeddings(session, targets(REPAIR_EMBEDDINGS), report)
     _repair_temp_files(storage_root, targets(REPAIR_TEMP_FILES), report)

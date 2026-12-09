@@ -46,6 +46,10 @@ class ClipEncoder:
         self._model = model
         self._preprocess = preprocess
         self._max_image_pixels = max_image_pixels
+        # Pillow 打开图片时按自己的像素上限（默认约 8948 万）先查一次，_decode 把它的告警当成超限。
+        # 不改的话实际生效的是 Pillow 的默认值而不是 CLIP_MAX_IMAGE_PIXELS（配置为 1 亿时，
+        # 8948 万到 1 亿像素的图会被误拒）。本进程只有这一个编码器，所以直接改模块级的设置
+        Image.MAX_IMAGE_PIXELS = max_image_pixels
         self.info = info
         # 模型不保证能被多个线程同时调用，而且同时算多个请求只会互相抢 CPU：一次只算一个
         self._lock = threading.Lock()

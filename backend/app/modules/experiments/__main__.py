@@ -333,9 +333,19 @@ def _preflight(session: Session, document_ids: list[uuid.UUID]) -> list[str]:
     if pending_cleanup:
         # D28：管理员检索不做前置过滤，已删除未清理的文档会占通道名次，结果可能少于 top_k
         problems.append(f"有 {pending_cleanup} 个已删除但还没清理的文档，会影响管理员检索的名次")
-    versions = {d.parse_version for d in documents if d.deleted_at is None}
-    if len(versions) > 1:
-        problems.append(f"数据集文件的解析版本不一致：{sorted(map(str, versions))}")
+    # 解析版本由解析器名称、版本和解析参数算出（make_parse_version），PDF、图片、Word、Excel
+    # 本来就各不相同。要拦的是新旧版本混在一起：同一类型的文件只能有一个版本，
+    # 并且全部文件的切分参数（版本前缀 c…-m…-o…）相同。还没解析成功的由上面一项报告
+    by_type: dict[str, set[str]] = {}
+    for d in documents:
+        if d.deleted_at is None and d.parse_version:
+            by_type.setdefault(d.mime_type, set()).add(d.parse_version)
+    mixed = {t: sorted(v) for t, v in sorted(by_type.items()) if len(v) > 1}
+    if mixed:
+        problems.append(f"同一类型的数据集文件解析版本不一致：{mixed}")
+    prefixes = {v.rsplit("-", 1)[0] for versions in by_type.values() for v in versions}
+    if len(prefixes) > 1:
+        problems.append(f"数据集文件的切分参数不一致：{sorted(prefixes)}")
     # 文档状态只反映 parse 任务（D27）：某一页的 OCR 最终失败时文档仍是 succeeded，
     # 但这一页的文字不在索引里。不检查的话，B2 会在缺了 OCR 文字的数据上得出数字
     current = {d.id: d.parse_version for d in documents if d.deleted_at is None}

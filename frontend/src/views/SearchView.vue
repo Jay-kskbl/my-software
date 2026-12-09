@@ -272,7 +272,7 @@ onBeforeUnmount(() => {
     v-for="channel in degraded"
     :key="channel.channel"
     type="warning"
-    :title="degradedNotice(channel)"
+    :title="degradedNotice(channel, channels)"
     show-icon
     :closable="false"
     class="notice"
@@ -296,7 +296,7 @@ onBeforeUnmount(() => {
     <template v-else-if="hits !== null">
       <p class="summary">
         <span>{{ m().search.summary(hits.length, tookMs) }}</span>
-        <span v-for="c in channels" :key="c.channel">{{ CHANNEL_LABEL[c.channel] }}：{{ channelStatusText(c) }}</span>
+        <span v-for="c in channels" :key="c.channel">{{ m().search.channelStatus(CHANNEL_LABEL[c.channel], channelStatusText(c)) }}</span>
       </p>
       <el-empty v-if="hits.length === 0" :description="m().search.empty" />
       <ul v-else class="hits">

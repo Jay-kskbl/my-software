@@ -213,6 +213,12 @@ class RealClipServiceTest(unittest.TestCase):
         data = _image_bytes((255, 255, 255), size=(1000, 1000))
         self.assertEqual(len(self._image_vector(data)), 512)
 
+    def test_pillow_pixel_limit_follows_the_configured_limit(self):
+        # Pillow 自己的上限（默认约 8948 万）不能先于 CLIP_MAX_IMAGE_PIXELS 把图拒掉
+        from PIL import Image
+
+        self.assertEqual(Image.MAX_IMAGE_PIXELS, MAX_PIXELS)
+
     def test_pixel_bomb_beyond_pillow_own_limit_is_rejected(self):
         # 2 亿像素：超过 Pillow 自己的硬上限，打开时就报错，同样要给 413 而不是 500
         from PIL import Image

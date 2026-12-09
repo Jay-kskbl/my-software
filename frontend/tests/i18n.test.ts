@@ -68,6 +68,21 @@ describe('切换', () => {
   })
 })
 
+describe('文件列表加载失败的说明（loadErrorDesc）', () => {
+  it('说明已经以句末标点结尾时不再补句点', () => {
+    // 英文的 api.network 自带句点，原来拼成“running.. Click”
+    expect(en.documents.loadErrorDesc(en.api.network)).toBe(
+      'Cannot reach the server. Check the network or make sure the backend is running. Click “Refresh” to try again.',
+    )
+    expect(en.documents.loadErrorDesc('Request failed (HTTP 500)')).toBe(
+      'Request failed (HTTP 500). Click “Refresh” to try again.',
+    )
+    expect(zh.documents.loadErrorDesc('数据库不可用，请稍后重试')).toBe('数据库不可用，请稍后重试。点“刷新”重试。')
+    expect(zh.documents.loadErrorDesc('文件暂时无法读取。')).toBe('文件暂时无法读取。点“刷新”重试。')
+    expect(zh.documents.loadErrorDesc('服务暂时不可用？')).toBe('服务暂时不可用？点“刷新”重试。')
+  })
+})
+
 describe('保存与读取', () => {
   function memory() {
     const data = new Map<string, string>()

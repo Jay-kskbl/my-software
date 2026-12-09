@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import type { ChannelStatus } from '../src/api/types'
 import { degradedNotice, evidenceLabel, formatLocator, previewQuery } from '../src/utils/locator'
 
 describe('formatLocator', () => {
@@ -57,19 +58,32 @@ describe('evidenceLabel：命中依据', () => {
 })
 
 describe('degradedNotice：通道不可用的提示', () => {
-  it('图像通道不可用时说明结果只来自文字检索', () => {
-    const notice = degradedNotice({
-      channel: 'image',
-      status: 'unavailable',
-      took_ms: 3,
-      detail: 'CLIP 服务连接失败（ConnectError）',
-    })
+  const image: ChannelStatus = {
+    channel: 'image',
+    status: 'unavailable',
+    took_ms: 3,
+    detail: 'CLIP 服务连接失败（ConnectError）',
+  }
+  const other = (channel: 'meta' | 'text', state: ChannelStatus['status']): ChannelStatus => ({
+    channel,
+    status: state,
+    took_ms: 0,
+    detail: null,
+  })
+
+  it('图像通道不可用、文字类通道正常时说明结果只来自文字检索', () => {
+    const notice = degradedNotice(image, [other('meta', 'ok'), other('text', 'ok'), image])
     expect(notice).toBe('图像检索暂时不可用，本次结果只来自文字检索（原因：CLIP 服务连接失败（ConnectError））')
   })
 
+  it('只开了图像通道且它不可用：不说结果来自文字检索', () => {
+    // 后端此时返回 200 和空列表（docs/api.md §7.1），文字类通道都是 disabled
+    const notice = degradedNotice(image, [other('meta', 'disabled'), other('text', 'disabled'), image])
+    expect(notice).toBe('图像检索暂时不可用，本次没有其他检索通道可用（原因：CLIP 服务连接失败（ConnectError））')
+  })
+
   it('没有原因时写“不可用”', () => {
-    expect(degradedNotice({ channel: 'meta', status: 'unavailable', took_ms: 0, detail: null })).toBe(
-      '文件名/标签通道未参与本次检索：不可用',
-    )
+    const meta = other('meta', 'unavailable')
+    expect(degradedNotice(meta, [meta])).toBe('文件名/标签通道未参与本次检索：不可用')
   })
 })

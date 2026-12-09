@@ -355,6 +355,17 @@ def _finish(
         reports[current] = ChannelReport(
             current, "unavailable", _elapsed_ms(channel_started), detail=exc.message
         )
+        # 排在失败通道后面、本应执行却没有执行的文本类通道记为 unavailable，不能留成初始的
+        # disabled：disabled 只表示被请求或配置关闭（docs/api.md §7.1），检索日志要如实记录
+        for channel in CHANNELS:
+            if (
+                channel != "image"
+                and resolved.enabled[channel]
+                and reports[channel].status == "disabled"
+            ):
+                reports[channel] = ChannelReport(
+                    channel, "unavailable", detail="文本检索服务出错，这个通道没有执行"
+                )
         logger.warning("检索失败：%s 通道（%s）", current, exc.message)
         if image_future is not None:
             reports["image"] = ChannelReport(

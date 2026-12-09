@@ -38,11 +38,18 @@ export function evidenceLabel(evidence: Evidence | null): string {
   return evidence.source_type ? msg.withSource(where, SOURCE_TYPE_LABEL[evidence.source_type]) : where
 }
 
-/** 本应执行却没有执行成功的通道的提示。图像通道不可用时，结果只来自文字检索。 */
-export function degradedNotice(status: ChannelStatus): string {
+/**
+ * 本应执行却没有执行成功的通道的提示。statuses 是本次检索全部通道的状态（SearchResponse.channels）。
+ * 图像通道不可用时，结果只来自其余正常执行的通道；本次没有别的通道正常执行（例如只开了图像通道，
+ * 后端返回 200 和空列表，docs/api.md §7.1）时，不能说“结果只来自文字检索”，换一句。
+ */
+export function degradedNotice(status: ChannelStatus, statuses: readonly ChannelStatus[]): string {
   const msg = m().locator
   const reason = status.detail ?? msg.unavailable
-  if (status.channel === 'image') return msg.imageDegraded(reason)
+  if (status.channel === 'image') {
+    const othersRan = statuses.some((s) => s.channel !== 'image' && s.status === 'ok')
+    return othersRan ? msg.imageDegraded(reason) : msg.imageDegradedAlone(reason)
+  }
   return msg.channelDegraded(CHANNEL_LABEL[status.channel], reason)
 }
 

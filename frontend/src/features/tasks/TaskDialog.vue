@@ -6,7 +6,7 @@ import { computed } from 'vue'
 import { errorMessage } from '../../api/client'
 import type { DocumentItem } from '../../api/types'
 import { m } from '../../i18n'
-import { hopelessNotice, retryLabel, stateTag, stepDetails, stepName } from './text'
+import { dialogHint, hopelessNotice, retryLabel, stateTag, stepDetails, stepName } from './text'
 import type { DocumentTasks } from './useDocumentTasks'
 
 const props = defineProps<{ document: DocumentItem | null; source: DocumentTasks }>()
@@ -25,7 +25,7 @@ const errorTitle = computed(() => (props.source.error?.silent ? m().tasks.staleE
     width="min(620px, 92vw)"
     @close="emit('close')"
   >
-    <p class="hint">{{ m().tasks.hint }}<template v-if="!canRetry">{{ m().tasks.readonly }}</template></p>
+    <p class="hint">{{ dialogHint(canRetry) }}</p>
 
     <el-alert
       v-if="source.error"

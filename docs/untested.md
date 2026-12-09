@@ -1,6 +1,6 @@
 # 未测试清单（Not Tested）
 
-更新日期：2026-12-02（另按 `output/windows-w9/drag/` 删除第 4 节 T24s“真实拖入”1 行、改写第 7.4 节 1 行；按 Windows 后端六项联调 J0–J7 的核对结果，基线 `220b413`：删除第 1 节 T24al 1 项（`test_search_db.py` 21/21 通过）和第 4 节“T24al 图像通道分阶段计时”一节（真实 CLIP 和 OpenSearch 上的 `encode_ms`、`vector_ms` 已测到），第 1 节合计由 1 变为 0，见 `docs/changes/windows-2026-12-02-联调J核对.md`）。再上一次：2026-12-01（按 Windows W10 的核对结果：删除第 7.5 节 3 行、第 7.4 节符号链接 1 行，第 7.1 节加更新说明，第 4 节三行和第 7.4 节真实文件一行追加缺口，第 1 节合计仍为 1（T24al 那 1 项 Windows 基线不含），见 `docs/changes/windows-2026-12-01-核对.md`）。再上一次：2026-12-01（克隆库 `feat/search-motion` 合并进主仓库 `main`：删除 T25a 的 47 项——合并后的代码在 macOS 本机运行 `backend/` 单元测试 872 项通过，其中包括这 47 项；T24al 的 1 项需要 PostgreSQL，仍未运行；第 1 节合计由 0 变为 1）。再上一次：2026-11-26（T24ak 把第 7.5 节三行的后续指向任务书第 18 节；T24aj 改写第 7.5 节 `git_dirty` 一行；T24ai 改写第 7.5 节 Bug 2 一行；T24ah 改写第 7.5 节 Bug 1 一行，登记 Windows 重测和真实 PostgreSQL 上的两处改动；同日稍早按 Windows W9 的核对结果删除已验证的 26 行、改写 4 行，第 1 节合计归 0，新增第 7.5 节，见 `docs/changes/windows-2026-11-26-核对.md`）。再上一次：2026-11-25（T24ag 登记 1 行，T24af 改 2 行、删 1 行；T24ae 登记 3 项、T24ad 登记 8 项未运行的集成测试和各自的实测；同日稍早按 Windows 第五轮的核对结果改写 Docker、Dockerfile、`RLIMIT_AS`、OCR 崩溃 6 行，第 7.4 节加 2 行，见 `docs/changes/windows-2026-11-25-核对.md`；这一轮没有测新代码）。再上一次：2026-11-23（按 Windows 第四轮（W4–W8，执行者 Codex，基线 `fd0b5eb`）的核对结果更新：第 4 节删除已验证的 14 行、改写 16 行，第 6.2 节删去 OS-6，第 7.2 节改写 2 行，第 7.3 节删 2 行、改写 3 行，新增第 7.4 节；核对见 `docs/changes/windows-2026-11-23-核对.md`。再上一次：2026-11-21（20:40 按 Windows 第一轮（W1–W3，执行者 Codex，基线 `8fb5830`）的核对结果更新：删除第 1、3 节的 T24g 1 项、T24i 2 项（Windows `output/windows-w1/backend.xml` 中通过），删除第 4 节已由 W3 原始数据证实的 4 行、改写 7 行，第 7 节新增 7.3；核对见 `docs/changes/windows-2026-11-21-核对.md`。同日 14:37 补登 T24p 漏登的一项，并注明 T24d、T24k、T24l、T24m、T24o 的条目已排进 `windows任务书.md` W5；同日稍早，T24s 完成后登记前端界面优化的 3 项未验证性质，见第 4 节“T24s 前端界面优化”；自动化测试的合计不变。同日稍早：按 T24k–T24n 的提交修正汇总数字和 Windows 未覆盖范围，没有运行任何测试。再上一次：2026-11-19 T24i 完成后，按 Barry 批准整理，并删除 Windows 第二轮已通过的 38 项）
+更新日期：2026-12-09（全局代码检查：Barry 要求本次不运行测试，登记新增和改写的 19 项未运行测试和 5 项未验证的性质，第 1 节合计由 0 变为 19，见 `docs/changes/2026-12-09-全局代码检查.md`；本机的虚拟环境、模型和项目内 Node.js 在当天 12:46 被移走，恢复之前无法运行）。再上一次：2026-12-02（另按 `output/windows-w9/drag/` 删除第 4 节 T24s“真实拖入”1 行、改写第 7.4 节 1 行；按 Windows 后端六项联调 J0–J7 的核对结果，基线 `220b413`：删除第 1 节 T24al 1 项（`test_search_db.py` 21/21 通过）和第 4 节“T24al 图像通道分阶段计时”一节（真实 CLIP 和 OpenSearch 上的 `encode_ms`、`vector_ms` 已测到），第 1 节合计由 1 变为 0，见 `docs/changes/windows-2026-12-02-联调J核对.md`）。再上一次：2026-12-01（按 Windows W10 的核对结果：删除第 7.5 节 3 行、第 7.4 节符号链接 1 行，第 7.1 节加更新说明，第 4 节三行和第 7.4 节真实文件一行追加缺口，第 1 节合计仍为 1（T24al 那 1 项 Windows 基线不含），见 `docs/changes/windows-2026-12-01-核对.md`）。再上一次：2026-12-01（克隆库 `feat/search-motion` 合并进主仓库 `main`：删除 T25a 的 47 项——合并后的代码在 macOS 本机运行 `backend/` 单元测试 872 项通过，其中包括这 47 项；T24al 的 1 项需要 PostgreSQL，仍未运行；第 1 节合计由 0 变为 1）。再上一次：2026-11-26（T24ak 把第 7.5 节三行的后续指向任务书第 18 节；T24aj 改写第 7.5 节 `git_dirty` 一行；T24ai 改写第 7.5 节 Bug 2 一行；T24ah 改写第 7.5 节 Bug 1 一行，登记 Windows 重测和真实 PostgreSQL 上的两处改动；同日稍早按 Windows W9 的核对结果删除已验证的 26 行、改写 4 行，第 1 节合计归 0，新增第 7.5 节，见 `docs/changes/windows-2026-11-26-核对.md`）。再上一次：2026-11-25（T24ag 登记 1 行，T24af 改 2 行、删 1 行；T24ae 登记 3 项、T24ad 登记 8 项未运行的集成测试和各自的实测；同日稍早按 Windows 第五轮的核对结果改写 Docker、Dockerfile、`RLIMIT_AS`、OCR 崩溃 6 行，第 7.4 节加 2 行，见 `docs/changes/windows-2026-11-25-核对.md`；这一轮没有测新代码）。再上一次：2026-11-23（按 Windows 第四轮（W4–W8，执行者 Codex，基线 `fd0b5eb`）的核对结果更新：第 4 节删除已验证的 14 行、改写 16 行，第 6.2 节删去 OS-6，第 7.2 节改写 2 行，第 7.3 节删 2 行、改写 3 行，新增第 7.4 节；核对见 `docs/changes/windows-2026-11-23-核对.md`。再上一次：2026-11-21（20:40 按 Windows 第一轮（W1–W3，执行者 Codex，基线 `8fb5830`）的核对结果更新：删除第 1、3 节的 T24g 1 项、T24i 2 项（Windows `output/windows-w1/backend.xml` 中通过），删除第 4 节已由 W3 原始数据证实的 4 行、改写 7 行，第 7 节新增 7.3；核对见 `docs/changes/windows-2026-11-21-核对.md`。同日 14:37 补登 T24p 漏登的一项，并注明 T24d、T24k、T24l、T24m、T24o 的条目已排进 `windows任务书.md` W5；同日稍早，T24s 完成后登记前端界面优化的 3 项未验证性质，见第 4 节“T24s 前端界面优化”；自动化测试的合计不变。同日稍早：按 T24k–T24n 的提交修正汇总数字和 Windows 未覆盖范围，没有运行任何测试。再上一次：2026-11-19 T24i 完成后，按 Barry 批准整理，并删除 Windows 第二轮已通过的 38 项）
 
 这里列出**已经写好但从未实际执行过**的测试，以及其他没有经过验证的性质。
 规则来自 GLOBAL.md“测试执行限制与代码验证要求”：跑不了的测试不强行执行、不安装工具，
@@ -24,7 +24,8 @@
 
 | 任务 | 测试文件 | 未测试项数 | 原因 | 代码复核 |
 |---|---|---|---|---|
-| **合计** | | **0** | | 本机 backend 跳过的 229 项 = 2026-11-16 通过的 188 项 + 2026-11-19 通过的 38 项 + 2026-11-21 通过的 3 项（T24g 1 项、T24i 2 项）。注意几轮基于不同的提交。2026-11-23 Windows 第四轮（W6 12.2）在 `fd0b5eb` 上又跑了一遍全部 950 项，除 6 项符号链接外都通过；之后只改了前端（T24v–T24z） |
+| 2026-12-09 全局代码检查 | backend 单元：`test_search_service.py`（6，参数化）、`test_consistency.py`（2）、`test_experiment_framework.py`（3）、`test_storage.py`（1）；backend 集成：`test_experiments_db.py`（1，需要 PostgreSQL）；CLIP：`test_real_clip.py`（1，clip 环境）；前端：`locator.test.ts`（3）、`tasks/text.test.ts`（1）、`i18n.test.ts`（1） | 19 | Barry 要求本次不运行测试；本机虚拟环境、模型和 Node.js 已被移走 | 已逐行复核，见 `docs/changes/2026-12-09-全局代码检查.md` 第 2 节 |
+| **合计** | | **19** | | 本机 backend 跳过的 229 项 = 2026-11-16 通过的 188 项 + 2026-11-19 通过的 38 项 + 2026-11-21 通过的 3 项（T24g 1 项、T24i 2 项）。注意几轮基于不同的提交。2026-11-23 Windows 第四轮（W6 12.2）在 `fd0b5eb` 上又跑了一遍全部 950 项，除 6 项符号链接外都通过；之后只改了前端（T24v–T24z） |
 
 T05（存储）、T09（PDF 解析器）、T11（Word、Excel、图片解析器）和 T12（切分）不需要数据库，它们的测试全部在本机执行并通过，没有未测试项。
 
@@ -37,6 +38,18 @@ T05（存储）、T09（PDF 解析器）、T11（Word、Excel、图片解析器�
 ## 3. 逐项清单
 
 括号里的数字是该测试的参数化用例数，未标注的为 1。
+
+**2026-12-09 全局代码检查（19 项，均未运行；修改见 `docs/changes/2026-12-09-全局代码检查.md`）：**
+
+- `backend/tests/unit/test_search_service.py::test_search_service_failure_is_503_never_an_empty_result`（6，改写：meta 失败时 text 记为 `unavailable`）
+- `backend/tests/unit/test_consistency.py::test_index_repair_failing_midway_does_not_stop_the_other_kinds`、`::test_cli_exits_1_when_the_index_repair_fails_midway`
+- `backend/tests/unit/test_experiment_framework.py::test_csv_quoted_query_text_keeps_its_inner_quotes`、`::test_unbalanced_quote_that_swallows_later_lines_is_reported`、`::test_two_manifest_rows_pointing_to_the_same_file_are_reported`
+- `backend/tests/unit/test_storage.py::test_office_file_with_corrupt_entry_data_is_rejected_not_a_crash`
+- `backend/tests/integration/test_experiments_db.py::test_preflight_accepts_one_version_per_file_type`（需要 PostgreSQL；同一文件里已有的 `test_preflight_reports_every_problem` 受这次改动影响，也要重跑）
+- `services/clip_service/tests/test_real_clip.py::test_pillow_pixel_limit_follows_the_configured_limit`（clip 环境）
+- `frontend/tests/locator.test.ts` 的“图像通道不可用、文字类通道正常时……”“只开了图像通道且它不可用……”“没有原因时写‘不可用’”（3，其中 2 项改写）；`frontend/tests/tasks/text.test.ts` 的“不能重试时多一句……”；`frontend/tests/i18n.test.ts` 的“说明已经以句末标点结尾时不再补句点”
+
+另外，这次修改之后 `backend/`、`shared/`、OCR Worker、CLIP 服务的全部测试和 ruff，以及前端的类型检查、测试、构建都没有重跑。
 
 （2026-12-01：T25a 的 47 项在合并后的代码上于 macOS 本机运行通过，已删除。2026-11-26：T24ad 8 项、T24ae 3 项、T24ba 1 项在 Windows W9 全部通过，已删除。）T24al（2026-11-26）的 1 项（`test_search_db.py::test_clip_service_down_degrades_to_text_search` 新加的 2 条断言）已于 2026-12-02 在 Windows 上通过（J0-1，`test_search_db.py` 21/21，真实 PostgreSQL 16.15），已删除。现在没有写好但从未运行的自动化测试。（2026-11-21 20:40：原来这里的 T24g `test_preflight_reports_mixed_ocr_models`、T24i `test_reocr_requeues_finished_ocr_tasks_of_the_current_version`、`test_reocr_refuses_while_parse_or_ocr_tasks_are_unfinished` 在 Windows 第一轮通过，已删除。）
 
@@ -149,6 +162,16 @@ T24p 完成时 DEVPLAN §5 写了这一项未测试，但当时没有登记到�
 | T24bd 任务面板 | 真实 Worker 上的完整流程没有走过：停掉 CLIP → 上传图片 → embed 失败 → 打开 CLIP → 点重试 → 图像检索能搜到；停掉 OCR Worker → 扫描件部分页失败 → 重试 → OCR 文字能搜到。T24ad 的重试间隔期间只看过造出来的 `pending`。任务接口不分页，几百个任务时的大小和 3 秒一次的开销没有量过。`TaskDialog.vue` 没有组件测试；管理员登录后的界面没有看过 | 已复核：字段与 `TaskOut` 一致；重试只调现有的 `POST /api/tasks/{id}/retry`，它清空 `started_at`，不受重试间隔限制 |
 | T24be 搜索动效 | 30 秒超时、低配机器上的帧率、系统真正打开“减少动态效果”（只有演示页的强制开关和代码复核）没有测。`scanLoader.ts`、`launchAnimation.ts` 操作 DOM 和 Canvas，没有单元测试，靠浏览器检查；中文输入法组字时按回车没有测 | 已复核：状态机、时间轴、请求会话、待机计时、焦点判断都是有单元测试的纯逻辑；组字中的回车不会触发表单提交 |
 | T24bb 登录竞态、文件列表、预览页 | 三个 `.vue` 没有组件测试（没有组件测试工具），在浏览器里修改前后各测一次 | 已复核：判断在 `auth.ts`、`client.ts`、`LatestRun` 里，有单元测试 |
+
+### 2026-12-09 全局代码检查（登记，见 `docs/changes/2026-12-09-全局代码检查.md`）
+
+| 项目 | 说明 | 代码复核 |
+|---|---|---|
+| 混合格式数据集通过运行前检查 | 用 T25 的真实数据（pdf、扫描件、docx、xlsx、图片）跑一次 `run`，确认不再报“解析版本不一致” | 已复核：解析版本格式与按 `mime_type` 选解析器的规则（D27） |
+| 前端 5 处修改的实际显示 | 只开图像通道并停掉 CLIP 时的提示；屏蔽下载接口后预览页“原文件”页签的错误和“抽取文本”照常可用；慢速网络下共享后立刻关闭对话框不再多弹错误；英文界面的处理详情、后端停掉时文件页的说明；抽取文本里 OCR 片段的括号 | 已逐行复核 diff；`.vue` 没有组件测试 |
+| CLIP 像素上限 | 8948 万到 1 亿像素的图片实际能编码（`CLIP_MAX_IMAGE_PIXELS` 为 1 亿时） | 已复核：Pillow 的告警条件是“大于上限” |
+| 手机竖拍照片的 OCR（未修，交 Barry 决定） | 带 EXIF Orientation=6 的 JPEG，OCR 是否识别出文字；审查推断识别不出 | 只读了代码，见修改记录第 3.1 节 |
+| 透明底 PNG 的 OCR（未修，交 Barry 决定） | 透明底黑字的 PNG 是否识别出文字；审查推断透明处变黑、识别不出 | 只读了代码，见修改记录第 3.1 节 |
 
 ### 后端六项联调 J0–J7 没测的可选项（2026-12-02 登记，见 `docs/changes/windows-2026-12-02-联调J核对.md`）
 

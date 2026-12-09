@@ -2,6 +2,15 @@
 // en 的类型是 Messages（= zh 的结构），少一条、多一条或参数对不上，类型检查都会报错。
 // 后端返回的错误信息（如“用户名或密码错误”）来自后端，不在这里，切到英文时仍是中文。
 
+// 句末已经有标点（。．.!！?？）时不再补句点：拼进来的说明有的自带句点（如英文的 api.network），有的没有。
+// 原来一律补，英文界面出现“running.. Click”。参数按 String 处理：文字表测试会用数字调用每个函数
+const SENTENCE_END = /[。．.!！?？]$/
+
+function endSentence(text: string, stop: string): string {
+  const body = String(text).trimEnd()
+  return SENTENCE_END.test(body) ? body : `${body}${stop}`
+}
+
 export const zh = {
   app: {
     title: '智能文档管理系统',
@@ -55,7 +64,7 @@ export const zh = {
     refresh: '刷新',
     loadErrorSilent: '自动刷新失败，列表里的状态可能不是最新的',
     loadErrorTitle: '文件列表没有加载出来',
-    loadErrorDesc: (message: string) => `${message}。点“刷新”重试。`,
+    loadErrorDesc: (message: string) => `${endSentence(message, '。')}点“刷新”重试。`,
     emptyError: '列表没有加载出来',
     emptyShared: '还没有人共享文件给你',
     empty: '还没有文件。把文件拖到上方区域，或点击它选择文件',
@@ -77,6 +86,8 @@ export const zh = {
     viewReason: '查看原因',
     hint: '文件上传后在后台依次处理。OCR 识别或图像向量失败不影响正文检索，但对应的内容暂时搜不到。',
     readonly: '只有文件的上传者和管理员可以重试。',
+    // hint 与 readonly 两句之间的间隔：中文不空格，英文空一格（features/tasks/text.ts 的 dialogHint）
+    sentenceGap: '',
     autoRefresh: '还有任务没处理完，状态会自动刷新',
     refresh: '刷新',
     empty: '没有处理记录',
@@ -173,6 +184,8 @@ export const zh = {
     withSource: (where: string, source: string) => `${where}（${source}）`,
     unavailable: '不可用',
     imageDegraded: (reason: string) => `图像检索暂时不可用，本次结果只来自文字检索（原因：${reason}）`,
+    // 图像通道不可用，且本次没有别的通道正常执行（例如只开了图像通道）：结果不来自文字检索，不能用上一句
+    imageDegradedAlone: (reason: string) => `图像检索暂时不可用，本次没有其他检索通道可用（原因：${reason}）`,
     channelDegraded: (channel: string, reason: string) => `${channel}通道未参与本次检索：${reason}`,
   },
   channels: {
@@ -215,6 +228,8 @@ export const zh = {
     ],
     guideFoot: '每条结果右侧会显示它在各通道的名次和 RRF 融合分。',
     summary: (n: number, ms: number) => `共 ${n} 个文件，用时 ${ms} 毫秒`,
+    // 汇总行里每个通道的状态，如“文字：21 毫秒”；冒号随语言，模板里不写死全角冒号
+    channelStatus: (channel: string, status: string) => `${channel}：${status}`,
     empty: '没有找到匹配的文件。换个关键词，或打开更多检索通道试试',
     open: (name: string) => `打开 ${name}`,
     thumbLoading: '加载中',
@@ -316,7 +331,7 @@ export const en: Messages = {
     refresh: 'Refresh',
     loadErrorSilent: 'Auto refresh failed; statuses in the list may be out of date',
     loadErrorTitle: 'The file list could not be loaded',
-    loadErrorDesc: (message: string) => `${message}. Click “Refresh” to try again.`,
+    loadErrorDesc: (message: string) => `${endSentence(message, '.')} Click “Refresh” to try again.`,
     emptyError: 'The list could not be loaded',
     emptyShared: 'Nobody has shared a file with you yet',
     empty: 'No files yet. Drop files on the area above, or click it to choose files',
@@ -338,6 +353,7 @@ export const en: Messages = {
     viewReason: 'See why',
     hint: 'Files are processed in the background after upload. If OCR or image vectors fail, body text stays searchable, but that content cannot be found yet.',
     readonly: 'Only the uploader and admins can retry.',
+    sentenceGap: ' ',
     autoRefresh: 'Some tasks are not finished yet; status refreshes automatically',
     refresh: 'Refresh',
     empty: 'No processing records',
@@ -436,6 +452,8 @@ export const en: Messages = {
     unavailable: 'unavailable',
     imageDegraded: (reason: string) =>
       `Image search is temporarily unavailable; these results come from text search only (reason: ${reason})`,
+    imageDegradedAlone: (reason: string) =>
+      `Image search is temporarily unavailable, and no other search channel ran this time (reason: ${reason})`,
     channelDegraded: (channel: string, reason: string) => `The ${channel} channel did not take part in this search: ${reason}`,
   },
   channels: {
@@ -479,6 +497,7 @@ export const en: Messages = {
     ],
     guideFoot: 'Each result shows its rank in every channel and its RRF fusion score on the right.',
     summary: (n: number, ms: number) => `${n} file${n === 1 ? '' : 's'} in ${ms} ms`,
+    channelStatus: (channel: string, status: string) => `${channel}: ${status}`,
     empty: 'No matching files. Try other keywords, or turn on more channels',
     open: (name: string) => `Open ${name}`,
     thumbLoading: 'Loading',

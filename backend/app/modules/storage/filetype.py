@@ -61,8 +61,10 @@ def _detect_ooxml(path: Path) -> FileType | None:
             with zf.open(info) as part:
                 # 条目头里的 file_size 可以伪造，所以读取本身也限长
                 content_types = part.read(_CONTENT_TYPES_MAX_BYTES + 1)
-    except (zipfile.BadZipFile, KeyError, OSError, RuntimeError, NotImplementedError, EOFError):
-        # 损坏的 zip、没有 [Content_Types].xml、加密或不支持的压缩方式：都不是可解析的 Office 文档
+    except Exception:  # noqa: BLE001
+        # 损坏的 zip、没有 [Content_Types].xml、加密或不支持的压缩方式，以及条目数据损坏时
+        # zipfile 原样抛出的 zlib.error、lzma.LZMAError，文件名不是合法 UTF-8 时的
+        # UnicodeDecodeError：都不是可解析的 Office 文档，按不支持的类型拒绝（415），不能变成 500
         return None
 
     if len(content_types) > _CONTENT_TYPES_MAX_BYTES:

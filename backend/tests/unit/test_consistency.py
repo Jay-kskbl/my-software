@@ -1102,3 +1102,59 @@ def test_rebuild_warning_is_not_shown_when_the_rebuild_is_skipped(
     assert "重建索引前请先停掉" not in captured.out
     ((selected, client),) = cli_search_down.applied  # 其余类别照常修复
     assert selected == [stray] and client is None
+
+
+def test_index_repair_failing_midway_does_not_stop_the_other_kinds(monkeypatch, tmp_path):
+    """检查时检索服务正常、修复索引的途中出错：索引这一步停下并说明，排在后面的类别照常修复，
+    不能带着 traceback 中断整个命令。"""
+    from types import SimpleNamespace
+
+    from shared.text_index import TextIndexUnavailable
+
+    from app.modules.consistency import repair
+
+    def broken_rebuild(session, client, report):
+        raise TextIndexUnavailable("检索服务暂时不可用")
+
+    monkeypatch.setattr(repair, "rebuild_indices", broken_rebuild)
+    root = tmp_path / "storage"
+    LocalStorage(root)
+    temp = root / ".tmp" / ("f" * 32 + ".part")
+    temp.write_bytes(b"x")
+    rolled_back: list[bool] = []
+    session = SimpleNamespace(commit=lambda: None, rollback=lambda: rolled_back.append(True))
+    selected = [
+        Issue(kind="index_missing", detail="索引缺失", repair="rebuild-indices"),
+        Issue(
+            kind="temp_file",
+            detail="过期的临时文件",
+            repair="temp-files",
+            target=".tmp/" + temp.name,
+        ),
+    ]
+
+    report = repair.apply(
+        selected, session=session, client=object(), storage=LocalStorage(root), storage_root=root
+    )
+
+    assert report.index_failed
+    assert rolled_back == [True]
+    assert any("索引这一步没有做完" in line for line in report.skipped)
+    assert not temp.exists()
+    assert report.done == [f"磁盘：删除了临时文件 .tmp/{temp.name}"]
+
+
+def test_cli_exits_1_when_the_index_repair_fails_midway(cli, monkeypatch, capsys):
+    from app.modules.consistency import __main__ as cli_main
+
+    def failing_apply(selected, **kwargs):
+        cli.applied.append((list(selected), kwargs["client"]))
+        return RepairReport(skipped=["修复索引时检索服务出错（超时）"], index_failed=True)
+
+    monkeypatch.setattr(cli_main, "apply", failing_apply)
+
+    code = cli.main(["repair", "--fix", "rebuild-indices", "--force", "--yes"])
+
+    assert code == 1
+    assert "已跳过：修复索引时检索服务出错" in capsys.readouterr().out
+    assert len(cli.applied) == 1

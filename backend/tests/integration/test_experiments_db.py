@@ -103,6 +103,42 @@ def test_preflight_passes_on_a_clean_dataset(session):
     assert cli._preflight(session, [d.id for d in documents]) == []
 
 
+def test_preflight_accepts_one_version_per_file_type(session):
+    """解析版本由解析器算出，PDF、Word、Excel、图片本来就各不相同：混合格式的数据集要能通过。
+    切分参数（版本前缀）不同时才报问题。"""
+    user = cli._experiment_user(session, create=True)
+    documents = make_documents(session, user)
+    others = {
+        "c.docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "d.xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "e.png": "image/png",
+    }
+    for index, (name, mime_type) in enumerate(others.items()):
+        document_id = uuid.uuid4()
+        document = Document(
+            id=document_id,
+            owner_id=user.id,
+            filename=name,
+            mime_type=mime_type,
+            size_bytes=1,
+            sha256="0" * 64,
+            storage_key=f"2026/{document_id}/{'0' * 64}.{name.rsplit('.', 1)[1]}",
+            status="succeeded",
+            parse_version=f"c1-m500-o50-{str(index) * 12}",
+        )
+        session.add(document)
+        documents.append(document)
+    session.commit()
+    ids = [d.id for d in documents]
+
+    assert cli._preflight(session, ids) == []
+
+    documents[-1].parse_version = "c1-m300-o50-999999999999"
+    session.commit()
+    (problem,) = cli._preflight(session, ids)
+    assert "切分参数不一致" in problem
+
+
 def test_preflight_reports_every_problem(session):
     user = cli._experiment_user(session, create=True)
     documents = make_documents(session, user, status="processing")

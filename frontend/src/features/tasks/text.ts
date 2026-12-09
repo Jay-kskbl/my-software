@@ -20,6 +20,15 @@ export function stateTag(state: StepState): { text: string; type: TagType } {
   return { text: m().tasks.state[state], type: STATE_TAG[state] }
 }
 
+/**
+ * 处理详情顶部的说明。不能重试的人（被共享者）后面再加一句“只有上传者和管理员可以重试”。
+ * 两句之间的间隔取 tasks.sentenceGap：中文不空格，英文空一格（原来直接拼接，英文成了“yet.Only”）
+ */
+export function dialogHint(canRetry: boolean): string {
+  const text = m().tasks
+  return canRetry ? text.hint : [text.hint, text.readonly].join(text.sentenceGap)
+}
+
 export function stepName(type: TaskType): string {
   // 后端以后新增的类型这里没有名字，直接显示类型，不留空
   return m().tasks.step[type] ?? type

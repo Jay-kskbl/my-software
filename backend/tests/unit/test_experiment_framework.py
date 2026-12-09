@@ -134,6 +134,33 @@ def test_comments_and_blank_lines_are_ignored(tmp_path):
     assert len(load_dataset(root).queries) == 3
 
 
+def test_csv_quoted_query_text_keeps_its_inner_quotes(tmp_path):
+    # docvqa_import.py 用 csv.writer 写的格式：含引号的字段整格加引号，内部引号写两遍
+    root = make_root(tmp_path, queries=QUERIES + 'q4\ttext\t"""双十一""购物节"\n')
+
+    assert load_dataset(root).queries["q4"].text == '"双十一"购物节'
+
+
+def test_unbalanced_quote_that_swallows_later_lines_is_reported(tmp_path):
+    # 引号不成对时，后面几行会被吞进同一个字段：不能悄悄少了几条查询
+    queries = 'query_id\ttype\ttext\nq1\ttext\t"报销标准\nq2\tvisual\t蓝色的天空\n'
+
+    with pytest.raises(DatasetError) as excinfo:
+        load_dataset(make_root(tmp_path, queries=queries))
+
+    assert any("半角双引号没有成对" in p for p in excinfo.value.problems)
+
+
+def test_two_manifest_rows_pointing_to_the_same_file_are_reported(tmp_path):
+    # 大小写不同也算同一个文件：Mac 和 Windows 的文件系统默认不区分大小写
+    root = make_root(tmp_path, manifest=MANIFEST + "f4,A.PDF,pdf,自建,复制时贴错了\n")
+
+    with pytest.raises(DatasetError) as excinfo:
+        load_dataset(root, check_files=False)
+
+    assert any("与 file_id f1 指向同一个文件" in p for p in excinfo.value.problems)
+
+
 def test_document_map_round_trip(tmp_path):
     root = tmp_path / "experiments"
     assert load_document_map(root) == {}
