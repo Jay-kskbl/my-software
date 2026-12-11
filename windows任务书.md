@@ -924,14 +924,14 @@ psql -h localhost -U <用户> -d docmgr_w6 -c "\copy (<上面的查询，去掉�
 | Excel | 2 | 至少一个有多个工作表、合并单元格、公式（公式的计算结果要已保存） |
 | 有文本层的 PDF | 2 | 一份中文、一份双栏排版（例如公开的论文） |
 | 扫描 PDF | 1 | 打印一页公开文字再扫描或拍照转 PDF，没有文本层 |
-| 手机照片 | 2 | 拍公开海报、书的版权页之类；至少一张是竖着拍的（带 EXIF 方向） |
+| 手机照片 | 2 | 拍公开海报、书的版权页之类；至少一张是竖着拍的（带 EXIF 方向，保持原样、不要转正：用来实测 OCR 不摆正时的表现，见 `docs/decisions.md` D63） |
 | 截图 | 1 | 一张带中文文字的系统截图（不要有个人信息） |
 
 **步骤：** 在 `docmgr_w6` 下用前端或接口上传全部样本，等处理完。对每个文件导出 `GET /api/documents/<id>`、`GET /api/documents/<id>/text`、`GET /api/documents/<id>/tasks` 三个 JSON，存到 `output/windows-w6/real-files/<name>/`。**原文件也交回**（打进 W6 的另交压缩包，第 14.1 节），Claude 要在 Mac 上用同一个解析器重新解析对照。
 
 **人工抄录（用来算 OCR 字符错误率 CER）：** 从扫描 PDF、两张手机照片、截图里各选一段（每段 50–200 字），Barry 照着原图逐字抄录，存成 `output/windows-w6/real-files/<name>/ground-truth.txt`（UTF-8，第一行写这段文字在原图里的位置，例如“第 1 页第 2 段”，第二行起是正文）。不要照着 OCR 结果改，抄错了宁可留着。
 
-**预期（Claude 核对，见第 14.2 节）：** Word 的定位都是 `docx_para`，没有页码；Excel 是 `xlsx_range`，工作表名正确，公式单元格给出的是计算结果；PDF 的 `pdf_page` 页码在 1 到总页数之间；扫描页有 `source_type=ocr` 的片段；竖拍的照片 OCR 结果是正向的文字。
+**预期（Claude 核对，见第 14.2 节）：** Word 的定位都是 `docx_para`，没有页码；Excel 是 `xlsx_range`，工作表名正确，公式单元格给出的是计算结果；PDF 的 `pdf_page` 页码在 1 到总页数之间；扫描页有 `source_type=ocr` 的片段；竖拍的照片在预览页方向正确，OCR 不按 EXIF 方向摆正（D63，Barry 于 2026-12-11 决定不改代码），识别结果如实记录，作为论文局限的依据，不算不通过。
 
 ### 12.10 预览页在真实后端上：按页穿插 OCR、抽取文本标签页、高亮
 

@@ -69,6 +69,8 @@ experiments/
 
 把原文件放进 `datasets/files/`，可以建子目录。这个目录不进 Git：原文件可能很大，也可能有版权或隐私问题。`manifest.csv` 里的 `path` 要和实际位置一致。
 
+手机照片要先转正再放进来，每张图片的 EXIF 方向标记都要是 1 或者没有：OCR 不看这个标记，竖拍的原图可能识别不出文字。检查和转正的命令见 `docs/T25-评测数据集与标注方案.md` §2.4 第 7 条，原因见 `docs/decisions.md` D63。
+
 ## 4. 操作顺序
 
 在 `backend/` 目录、main 环境下执行（需要完整的 `.env`，包括 `JWT_SECRET`）：
