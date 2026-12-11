@@ -1,0 +1,27 @@
+[2026-12-04T07:20:05.864Z] Environment precheck: isAdmin=false, quns=5, fg=2164878|Windows PowerShell
+[2026-12-04T07:20:07.654Z] === INS-07: 未完成引导前 Ctrl+Alt+D 重定向至主窗引导页 ===
+[2026-12-04T07:20:12.213Z] RESULT INS-07: 通过 | SendInput=6; 未创建quick=true; 自动打开主窗引导页=true
+[2026-12-04T07:20:12.815Z] === DR-03: 悬浮条 0.4 秒提交竞态强杀（连续 5 轮） ===
+[2026-12-04T07:20:12.816Z] --- DR-03 第 1/5 轮 ---
+[2026-12-04T07:20:20.023Z] DR-03 R1: R1(type+Enter=12ms,kill@219ms,empty=true,dbOk=true)
+[2026-12-04T07:20:20.025Z] --- DR-03 第 2/5 轮 ---
+[2026-12-04T07:20:26.349Z] DR-03 R2: R2(type+Enter=12ms,kill@221ms,empty=true,dbOk=true)
+[2026-12-04T07:20:26.350Z] --- DR-03 第 3/5 轮 ---
+[2026-12-04T07:20:32.748Z] DR-03 R3: R3(type+Enter=12ms,kill@228ms,empty=true,dbOk=true)
+[2026-12-04T07:20:32.748Z] --- DR-03 第 4/5 轮 ---
+[2026-12-04T07:20:39.322Z] DR-03 R4: R4(type+Enter=15ms,kill@226ms,empty=true,dbOk=true)
+[2026-12-04T07:20:39.323Z] --- DR-03 第 5/5 轮 ---
+[2026-12-04T07:20:45.598Z] DR-03 R5: R5(type+Enter=15ms,kill@18ms,empty=true,dbOk=true)
+[2026-12-04T07:20:46.215Z] RESULT DR-03: 通过 | 5轮结果=[R1(type+Enter=12ms,kill@219ms,empty=true,dbOk=true); R2(type+Enter=12ms,kill@221ms,empty=true,dbOk=true); R3(type+Enter=12ms,kill@228ms,empty=true,dbOk=true); R4(type+Enter=15ms,kill@226ms,empty=true,dbOk=true); R5(type+Enter=15ms,kill@18ms,empty=true,dbOk=true)]; 今日页条数=5, 各句计数=[1,1,1,1,1]
+
+SUMMARY:
+{
+  "INS-07": {
+    "status": "通过",
+    "detail": "SendInput=6; 未创建quick=true; 自动打开主窗引导页=true"
+  },
+  "DR-03": {
+    "status": "通过",
+    "detail": "5轮结果=[R1(type+Enter=12ms,kill@219ms,empty=true,dbOk=true); R2(type+Enter=12ms,kill@221ms,empty=true,dbOk=true); R3(type+Enter=12ms,kill@228ms,empty=true,dbOk=true); R4(type+Enter=15ms,kill@226ms,empty=true,dbOk=true); R5(type+Enter=15ms,kill@18ms,empty=true,dbOk=true)]; 今日页条数=5, 各句计数=[1,1,1,1,1]"
+  }
+}

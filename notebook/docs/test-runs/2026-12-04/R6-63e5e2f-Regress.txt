@@ -1,0 +1,35 @@
+[2026-12-04T07:10:15.507Z] Environment precheck: isAdmin=false, quns=5 (5=可接收通知), fg=2164878|Windows PowerShell
+[2026-12-04T07:10:20.549Z] 标准初始化完成，进入主窗口今日页。
+[2026-12-04T07:10:21.213Z] RESULT SL-11(settings_get-main): 通过 | 初始=true(rollover=0,content_protected=true), 关后=false, 还原=true
+[2026-12-04T07:10:21.216Z] RESULT SL-04(force_advance-main): 通过 | main.force_advance=true, effects=[]
+[2026-12-04T07:10:22.548Z] RESULT SL-04+SC-05(quick): 通过 | quick.force_advance=true, quick拒settings_get=true(settings_get not allowed on window "quick", webview "quick", URL: local
+
+allowed on: [windows: "main", URL: local], [windows: "reminder", URL: local]
+
+referenced by: capability: main-cap, permission: allow-settings-get || capability: reminder-cap, permission: allow-settings-get), quick拒history_day=true
+[2026-12-04T07:10:22.555Z] 已创建到点待办 id=bcf6c9c0-29e4-4479-ad72-1c92f5648b22，等待提醒窗口弹出...
+[2026-12-04T07:10:48.989Z] RESULT RM-06+SC-05(reminder): 通过 | reminder.settings_get=true(rollover=0), 稍后含明早=true, reminder拒force_advance=true(force_advance not allowed on window "reminder", webview "reminder", URL: local
+
+allowed on: [windows: "main", URL: local], [windows: "quick", URL: local]
+
+referenced by: capability: main-cap, permission: allow-force-advance || capability: quick-cap, permission: allow-force-advance), 拒today=true, 拒history=true, 勾完关闭=true
+
+SUMMARY:
+{
+  "SL-11(settings_get-main)": {
+    "status": "通过",
+    "detail": "初始=true(rollover=0,content_protected=true), 关后=false, 还原=true"
+  },
+  "SL-04(force_advance-main)": {
+    "status": "通过",
+    "detail": "main.force_advance=true, effects=[]"
+  },
+  "SL-04+SC-05(quick)": {
+    "status": "通过",
+    "detail": "quick.force_advance=true, quick拒settings_get=true(settings_get not allowed on window \"quick\", webview \"quick\", URL: local\n\nallowed on: [windows: \"main\", URL: local], [windows: \"reminder\", URL: local]\n\nreferenced by: capability: main-cap, permission: allow-settings-get || capability: reminder-cap, permission: allow-settings-get), quick拒history_day=true"
+  },
+  "RM-06+SC-05(reminder)": {
+    "status": "通过",
+    "detail": "reminder.settings_get=true(rollover=0), 稍后含明早=true, reminder拒force_advance=true(force_advance not allowed on window \"reminder\", webview \"reminder\", URL: local\n\nallowed on: [windows: \"main\", URL: local], [windows: \"quick\", URL: local]\n\nreferenced by: capability: main-cap, permission: allow-force-advance || capability: quick-cap, permission: allow-force-advance), 拒today=true, 拒history=true, 勾完关闭=true"
+  }
+}
